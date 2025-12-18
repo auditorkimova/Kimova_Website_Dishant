@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
-import { SmoothScroll } from "@/components/Ui/SmoothScroll";
-import { MouseGradient } from "@/components/Ui/MouseGradient";
-import { ScrollToTop } from "@/components/Ui/ScrollToTop/ScrollToTop";
-import { CookieConsent } from "@/components/Ui/CookieConsent/CookieConsent";
+import { SmoothScroll } from "@/components/ui/SmoothScroll";
+import { MouseGradient } from "@/components/ui/MouseGradient";
+import { ScrollToTop } from "@/components/ui/ScrollToTop/ScrollToTop";
+import { CookieConsent } from "@/components/ui/CookieConsent/CookieConsent";
 import { GoogleAnalytics } from "@/components/Analytics/GoogleAnalytics";
 import { BingAnalytics } from "@/components/Analytics/BingAnalytics";
 

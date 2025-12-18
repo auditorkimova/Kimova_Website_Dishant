@@ -1,4 +1,3 @@
-// src/components/Ui/ScrollToTop/ScrollToTop.tsx
 "use client";
 
 import React, { useEffect, useState } from "react";

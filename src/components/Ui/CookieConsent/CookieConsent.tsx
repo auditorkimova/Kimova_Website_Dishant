@@ -1,4 +1,3 @@
-// src/components/Ui/CookieConsent/CookieConsent.tsx
 "use client";
 
 import React, { useState, useEffect } from "react";

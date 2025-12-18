@@ -2,7 +2,7 @@
 "use client";
 
 import React from "react";
-import { YouTubeFrame } from "../Ui/YouTubeFrame";
+import { YouTubeFrame } from "../ui/YouTubeFrame";
 import { motion } from "framer-motion";
 import { PlayCircle } from "lucide-react";
 

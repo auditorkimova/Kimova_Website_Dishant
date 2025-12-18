@@ -1,8 +1,7 @@
-// src/components/sections/HeroBanner.tsx
 "use client";
 
 import React, { useRef } from "react";
-import { Button } from "@/components/Ui/Button/Button";
+import { Button } from "@/components/ui/Button/Button";
 import { Play } from "lucide-react";
 import { motion, useMotionTemplate, useMotionValue, useTransform, useSpring, Variants } from "framer-motion";
 

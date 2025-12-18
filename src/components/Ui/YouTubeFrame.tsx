@@ -1,4 +1,3 @@
-// src/components/Ui/YouTubeFrame.tsx
 "use client";
 
 import React from "react";

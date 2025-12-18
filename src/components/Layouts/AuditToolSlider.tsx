@@ -1,10 +1,9 @@
-// src/components/sections/AuditToolkit1.tsx
 "use client";
 
 import React, { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ListChecks, Zap, Search, Bot, ArrowRight } from "lucide-react";
-import { Button } from "../Ui/Button/Button";
+import { Button } from "../ui/Button/Button";
 
 // Data structure for the toolkit items
 const TOOLKIT_ITEMS = [

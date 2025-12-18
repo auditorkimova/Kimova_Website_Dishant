@@ -1,6 +1,6 @@
-import { ImageGallery } from "@/components/Layouts/Audit_Toolkit";
-import { AuditToolSlider } from "@/components/Layouts/Audit_Toolkit1";
-import { AuditWorkflow } from "@/components/Layouts/Audit_workflow";
+import { ImageGallery } from "@/components/Layouts/AuditToolkit";
+import { AuditToolSlider } from "@/components/Layouts/AuditToolSlider";
+import { AuditWorkflow } from "@/components/Layouts/AuditWorkflow";
 import { VideoShowcase } from "@/components/Layouts/VideoShowcase";
 import { Footer } from "@/components/Layouts/Footer";
 import { Header } from "@/components/Layouts/Header";
