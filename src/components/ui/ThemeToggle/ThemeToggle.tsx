@@ -1,7 +1,7 @@
 "use client";
 import React, { useState, useEffect } from "react";
 import { MoonIcon, SunIcon } from "lucide-react";
-import { Button } from "../Button/Button";
+import { Button } from "@/components/ui/Button/Button";
 
 type Theme = "light" | "dark" | "system";
 
