@@ -4,10 +4,10 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/Button/Button";
-import { ThemeToggle } from "@/components/ui/ThemeToggle/ThemeToggle";
 import { Menu, X, ChevronDown } from "lucide-react";
 import { ServicesDropdown, services } from "@/components/Layouts/ServicesDropdown";
 import { SearchInput } from "@/components/ui/SearchInput";
+import { ThemeToggle } from "../ui/ThemeToggle/ThemeToggle";
 
 export const Header: React.FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
