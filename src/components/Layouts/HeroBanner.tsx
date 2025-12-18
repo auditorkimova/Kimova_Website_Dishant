@@ -43,41 +43,37 @@ export const HeroBanner: React.FC = () => {
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.05,
-        delayChildren: 0.1
+        staggerChildren: 0.1,
+        delayChildren: 0.2
       }
     }
   };
 
-  const charVariants: Variants = {
-    hidden: { opacity: 0, y: 20, filter: "blur(10px)" },
+  const wordVariants: Variants = {
+    hidden: { opacity: 0, y: 10, filter: "blur(5px)" },
     visible: {
       opacity: 1,
       y: 0,
       filter: "blur(0px)",
       transition: {
-        duration: 0.4,
+        duration: 0.6,
         ease: "easeOut"
       }
     }
   };
 
-  // Helper to split text into characters
+  // Optimized Helper to split text into words instead of characters (Performance optimization)
   const AnimatedText = ({ text, className }: { text: string, className?: string }) => (
     <motion.span className={`inline-block whitespace-pre-wrap ${className}`} variants={containerVariants} initial="hidden" animate="visible">
-      {text.split("").map((char, index) => {
-        // Use a deterministic value based on character and index for "randomness"
-        const rotation = (index % 2 === 0 ? 1 : -1) * ((index * 3) % 5 + 2);
-
+      {text.split(" ").map((word, index) => {
         return (
           <motion.span
             key={index}
-            variants={charVariants}
-            className="inline-block"
-            // Deterministic rotation instead of Math.random()
-            whileHover={{ scale: 1.05, rotate: rotation, transition: { duration: 0.1 } }}
+            variants={wordVariants}
+            className="inline-block mr-[0.25em]"
+            whileHover={{ scale: 1.02, transition: { duration: 0.2 } }}
           >
-            {char}
+            {word}
           </motion.span>
         );
       })}

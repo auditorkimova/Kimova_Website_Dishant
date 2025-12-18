@@ -61,9 +61,13 @@ export default function AboutPage() {
                                 At Kimova AI, we believe transparency isn't just a regulatory requirement—it's a competitive advantage. Our TurboAudit platform empowers organizations to prove the reliability of their AI systems instantly.
                             </p>
                         </div>
-                        <div className="relative h-[400px] w-full rounded-3xl overflow-hidden bg-[var(--color-secondary)]/10">
-                            {/* Abstract Visual Representation */}
-                            <img src="/images/gallery/image3.jpg" alt="" srcSet="/images/gallery/image3.jpg" />
+                        <div className="relative h-[400px] w-full rounded-3xl overflow-hidden shadow-2xl">
+                            <Image
+                                src="/images/gallery/image3.jpg"
+                                alt="Kimova AI Audit Workflow"
+                                fill
+                                className="object-cover"
+                            />
                         </div>
                     </div>
                 </section>
