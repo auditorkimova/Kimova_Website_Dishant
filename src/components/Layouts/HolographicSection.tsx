@@ -3,7 +3,7 @@
 
 import React from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { ShieldCheck, FileText, Bot, Zap, Lock, BarChart } from "lucide-react";
+import { ShieldCheck, FileText, Bot, Zap } from "lucide-react";
 
 export const HolographicSection = () => {
     return (

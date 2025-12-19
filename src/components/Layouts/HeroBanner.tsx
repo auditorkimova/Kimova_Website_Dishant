@@ -1,8 +1,9 @@
 "use client";
 
 import React, { useRef } from "react";
+import Link from "next/link";
 import { Button } from "@/components/ui/Button/Button";
-import { Play } from "lucide-react";
+import { CalendarClock } from "lucide-react";
 import { motion, useMotionTemplate, useMotionValue, useTransform, useSpring, Variants } from "framer-motion";
 
 
@@ -20,8 +21,7 @@ export const HeroBanner: React.FC = () => {
   const titleX = useTransform(springX, [-0.5, 0.5], [-20, 20]);
   const titleY = useTransform(springY, [-0.5, 0.5], [-20, 20]);
 
-  const contentX = useTransform(springX, [-0.5, 0.5], [-10, 10]);
-  const contentY = useTransform(springY, [-0.5, 0.5], [-10, 10]);
+
 
   function handleMouseMove({ clientX, clientY }: React.MouseEvent) {
     if (!ref.current) return;
@@ -139,12 +139,12 @@ export const HeroBanner: React.FC = () => {
             Start Free Audit
           </Button>
 
-          <button className="flex items-center space-x-3 text-foreground font-medium hover:opacity-80 transition group">
+          <Link href="/schedule-demo" className="flex items-center space-x-3 text-foreground font-medium hover:opacity-80 transition group">
             <div className="w-12 h-12 rounded-full border border-secondary/20 flex items-center justify-center group-hover:scale-110 transition duration-300">
-              <Play className="w-5 h-5 fill-current ml-1" />
+              <CalendarClock className="w-5 h-5 flex-shrink-0" size={"30px"} strokeWidth={"2px"} />
             </div>
-            <span>Watch Demo</span>
-          </button>
+            <span>Schedule a demo</span>
+          </Link>
         </motion.div>
       </div>
     </section>

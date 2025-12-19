@@ -26,7 +26,6 @@ export const SearchInput = () => {
     const router = useRouter();
     const [query, setQuery] = useState("");
     const [isOpen, setIsOpen] = useState(false);
-    const [results, setResults] = useState<SearchResult[]>([]);
     const containerRef = useRef<HTMLDivElement>(null);
 
     // Close dropdown when clicking outside
@@ -40,12 +39,9 @@ export const SearchInput = () => {
         return () => document.removeEventListener("mousedown", handleClickOutside);
     }, []);
 
-    // Search Logic
-    useEffect(() => {
-        if (!query.trim()) {
-            setResults([]);
-            return;
-        }
+    // Search Logic (Refactored to use useMemo to avoid cascading renders)
+    const results = React.useMemo(() => {
+        if (!query.trim()) return [];
 
         const lowerQuery = query.toLowerCase();
 
@@ -64,7 +60,7 @@ export const SearchInput = () => {
             href: `/blog/${post.slug}`,
         }));
 
-        setResults([...matchedPages, ...matchedBlogs]);
+        return [...matchedPages, ...matchedBlogs];
     }, [query]);
 
     const handleSelect = (href: string) => {
@@ -95,7 +91,6 @@ export const SearchInput = () => {
                     <button
                         onClick={() => {
                             setQuery("");
-                            setResults([]);
                         }}
                         className="absolute inset-y-0 right-3 flex items-center text-[var(--color-secondary-surface)] hover:text-[var(--color-text)]"
                     >
@@ -142,7 +137,7 @@ export const SearchInput = () => {
                             </div>
                         ) : (
                             <div className="px-4 py-8 text-center text-[var(--color-secondary-surface)]">
-                                <p className="text-sm">No results found for "{query}"</p>
+                                <p className="text-sm">No results found for &quot;{query}&quot;</p>
                             </div>
                         )}
                     </motion.div>

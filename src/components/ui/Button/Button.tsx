@@ -143,7 +143,12 @@ export const Button: React.FC<ButtonProps> = ({
   // Special Rendering for the Sliding/Sweep Effect
   if (variant === "primary-slide") {
     return (
-      <button className={classes} disabled={disabled || isLoading} {...rest}>
+      <button
+        className={classes}
+        disabled={disabled || isLoading}
+        suppressHydrationWarning
+        {...rest}
+      >
         {/* The Sweep Layer (Absolutely positioned pseudo-element) */}
         <span
           aria-hidden="true"
@@ -157,7 +162,12 @@ export const Button: React.FC<ButtonProps> = ({
 
   // Standard Rendering for all other variants
   return (
-    <button className={classes} disabled={disabled || isLoading} {...rest}>
+    <button
+      className={classes}
+      disabled={disabled || isLoading}
+      suppressHydrationWarning
+      {...rest}
+    >
       {content}
     </button>
   );

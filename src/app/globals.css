@@ -1,21 +1,25 @@
 @import "tailwindcss";
 
+@import "../styles/themes/blue.css";
+/* 
+  SWAP THEMES HERE:
+  @import "../styles/themes/blue.css"; // default theme is blue
+  @import "../styles/themes/red.css";
+  @import "../styles/themes/green.css";
+  @import "../styles/themes/orange.css";
+  @import "../styles/themes/purple.css";
+*/
+
 :root {
   --color-surface: #000000;
   --color-text: #FFFFFF;
   --color-secondary: #A1A1AA;
-  --color-accent: #439bff;
-  --color-accent1: #0060ce;
-  --color-accent-rgb: 0, 96, 206;
 }
 
 [data-theme="light"] {
   --color-surface: #FFFFFF;
   --color-text: #000000;
   --color-secondary: #52525B;
-  --color-accent: #0077ff;
-  --color-accent1: #3292ff;
-  --color-accent-rgb: 50, 146, 255;
 }
 
 body {

@@ -6,7 +6,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { Header } from "@/components/Layouts/Header";
 import { Footer } from "@/components/Layouts/Footer";
-import { Shield, Eye, Users, Zap } from "lucide-react";
+import { Shield, Eye, Zap } from "lucide-react";
 
 export default function AboutPage() {
     return (
@@ -58,7 +58,7 @@ export default function AboutPage() {
                                 To enable the safe adoption of AI through automated governance.
                             </h2>
                             <p className="text-lg text-[var(--color-secondary-surface)] leading-relaxed mb-6">
-                                At Kimova AI, we believe transparency isn't just a regulatory requirement—it's a competitive advantage. Our TurboAudit platform empowers organizations to prove the reliability of their AI systems instantly.
+                                At Kimova AI, we believe transparency isn&apos;t just a regulatory requirement&mdash;it&apos;s a competitive advantage. Our TurboAudit platform empowers organizations to prove the reliability of their AI systems instantly.
                             </p>
                         </div>
                         <div className="relative h-[400px] w-full rounded-3xl overflow-hidden shadow-2xl">
@@ -111,7 +111,7 @@ export default function AboutPage() {
                                 </div>
                                 <h3 className="text-xl font-bold text-[var(--color-text)] mb-3">Radical Transparency</h3>
                                 <p className="text-[var(--color-secondary-surface)]">
-                                    Black boxes have no place in critical decision-making. We illuminate the "why" behind every AI output.
+                                    Black boxes have no place in critical decision-making. We illuminate the &quot;why&quot; behind every AI output.
                                 </p>
                             </motion.div>
 

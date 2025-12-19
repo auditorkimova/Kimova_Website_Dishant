@@ -11,6 +11,7 @@ import { BingAnalytics } from "@/components/Analytics/BingAnalytics";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://kimova.ai"),
   title: "Kimova AI | Leading AI Financial Auditing & Risk Advisory",
   description:
     "Expert financial auditing, tax consulting, and risk advisory services powered by intelligent AI infrastructure. Ensure compliance and security in the AI era.",

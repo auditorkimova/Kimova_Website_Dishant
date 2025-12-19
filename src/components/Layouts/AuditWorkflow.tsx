@@ -2,7 +2,7 @@
 "use client";
 
 import React, { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useScroll, useTransform, MotionValue } from "framer-motion";
 import { Search, ShieldCheck, FileText, Zap, BarChart } from "lucide-react";
 
 const STEPS = [
@@ -38,6 +38,45 @@ const STEPS = [
   },
 ];
 
+interface WorkflowStepCardProps {
+  step: typeof STEPS[number];
+  index: number;
+  scrollYProgress: MotionValue<number>;
+}
+
+const WorkflowStepCard: React.FC<WorkflowStepCardProps> = ({ step, index, scrollYProgress }) => {
+  const opacity = useTransform(
+    scrollYProgress,
+    [index * 0.2, index * 0.2 + 0.1, index * 0.2 + 0.2 + 0.05], // Reveal, Hold, Fade
+    [0, 1, 0]
+  );
+
+  const scale = useTransform(
+    scrollYProgress,
+    [index * 0.2, index * 0.2 + 0.1],
+    [0.8, 1]
+  );
+
+  return (
+    <motion.div
+      className="absolute inset-0 flex items-center justify-center p-12 text-center h-full w-full bg-gradient-to-br from-background via-background to-secondary/5"
+      style={{
+        opacity,
+        scale,
+        zIndex: STEPS.length - index
+      }}
+    >
+      <div className="flex flex-col items-center">
+        <div className={`w-16 h-16 sm:w-24 sm:h-24 rounded-3xl mb-8 flex items-center justify-center shadow-2xl ${step.color} shadow-${step.color}/20`}>
+          <step.icon className="w-8 h-8 sm:w-10 sm:h-10 text-white" />
+        </div>
+        <h3 className="text-2xl sm:text-3xl font-bold text-foreground mb-4">{step.title}</h3>
+        <p className="text-base sm:text-lg text-secondary-surface">{step.description}</p>
+      </div>
+    </motion.div>
+  );
+};
+
 export const AuditWorkflow: React.FC = () => {
   const containerRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
@@ -68,46 +107,14 @@ export const AuditWorkflow: React.FC = () => {
           {/* Left: Sticky Visualization */}
           <div className="hidden lg:block lg:w-1/2 sticky top-32 h-[500px]">
             <div className="relative w-full h-full rounded-3xl overflow-hidden border border-secondary/10 bg-secondary/5 backdrop-blur-sm shadow-2xl">
-              {STEPS.map((step, index) => {
-                // Determine opacity based on scroll range for each step
-                // const opacity = useTransform(scrollYProgress, 
-                //   [(index) / STEPS.length, (index + 0.5) / STEPS.length, (index + 1) / STEPS.length], 
-                //   [0, 1, 0]
-                // ); 
-
-                // Simpler logic: show card if scroll is within this step's "zone"
-                // Actually framer-motion approach for "sticky reveal" is tricky with just scrollYProgress of container
-                // often better to use map and sticky content logic.
-                // Let's use a simpler visual approach: All cards stacked, revealing on scroll
-
-                return (
-                  <motion.div
-                    key={index}
-                    className={`absolute inset-0 flex items-center justify-center p-12 text-center h-full w-full bg-gradient-to-br from-background via-background to-secondary/5`}
-                    style={{
-                      opacity: useTransform(
-                        scrollYProgress,
-                        [index * 0.2, index * 0.2 + 0.1, index * 0.2 + 0.2 + 0.05], // Reveal, Hold, Fade
-                        [0, 1, 0]
-                      ),
-                      scale: useTransform(
-                        scrollYProgress,
-                        [index * 0.2, index * 0.2 + 0.1],
-                        [0.8, 1]
-                      ),
-                      zIndex: STEPS.length - index
-                    }}
-                  >
-                    <div className="flex flex-col items-center">
-                      <div className={`w-24 h-24 rounded-3xl mb-8 flex items-center justify-center shadow-2xl ${step.color} shadow-${step.color}/20`}>
-                        <step.icon className="w-10 h-10 text-white" />
-                      </div>
-                      <h3 className="text-3xl font-bold text-foreground mb-4">{step.title}</h3>
-                      <p className="text-lg text-secondary-surface">{step.description}</p>
-                    </div>
-                  </motion.div>
-                );
-              })}
+              {STEPS.map((step, index) => (
+                <WorkflowStepCard
+                  key={index}
+                  step={step}
+                  index={index}
+                  scrollYProgress={scrollYProgress}
+                />
+              ))}
 
               {/* Default Empty State / Grid Background */}
               <div className="absolute inset-0 z-[-1] opacity-20 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px]"></div>

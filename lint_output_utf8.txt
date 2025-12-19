@@ -1,0 +1,77 @@
+﻿
+> main-website@0.1.0 lint
+> eslint
+
+
+D:\KIMOVA AI MAIN WEBSITE\main-website\src\app\(main)\about\page.tsx
+    9:23   warning  'Users' is defined but never used                                @typescript-eslint/no-unused-vars
+   61:74   error    `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`  react/no-unescaped-entities
+   61:109  error    `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`  react/no-unescaped-entities
+  114:110  error    `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`  react/no-unescaped-entities
+  114:114  error    `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`  react/no-unescaped-entities
+
+D:\KIMOVA AI MAIN WEBSITE\main-website\src\app\(main)\blog\[slug]\page.tsx
+   10:31   warning  'Tag' is defined but never used                                  @typescript-eslint/no-unused-vars
+   10:36   warning  'Share2' is defined but never used                               @typescript-eslint/no-unused-vars
+  102:56   error    `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`  react/no-unescaped-entities
+  107:33   error    `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`  react/no-unescaped-entities
+  107:154  error    `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`  react/no-unescaped-entities
+
+D:\KIMOVA AI MAIN WEBSITE\main-website\src\app\(main)\blog\page.tsx
+  10:34  warning  'Tag' is defined but never used  @typescript-eslint/no-unused-vars
+
+D:\KIMOVA AI MAIN WEBSITE\main-website\src\app\(main)\schedule-demo\page.tsx
+  5:10  warning  'motion' is defined but never used  @typescript-eslint/no-unused-vars
+
+D:\KIMOVA AI MAIN WEBSITE\main-website\src\components\Layouts\AuditWorkflow.tsx
+  88:32  error  React Hook "useTransform" cannot be called inside a callback. React Hooks must be called in a React function component or a custom React Hook function  react-hooks/rules-of-hooks
+  93:30  error  React Hook "useTransform" cannot be called inside a callback. React Hooks must be called in a React function component or a custom React Hook function  react-hooks/rules-of-hooks
+
+D:\KIMOVA AI MAIN WEBSITE\main-website\src\components\Layouts\HeroBanner.tsx
+  24:9  warning  'contentX' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  25:9  warning  'contentY' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+D:\KIMOVA AI MAIN WEBSITE\main-website\src\components\Layouts\HolographicSection.tsx
+  6:43  warning  'Lock' is defined but never used      @typescript-eslint/no-unused-vars
+  6:49  warning  'BarChart' is defined but never used  @typescript-eslint/no-unused-vars
+
+D:\KIMOVA AI MAIN WEBSITE\main-website\src\components\ui\SearchInput.tsx
+   46:13  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+D:\KIMOVA AI MAIN WEBSITE\main-website\src\components\ui\SearchInput.tsx:46:13
+  44 |     useEffect(() => {
+  45 |         if (!query.trim()) {
+> 46 |             setResults([]);
+     |             ^^^^^^^^^^ Avoid calling setState() directly within an effect
+  47 |             return;
+  48 |         }
+  49 |  react-hooks/set-state-in-effect
+  145:77  error  `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            react/no-unescaped-entities
+  145:85  error  `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            react/no-unescaped-entities
+
+D:\KIMOVA AI MAIN WEBSITE\main-website\src\components\ui\ThemeToggle\ThemeToggle.tsx
+  26:7  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+D:\KIMOVA AI MAIN WEBSITE\main-website\src\components\ui\ThemeToggle\ThemeToggle.tsx:26:7
+  24 |     const savedTheme = localStorage.getItem("theme") as Theme | null;
+  25 |     if (savedTheme) {
+> 26 |       applyTheme(savedTheme);
+     |       ^^^^^^^^^^ Avoid calling setState() directly within an effect
+  27 |     } else {
+  28 |       const isSystemDark = window.matchMedia(
+  29 |         "(prefers-color-scheme: dark)"  react-hooks/set-state-in-effect
+
+Γ£û 22 problems (13 errors, 9 warnings)
+

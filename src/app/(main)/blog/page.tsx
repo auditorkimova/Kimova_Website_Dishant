@@ -7,7 +7,7 @@ import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { Header } from "@/components/Layouts/Header";
 import { Footer } from "@/components/Layouts/Footer";
-import { ArrowUpRight, Calendar, Tag, Search } from "lucide-react";
+import { ArrowUpRight, Calendar, Search } from "lucide-react";
 
 import { POSTS } from "@/data/blogPosts";
 

@@ -7,7 +7,7 @@ import Link from "next/link";
 import { useParams, notFound } from "next/navigation";
 import { Header } from "@/components/Layouts/Header";
 import { Footer } from "@/components/Layouts/Footer";
-import { ArrowLeft, Calendar, Tag, Share2 } from "lucide-react";
+import { ArrowLeft, Calendar } from "lucide-react";
 import { motion } from "framer-motion";
 import { POSTS } from "@/data/blogPosts";
 
@@ -99,12 +99,12 @@ export default function BlogDetailPage() {
 
                             <h3>Why Traditional Auditing Fails AI</h3>
                             <p>
-                                Stagnant checklists don't work for probabilistic systems. Large Language Models (LLMs) are non-deterministic, meaning the same input can yield different outputs.
+                                Stagnant checklists don&apos;t work for probabilistic systems. Large Language Models (LLMs) are non-deterministic, meaning the same input can yield different outputs.
                                 Traditional software auditing assumes deterministic behavior.
                             </p>
 
                             <blockquote>
-                                "The goal of AI governance is not just to prevent bad things from happening, but to enable good things to scale securely."
+                                &quot;The goal of AI governance is not just to prevent bad things from happening, but to enable good things to scale securely.&quot;
                             </blockquote>
 
                             <h3>The Kimova Approach</h3>
