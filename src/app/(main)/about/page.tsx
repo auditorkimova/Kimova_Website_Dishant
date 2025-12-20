@@ -3,19 +3,23 @@
 
 import React from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { Header } from "@/components/Layouts/Header";
 import { Footer } from "@/components/Layouts/Footer";
 import { Shield, Eye, Zap } from "lucide-react";
 
 export default function AboutPage() {
+    const { scrollYProgress } = useScroll();
+    const opacity = useTransform(scrollYProgress, [0, 0.2], [1, 0]);
+    const scale = useTransform(scrollYProgress, [0, 0.2], [1, 0.95]);
+
     return (
         <>
             <Header />
             <main className="min-h-screen bg-[var(--color-surface)] selection:bg-[var(--color-accent)] selection:text-white">
 
                 {/* 1. Hero Section */}
-                <section className="relative h-[80vh] flex items-center justify-center overflow-hidden">
+                <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden pt-20">
                     {/* Background Image */}
                     <div className="absolute inset-0 z-0">
                         <Image
@@ -26,9 +30,19 @@ export default function AboutPage() {
                             priority
                         />
                         <div className="absolute inset-0 bg-gradient-to-b from-[var(--color-surface)]/10 via-[var(--color-surface)]/50 to-[var(--color-surface)]"></div>
+
+                        {/* Futuristic Backdrop Elements - Unified Style */}
+                        <div className="absolute top-[-20%] left-[-10%] w-[70%] h-[70%] bg-[var(--color-accent)]/10 blur-[150px] rounded-full animate-pulse" />
+                        <div className="absolute bottom-[-10%] right-[-10%] w-[60%] h-[60%] bg-blue-600/10 blur-[150px] rounded-full" />
+
+                        {/* Grid Pattern */}
+                        <div className="absolute inset-0 bg-[linear-gradient(to_right,var(--color-text)_0.03,transparent_1px),linear-gradient(to_bottom,var(--color-text)_0.03,transparent_1px)] bg-[size:40px_40px] opacity-[0.2] dark:opacity-100" />
                     </div>
 
-                    <div className="relative z-10 text-center px-4 max-w-4xl mx-auto mt-20">
+                    <motion.div
+                        style={{ opacity, scale }}
+                        className="relative z-10 text-center px-4 max-w-5xl mx-auto"
+                    >
                         <motion.h1
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
@@ -46,7 +60,7 @@ export default function AboutPage() {
                         >
                             We ensure that as Artificial Intelligence advances, it remains safe, compliant, and beneficial for humanity.
                         </motion.p>
-                    </div>
+                    </motion.div>
                 </section>
 
                 {/* 2. Mission Statement */}

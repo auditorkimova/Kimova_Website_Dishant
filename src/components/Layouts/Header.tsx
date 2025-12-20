@@ -36,7 +36,7 @@ export const Header: React.FC = () => {
 
           {/* Desktop Nav */}
           <nav className="hidden md:flex items-center space-x-1">
-            {["Services", "About", "Blog"].map((item) => {
+            {["Services", "About", "Team", "Blog", "Contact"].map((item) => {
               if (item === "Services") {
                 return (
                   <div
@@ -113,7 +113,7 @@ export const Header: React.FC = () => {
               <SearchInput />
             </div>
 
-            {["Services", "About", "Blog"].map((item) => {
+            {["Services", "About", "Team", "Blog", "Contact"].map((item) => {
               if (item === "Services") {
                 return (
                   <div key={item} className="flex flex-col border-b border-foreground/5 last:border-0">
@@ -169,7 +169,7 @@ export const Header: React.FC = () => {
                 </Link>
               );
             })}
-            <Button className="w-full rounded-full mt-6 py-6 text-lg font-bold shadow-xl shadow-[var(--color-accent)]/20">Get Started</Button>
+            <Button variant="primary-slide" size="sm" className="rounded-full shadow-lg shadow-[var(--color-accent)]/20">Get Started</Button>
           </motion.div>
         )}
       </AnimatePresence>

@@ -14,11 +14,11 @@ export default function Home() {
             <Header />
             <HeroBanner />
             <ImageGallery />
-            <StreamParallax />
             <HolographicSection />
             <AuditWorkflow />
             <VideoShowcase />
             <AuditToolSlider />
+            <StreamParallax />
             <Footer />
         </>
     );

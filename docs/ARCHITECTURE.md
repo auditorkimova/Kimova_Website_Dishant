@@ -19,7 +19,8 @@ The Kimova AI website is built as a high-performance, modern web application usi
 ```text
 src/
 ├── app/                  # Next.js App Router (Routes, Layouts, CSS)
-│   ├── (main)/           # Main marketing pages (Home, About, Services)
+│   ├── (main)/           # Main marketing pages (Home, About, Team, Services, Contact, AI Audit, Audit Scribe, Policy Analyser, Ask ISMS)
+│   ├── (main)/legal/     # Legal documents (Impressum, Privacy, Cookies, Terms, etc.)
 │   ├── blog/             # Blog and content pages
 │   ├── globals.css       # Global styles and Tailwind imports
 │   └── layout.tsx        # Root layout

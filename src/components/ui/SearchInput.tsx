@@ -17,9 +17,25 @@ type SearchResult = {
 // Static pages to include in search
 const STATIC_PAGES: SearchResult[] = [
     { id: "home", title: "Home", type: "Page", href: "/" },
-    { id: "services", title: "Services", type: "Page", href: "/services" },
     { id: "about", title: "About Us", type: "Page", href: "/about" },
-    { id: "blog", title: "Blog", type: "Page", href: "/blog" },
+    { id: "team", title: "Our Team", type: "Page", href: "/team" },
+    { id: "blog", title: "Blog & Insights", type: "Page", href: "/blog" },
+    { id: "contact", title: "Contact Us", type: "Page", href: "/contact" },
+    { id: "demo", title: "Schedule a Demo", type: "Page", href: "/schedule-demo" },
+
+    // Services
+    { id: "ai-audit", title: "AI Audit (TurboAudit)", type: "Page", href: "/services/ai-audit" },
+    { id: "policy-analyser", title: "Policy Analyser", type: "Page", href: "/services/policy-analyser" },
+    { id: "ask-isms", title: "Ask ISMS Expert", type: "Page", href: "/services/ask-isms" },
+    { id: "audit-scribe", title: "Audit Scribe (AI Reports)", type: "Page", href: "/services/audit-scribe" },
+
+    // Legal
+    { id: "impressum", title: "Impressum (Legal Disclosure)", type: "Page", href: "/legal/impressum" },
+    { id: "privacy", title: "Privacy Policy", type: "Page", href: "/legal/privacy" },
+    { id: "cookies", title: "Cookie Policy", type: "Page", href: "/legal/cookies" },
+    { id: "terms", title: "Terms of Use", type: "Page", href: "/legal/terms" },
+    { id: "donotsell", title: "Do Not Sell My Info", type: "Page", href: "/legal/donotsell" },
+    { id: "hyperlink", title: "Hyperlink Agreement", type: "Page", href: "/legal/hyperlink" },
 ];
 
 export const SearchInput = () => {

@@ -24,6 +24,8 @@ This project uses a modular component-based architecture. Components are categor
 - **`Dropdown/`**: Accessible dropdown menus.
 - **`MouseGradient.tsx`**: A subtle cursor-following gradient effect used for visual flair.
 - **`YouTubeFrame.tsx`**: A wrapper for embedding YouTube videos with custom styling.
+- **`ContactForm.tsx`**: A premium contact form with validation and animations.
+
 
 ## 🎨 Best Practices
 

@@ -135,9 +135,11 @@ export const HeroBanner: React.FC = () => {
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 1, duration: 0.5 }}
         >
-          <Button variant="primary-slide" size="lg" className="h-14 px-8 text-lg rounded-full shadow-lg shadow-accent-main/20 flex-nowrap">
-            Start Free Audit
-          </Button>
+          <Link href="/contact">
+            <Button variant="primary-slide" size="lg" className="h-14 px-8 text-lg rounded-full shadow-lg shadow-accent-main/20 flex-nowrap">
+              Start Free Audit
+            </Button>
+          </Link>
 
           <Link href="/schedule-demo" className="flex items-center space-x-3 text-foreground font-medium hover:opacity-80 transition group">
             <div className="w-12 h-12 rounded-full border border-secondary/20 flex items-center justify-center group-hover:scale-110 transition duration-300">

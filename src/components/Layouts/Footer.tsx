@@ -41,15 +41,15 @@ const FOOTER_LINKS = [
   {
     title: "Legal",
     links: [
+      { name: "Impressum", href: "/legal/impressum" },
       { name: "Privacy Policy", href: "/legal/privacy" },
       { name: "Cookie Policy", href: "/legal/cookies" },
       { name: "Terms of Use", href: "/legal/terms" },
       {
-        name: "Do not sell/share my personal information",
+        name: "Do Not Sell My Information",
         href: "/legal/donotsell",
       },
       { name: "Hyperlink Agreement", href: "/legal/hyperlink" },
-      { name: "Client Portal Login", href: "https://portal.kimova.ai" },
     ],
   },
 ];

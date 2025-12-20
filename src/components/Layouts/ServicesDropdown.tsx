@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, ShieldCheck, Cpu, Lock, FileCode, Server } from "lucide-react";
+import { ArrowRight, Cpu, FileCode, FileText, MessageSquare } from "lucide-react";
 
 // Define the services data structure
 interface ServiceItem {
@@ -15,34 +15,28 @@ interface ServiceItem {
 
 export const services: ServiceItem[] = [
   {
-    title: "AI Model Audits",
-    href: "/services/model-audits",
-    description: " comprehensive evaluation of your AI models for bias, robustness, and performance consistency.",
+    title: "AI Audit",
+    href: "/services/ai-audit",
+    description: "Comprehensive evaluation of your AI models for bias, robustness, and performance consistency.",
     icon: Cpu,
   },
   {
-    title: "Compliance Checking",
-    href: "/services/compliance",
-    description: "Ensure your AI systems meet global regulatory standards including EU AI Act and GDPR.",
-    icon: ShieldCheck,
+    title: "Policy Analyser",
+    href: "/services/policy-analyser",
+    description: "Instantly analyze policy content to identify gaps against controls like ISO 27001.",
+    icon: FileText,
   },
   {
-    title: "Risk Assessment",
-    href: "/services/risk",
-    description: "Identify and mitigate potential security vulnerabilities and operational risks in your AI pipeline.",
-    icon: Lock,
+    title: "Ask ISMS",
+    href: "/services/ask-isms",
+    description: "Get instant, expert-like guidance on ISO 27001 controls and implementation steps.",
+    icon: MessageSquare,
   },
   {
-    title: "Code Security",
-    href: "/services/code-security",
-    description: "Deep static analysis of your source code to prevent injection attacks and logic flaws.",
+    title: "Audit Scribe",
+    href: "/services/audit-scribe",
+    description: "Transform raw audit notes into professional, auditor-ready reports instantly using advanced AI.",
     icon: FileCode,
-  },
-  {
-    title: "Infrastructure Integrity",
-    href: "/services/infrastructure",
-    description: "Verify the security of your deployment environment and data pipelines.",
-    icon: Server,
   },
 ];
 

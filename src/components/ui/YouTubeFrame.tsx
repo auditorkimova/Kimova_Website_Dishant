@@ -19,7 +19,7 @@ export const YouTubeFrame: React.FC<YouTubeFrameProps> = ({
     return (
         <div
             className={`relative group ${className}`}
-            onMouseEnter={() => setIsLoaded(true)}
+            // onMouseEnter={() => setIsLoaded(true)}
             onClick={() => setIsLoaded(true)}
         >
             {/* 1. Outer Glow/Border Effect */}
@@ -38,11 +38,11 @@ export const YouTubeFrame: React.FC<YouTubeFrameProps> = ({
                 <div className="absolute bottom-0 right-0 w-8 h-8 border-b-2 border-r-2 border-[var(--color-accent)]/30 rounded-br-2xl pointer-events-none" />
 
                 {/* 4. Video Aspect Ratio Container */}
-                <div className="relative w-full aspect-video rounded-2xl overflow-hidden bg-black flex items-center justify-center">
+                <div className="relative w-full aspect-video rounded-2xl overflow-hidden bg-black flex items-center justify-center" style={!isLoaded ? { backgroundImage: 'url(/images/intro-kimova-thumbnail.jpg)', backgroundSize: "cover", backgroundPosition: 'center' } : {}}>
                     {!isLoaded ? (
-                        <div className="text-white/50 flex flex-col items-center cursor-pointer">
-                            <div className="w-16 h-16 rounded-full bg-[var(--color-accent)]/20 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                                <span className="text-3xl">▶</span>
+                        <div className="flex flex-col items-center cursor-pointer " >
+                            <div className="w-16 h-16 rounded-full bg-[var(--color-surface)]/80 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                                <span className="text-3xl ml-1">▶</span>
                             </div>
                             <span className="text-sm font-medium tracking-wide">Load Demo</span>
                         </div>

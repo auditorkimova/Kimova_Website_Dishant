@@ -2,6 +2,7 @@
 
 import React, { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
+import Link from "next/link";
 import { ListChecks, Zap, Search, Bot, ArrowRight } from "lucide-react";
 import { Button } from "../ui/Button/Button";
 
@@ -16,6 +17,7 @@ const TOOLKIT_ITEMS = [
       "Manage your audit lifecycle end-to-end: secure document storage, task assignment, and seamless team collaboration.",
     gradient: "from-indigo-500/20 to-blue-600/5",
     border: "border-indigo-500/20",
+    href: "/services/ai-audit",
   },
   {
     id: 1,
@@ -26,6 +28,7 @@ const TOOLKIT_ITEMS = [
       "Transform raw audit notes into polished reports. Auto-generate summaries and action plans with guaranteed data integrity.",
     gradient: "from-blue-500/20 to-cyan-500/5",
     border: "border-blue-500/20",
+    href: "/services/audit-scribe",
   },
   {
     id: 2,
@@ -36,6 +39,7 @@ const TOOLKIT_ITEMS = [
       "Clause-by-clause analysis against standards like ISO 42001. Identify compliance gaps and map evidence instantly.",
     gradient: "from-teal-500/20 to-emerald-500/5",
     border: "border-teal-500/20",
+    href: "/services/policy-analyser",
   },
   {
     id: 3,
@@ -46,6 +50,7 @@ const TOOLKIT_ITEMS = [
       "Access instant, reliable guidance on ISO methodology, control requirements, and AI-specific compliance on-demand.",
     gradient: "from-purple-500/20 to-pink-500/5",
     border: "border-purple-500/20",
+    href: "/services/ask-isms",
   },
 ];
 
@@ -96,9 +101,11 @@ export const AuditToolSlider: React.FC = () => {
               </div>
 
               <div className="relative z-10 mt-8">
-                <Button variant="ghost" className="p-0 hover:bg-transparent text-accent-main group-hover:translate-x-2 transition-transform">
-                  Explore Module <ArrowRight className="ml-2 w-5 h-5" />
-                </Button>
+                <Link href={item.href}>
+                  <Button variant="ghost" className="p-0 hover:bg-transparent text-accent-main group-hover:translate-x-2 transition-transform">
+                    Explore Module <ArrowRight className="ml-2 w-5 h-5" />
+                  </Button>
+                </Link>
               </div>
             </div>
           ))}
