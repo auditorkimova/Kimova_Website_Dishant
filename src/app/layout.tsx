@@ -9,7 +9,12 @@ import { GoogleAnalytics } from "@/components/Analytics/GoogleAnalytics";
 import { BingAnalytics } from "@/components/Analytics/BingAnalytics";
 import { site, company, seo } from "@/config/env";
 
-const inter = Inter({ subsets: ["latin"] });
+const inter = Inter({
+  subsets: ["latin"],
+  display: 'swap',
+  preload: true,
+  variable: '--font-inter',
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),

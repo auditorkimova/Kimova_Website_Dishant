@@ -1,0 +1,11 @@
+:root {
+  --color-accent: #f59e0b;
+  --color-accent1: #92400e;
+  --color-accent-rgb: 146, 64, 14;
+}
+
+[data-theme="light"] {
+  --color-accent: #d97706;
+  --color-accent1: #fbbf24;
+  --color-accent-rgb: 251, 191, 36;
+}

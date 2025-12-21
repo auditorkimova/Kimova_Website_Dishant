@@ -14,6 +14,7 @@ import {
   Mail,
 } from "lucide-react";
 import { company, contact, social } from "@/config/env";
+import { ColorSchemeSwitcher } from "@/components/ui/ColorSchemeSwitcher";
 
 // Data structure for the footer navigation
 const FOOTER_LINKS = [
@@ -151,6 +152,11 @@ export const Footer: React.FC = () => {
               >
                 <Youtube className="w-6 h-6" />
               </a>
+            </div>
+
+            {/* Color Scheme Switcher */}
+            <div className="mb-8">
+              <ColorSchemeSwitcher />
             </div>
 
             <h4 className="text-lg font-bold uppercase mb-4 tracking-wider border-b border-blue-500/50 pb-2">

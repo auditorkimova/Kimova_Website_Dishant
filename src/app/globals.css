@@ -1,13 +1,9 @@
 @import "tailwindcss";
 
-@import "../styles/themes/blue.css";
 /* 
-  SWAP THEMES HERE:
-  @import "../styles/themes/blue.css"; // default theme is blue
-  @import "../styles/themes/red.css";
-  @import "../styles/themes/green.css";
-  @import "../styles/themes/orange.css";
-  @import "../styles/themes/purple.css";
+  Color schemes are now dynamically loaded via the ColorSchemeSwitcher component.
+  Available themes: blue, red, green, orange, purple
+  Users can switch themes from the footer without editing this file.
 */
 
 :root {
