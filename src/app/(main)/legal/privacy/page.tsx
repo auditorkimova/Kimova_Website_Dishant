@@ -17,9 +17,8 @@ export default function PrivacyPolicyPage() {
             <Header />
             <main className="min-h-screen bg-[var(--color-surface)] selection:bg-[var(--color-accent)] selection:text-white">
 
-                {/* 1. Hero Section */}
                 <section className="relative min-h-[60vh] flex items-center justify-center overflow-hidden pt-20">
-                    <div className="max-w-7xl absolute inset-0 z-0">
+                    <div className="absolute inset-0 z-0">
                         <Image
                             src="/images/gallery/image1.jpg"
                             alt="Privacy and Data Protection"
@@ -39,7 +38,7 @@ export default function PrivacyPolicyPage() {
 
                     <motion.div
                         style={{ opacity: opacityHero, scale: scaleHero }}
-                        className="max-w-7xl relative z-10 text-center px-4 max-w-4xl mx-auto"
+                        className="relative z-10 text-center px-4 max-w-7xl mx-auto"
                     >
                         <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[var(--color-accent)]/10 border border-[var(--color-accent)]/20 text-[var(--color-accent)] text-sm font-semibold mb-8">
                             <ShieldCheck size={16} /> ISO 27001 Certified Protection
@@ -48,7 +47,7 @@ export default function PrivacyPolicyPage() {
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.8 }}
-                            className="text-6xl md:text-8xl font-bold tracking-tighter text-[var(--color-text)] mb-6"
+                            className="text-4xl sm:text-6xl md:text-8xl font-bold tracking-tighter text-[var(--color-text)] mb-6"
                         >
                             Privacy <span className="text-[var(--color-accent)]">Policy</span>
                         </motion.h1>
@@ -59,7 +58,7 @@ export default function PrivacyPolicyPage() {
                 </section>
 
                 {/* 2. Content Section */}
-                <section className="max-w-7xl py-24 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
+                <section className="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
                     <motion.div
                         initial={{ opacity: 0, y: 30 }}
                         whileInView={{ opacity: 1, y: 0 }}

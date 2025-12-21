@@ -19,7 +19,7 @@ export default function CookiePolicyPage() {
 
                 {/* 1. Hero Section */}
                 <section className="relative min-h-[60vh] flex items-center justify-center overflow-hidden pt-20">
-                    <div className="min-w-7xl absolute inset-0 z-0">
+                    <div className="absolute inset-0 z-0">
                         <Image
                             src="/images/gallery/image4.jpg"
                             alt="Cookie Policy"
@@ -38,13 +38,13 @@ export default function CookiePolicyPage() {
 
                     <motion.div
                         style={{ opacity, scale }}
-                        className="min-w-7xl relative z-10 text-center px-4 max-w-4xl mx-auto"
+                        className="relative z-10 text-center px-4 max-w-7xl mx-auto"
                     >
                         <motion.h1
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.8 }}
-                            className="text-6xl md:text-8xl font-bold tracking-tighter text-[var(--color-text)] mb-6"
+                            className="text-4xl sm:text-6xl md:text-8xl font-bold tracking-tighter text-[var(--color-text)] mb-6"
                         >
                             Cookie <span className="text-[var(--color-accent)]">Policy</span>
                         </motion.h1>
@@ -55,7 +55,7 @@ export default function CookiePolicyPage() {
                 </section>
 
                 {/* 2. Content Section */}
-                <section className="min-w-7xl py-24 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
+                <section className="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
                     <motion.div
                         initial={{ opacity: 0, y: 30 }}
                         whileInView={{ opacity: 1, y: 0 }}
