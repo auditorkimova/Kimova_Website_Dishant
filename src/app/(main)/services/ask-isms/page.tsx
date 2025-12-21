@@ -27,7 +27,7 @@ export default function AskISMSPage() {
             <main className="min-h-screen bg-[var(--color-surface)] selection:bg-[var(--color-accent)] selection:text-white">
 
                 {/* 1. Hero Section (Cinematic UI) */}
-                <section className="relative min-h-[100vh] flex items-center justify-center overflow-hidden pt-15">
+                <section className="relative min-h-[100vh] flex items-center justify-center overflow-hidden pt-25">
                     <div className="absolute inset-0 z-0">
                         <Image
                             src="/images/gallery/image4.jpg"
@@ -256,8 +256,8 @@ export default function AskISMSPage() {
                 </section>
 
                 {/* 4. CTA Section */}
-                <section className="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto text-center">
-                    <div className="relative rounded-[50px] overflow-hidden border border-foreground/10 p-12 md:p-24 group">
+                <section className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto text-center">
+                    <div className="relative rounded-3xl sm:rounded-[50px] overflow-hidden border border-foreground/10 p-6 sm:p-12 md:p-16 lg:p-24 group">
                         <div className="absolute inset-0 bg-background/50 backdrop-blur-3xl z-0" />
                         <div className="absolute top-0 left-0 w-full h-full bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-[0.03]" />
                         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-[var(--color-accent)]/5 blur-[120px] rounded-full -z-10 group-hover:bg-[var(--color-accent)]/10 transition-colors duration-1000" />
@@ -266,24 +266,24 @@ export default function AskISMSPage() {
                             <motion.div
                                 whileInView={{ scale: [1, 1.05, 1] }}
                                 transition={{ repeat: Infinity, duration: 4 }}
-                                className="w-20 h-20 bg-[var(--color-accent)] rounded-3xl mx-auto flex items-center justify-center text-white shadow-2xl shadow-[var(--color-accent)]/40 mb-10"
+                                className="w-16 h-16 sm:w-20 sm:h-20 bg-[var(--color-accent)] rounded-2xl sm:rounded-3xl mx-auto flex items-center justify-center text-white shadow-2xl shadow-[var(--color-accent)]/40 mb-8 sm:mb-10"
                             >
-                                <Sparkles size={40} />
+                                <Sparkles size={32} className="sm:w-10 sm:h-10" />
                             </motion.div>
-                            <h2 className="text-5xl md:text-7xl font-bold text-[var(--color-text)] mb-8 tracking-tighter">
+                            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-[var(--color-text)] mb-6 sm:mb-8 tracking-tighter leading-tight">
                                 Stop Searching.<br />Start <span className="text-[var(--color-accent)]">Asking.</span>
                             </h2>
-                            <p className="text-xl md:text-2xl text-[var(--color-secondary-surface)] max-w-2xl mx-auto mb-12 font-medium">
+                            <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-[var(--color-secondary-surface)] max-w-2xl mx-auto mb-8 sm:mb-12 font-medium px-2">
                                 Experience the power of a world-class ISO 27001 auditor at your fingertips, 24/7.
                             </p>
-                            <div className="flex flex-col sm:flex-row gap-6 justify-center">
-                                <Link href="/contact">
-                                    <Button size="lg" className="h-16 px-12 rounded-2xl text-lg font-bold shadow-2xl shadow-[var(--color-accent)]/20" variant="primary-slide">
+                            <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center items-stretch sm:items-center">
+                                <Link href="/contact" className="w-full sm:w-auto">
+                                    <Button size="lg" className="w-full sm:w-auto h-12 sm:h-14 px-6 sm:px-8 rounded-2xl text-base sm:text-lg font-bold shadow-2xl shadow-[var(--color-accent)]/20" variant="primary-slide">
                                         Start Free Chat
                                     </Button>
                                 </Link>
-                                <Link href="/schedule-demo">
-                                    <Button size="lg" variant="outline" className="h-16 px-12 rounded-2xl text-lg font-semibold border-foreground/10 hover:bg-foreground/5 backdrop-blur-md">
+                                <Link href="/schedule-demo" className="w-full sm:w-auto">
+                                    <Button size="lg" variant="outline" className="w-full sm:w-auto h-12 sm:h-14 px-6 sm:px-8 rounded-2xl text-base sm:text-lg font-semibold border-foreground/10 hover:bg-foreground/5 backdrop-blur-md">
                                         Book Enterprise Demo
                                     </Button>
                                 </Link>

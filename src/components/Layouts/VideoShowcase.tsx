@@ -5,6 +5,7 @@ import React from "react";
 import { YouTubeFrame } from "../ui/YouTubeFrame";
 import { motion } from "framer-motion";
 import { PlayCircle } from "lucide-react";
+import { company, youtube } from "@/config/env";
 
 export const VideoShowcase: React.FC = () => {
     return (
@@ -32,7 +33,7 @@ export const VideoShowcase: React.FC = () => {
                         transition={{ duration: 0.6, delay: 0.1 }}
                         className="text-4xl md:text-5xl font-bold tracking-tight text-[var(--color-text)] mb-6"
                     >
-                        See Kimova <span className="text-[var(--color-accent)]">In Action</span>
+                        See {company.name.split(' ')[0]} <span className="text-[var(--color-accent)]">In Action</span>
                     </motion.h2>
 
                     <motion.p
@@ -52,8 +53,8 @@ export const VideoShowcase: React.FC = () => {
                     transition={{ duration: 0.8, ease: "easeOut" }}
                     className="max-w-5xl mx-auto"
                 >
-                    {/* Using a placeholder ID. You can update this with your actual YT ID */}
-                    <YouTubeFrame videoId="f4PHTb6T5T4" title="Kimova AI Platform Demo" />
+                    {/* Using video ID from environment configuration */}
+                    <YouTubeFrame videoId={youtube.introVideoId} title={`${company.name} Platform Demo`} />
                 </motion.div>
             </div>
         </section>

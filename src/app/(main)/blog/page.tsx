@@ -21,6 +21,8 @@ export default function BlogPage() {
 
     const [selectedCategory, setSelectedCategory] = useState("All");
     const [searchQuery, setSearchQuery] = useState("");
+    const [currentPage, setCurrentPage] = useState(1);
+    const postsPerPage = 6; // Number of posts per page
 
     const filteredPosts = POSTS.filter(post => {
         const matchesCategory = selectedCategory === "All" || post.category === selectedCategory;
@@ -28,6 +30,17 @@ export default function BlogPage() {
             post.excerpt.toLowerCase().includes(searchQuery.toLowerCase());
         return matchesCategory && matchesSearch;
     });
+
+    // Pagination calculations
+    const totalPages = Math.ceil(filteredPosts.length / postsPerPage);
+    const startIndex = (currentPage - 1) * postsPerPage;
+    const endIndex = startIndex + postsPerPage;
+    const currentPosts = filteredPosts.slice(startIndex, endIndex);
+
+    // Reset to page 1 when filters change
+    React.useEffect(() => {
+        setCurrentPage(1);
+    }, [selectedCategory, searchQuery]);
 
     return (
         <>
@@ -124,7 +137,7 @@ export default function BlogPage() {
                         className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
                     >
                         <AnimatePresence>
-                            {filteredPosts.map((post) => (
+                            {currentPosts.map((post) => (
                                 <Link href={`/blog/${post.slug}`} key={post.id} className="block h-full">
                                     <motion.article
                                         layout
@@ -174,6 +187,49 @@ export default function BlogPage() {
                             ))}
                         </AnimatePresence>
                     </motion.div>
+
+                    {/* Pagination Controls */}
+                    {totalPages > 1 && (
+                        <motion.div
+                            initial={{ opacity: 0, y: 20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            className="mt-16 flex items-center justify-center gap-2"
+                        >
+                            {/* Previous Button */}
+                            <button
+                                onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
+                                disabled={currentPage === 1}
+                                className="px-4 py-2 rounded-full border border-foreground/10 text-[var(--color-text)] hover:bg-foreground/5 disabled:opacity-30 disabled:cursor-not-allowed transition-all"
+                            >
+                                Previous
+                            </button>
+
+                            {/* Page Numbers */}
+                            <div className="flex gap-2">
+                                {Array.from({ length: totalPages }, (_, i) => i + 1).map(page => (
+                                    <button
+                                        key={page}
+                                        onClick={() => setCurrentPage(page)}
+                                        className={`w-10 h-10 rounded-full font-semibold transition-all ${currentPage === page
+                                                ? "bg-[var(--color-accent)] text-white shadow-lg shadow-[var(--color-accent)]/20"
+                                                : "border border-foreground/10 text-[var(--color-text)] hover:bg-foreground/5"
+                                            }`}
+                                    >
+                                        {page}
+                                    </button>
+                                ))}
+                            </div>
+
+                            {/* Next Button */}
+                            <button
+                                onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
+                                disabled={currentPage === totalPages}
+                                className="px-4 py-2 rounded-full border border-foreground/10 text-[var(--color-text)] hover:bg-foreground/5 disabled:opacity-30 disabled:cursor-not-allowed transition-all"
+                            >
+                                Next
+                            </button>
+                        </motion.div>
+                    )}
 
                     {filteredPosts.length === 0 && (
                         <div className="text-center py-24">

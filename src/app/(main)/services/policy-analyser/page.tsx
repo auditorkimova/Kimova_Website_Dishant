@@ -83,10 +83,10 @@ export default function PolicyAnalyserPage() {
                             transition={{ duration: 0.8, delay: 0.4, ease: "easeOut" }}
                             className="mt-10 flex flex-wrap justify-center gap-4"
                         >
-                            <Button variant="primary-slide" size="lg" className="rounded-2xl h-16 px-10 text-lg shadow-xl shadow-[var(--color-accent)]/20">
+                            <Button variant="primary-slide" size="lg" className="rounded-2xl h-14 px-8 text-lg shadow-xl shadow-[var(--color-accent)]/20">
                                 Analyze My First Policy
                             </Button>
-                            <Button variant="outline" size="lg" className="rounded-2xl h-16 px-10 text-lg border-foreground/10 hover:bg-foreground/5">
+                            <Button variant="outline" size="lg" className="rounded-2xl h-14 px-8 text-lg border-foreground/10 hover:bg-foreground/5">
                                 View Sample Report
                             </Button>
                         </motion.div>
@@ -238,27 +238,27 @@ export default function PolicyAnalyserPage() {
                 </section>
 
                 {/* 5. CTA Section - Redesigned to be glassy */}
-                <section className="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-                    <div className="relative rounded-[50px] overflow-hidden border border-foreground/10 p-12 md:p-24 text-center group">
+                <section className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+                    <div className="relative rounded-3xl sm:rounded-[50px] overflow-hidden border border-foreground/10 p-6 sm:p-12 md:p-16 lg:p-24 text-center group">
                         <div className="absolute inset-0 bg-background/50 backdrop-blur-3xl z-0" />
                         <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-[var(--color-accent)]/5 blur-[120px] rounded-full -translate-y-1/2 translate-x-1/2 group-hover:bg-[var(--color-accent)]/10 transition-colors" />
                         <div className="absolute bottom-0 left-0 w-[300px] h-[300px] bg-blue-600/5 blur-[100px] rounded-full translate-y-1/2 -translate-x-1/2" />
 
                         <div className="relative z-10">
-                            <h2 className="text-5xl md:text-7xl font-bold text-[var(--color-text)] mb-8 tracking-tighter">
-                                Stop Reviewing <br />Start <span className="text-[var(--color-accent)]">Optimizing.</span>
+                            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-[var(--color-text)] mb-6 sm:mb-8 tracking-tighter leading-tight">
+                                Stop Reviewing <br className="hidden sm:block" />Start <span className="text-[var(--color-accent)]">Optimizing.</span>
                             </h2>
-                            <p className="text-xl md:text-2xl text-[var(--color-secondary-surface)] max-w-3xl mx-auto mb-12 font-medium">
+                            <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-[var(--color-secondary-surface)] max-w-3xl mx-auto mb-8 sm:mb-12 font-medium px-2">
                                 Ready to witness the power of AI Policy Analysis? Join hundreds of organizations moving to automated governance.
                             </p>
-                            <div className="flex flex-col sm:flex-row gap-6 justify-center">
-                                <Link href="/schedule-demo">
-                                    <Button size="lg" className="h-16 px-12 rounded-2xl text-lg font-bold shadow-2xl shadow-[var(--color-accent)]/20" variant="primary-slide">
+                            <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center items-stretch sm:items-center">
+                                <Link href="/schedule-demo" className="w-full sm:w-auto">
+                                    <Button size="lg" className="w-full sm:w-auto h-12 sm:h-14 px-6 sm:px-8 rounded-2xl text-base sm:text-lg font-bold shadow-2xl shadow-[var(--color-accent)]/20" variant="primary-slide">
                                         Book Personalized Demo
                                     </Button>
                                 </Link>
-                                <Link href="/contact">
-                                    <Button size="lg" variant="outline" className="h-16 px-12 rounded-2xl text-lg font-semibold border-foreground/10 hover:bg-foreground/5 backdrop-blur-md">
+                                <Link href="/contact" className="w-full sm:w-auto">
+                                    <Button size="lg" variant="outline" className="w-full sm:w-auto h-12 sm:h-14 px-6 sm:px-8 rounded-2xl text-base sm:text-lg font-semibold border-foreground/10 hover:bg-foreground/5 backdrop-blur-md">
                                         Talk to an Expert
                                     </Button>
                                 </Link>

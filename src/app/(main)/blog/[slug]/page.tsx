@@ -1,7 +1,7 @@
 // src/app/(main)/blog/[slug]/page.tsx
 "use client";
 
-import React from "react";
+import React, { useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useParams, notFound } from "next/navigation";
@@ -16,6 +16,11 @@ import { POSTS } from "@/data/blogPosts";
 export default function BlogDetailPage() {
     const { slug } = useParams();
     const post = POSTS.find((p) => p.slug === slug);
+
+    // Scroll to top when page loads
+    useEffect(() => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }, [slug]);
 
     if (!post) {
         return notFound();
@@ -50,7 +55,15 @@ export default function BlogDetailPage() {
                     </div>
 
                     <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-8 lg:p-12">
-                        <div className="max-w-4xl mx-auto">
+                        <div className="pt-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto ">
+                            <motion.h1
+                                initial={{ opacity: 0, y: 20 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ delay: 0.1 }}
+                                className="text-4xl md:text-5xl lg:text-7xl font-bold text-[var(--color-text)] leading-tight mb-8"
+                            >
+                                {post.title}
+                            </motion.h1>
                             <motion.div
                                 initial={{ opacity: 0, y: 20 }}
                                 animate={{ opacity: 1, y: 0 }}
@@ -64,21 +77,12 @@ export default function BlogDetailPage() {
                                     {post.date}
                                 </div>
                             </motion.div>
-
-                            <motion.h1
-                                initial={{ opacity: 0, y: 20 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                transition={{ delay: 0.1 }}
-                                className="text-4xl md:text-5xl lg:text-7xl font-bold text-[var(--color-text)] leading-tight mb-8"
-                            >
-                                {post.title}
-                            </motion.h1>
                         </div>
                     </div>
                 </div>
 
                 {/* Content Body */}
-                <article className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 -mt-12 relative z-10">
+                <article className="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto -mt-12 relative z-10">
                     <div className="bg-[var(--color-surface)] rounded-t-3xl p-1 md:p-0">
                         <motion.div
                             initial={{ opacity: 0 }}
@@ -131,7 +135,7 @@ export default function BlogDetailPage() {
                 </article>
 
                 {/* Footer Call to Action */}
-                <section className="max-w-4xl mx-auto px-4 mt-24 text-center">
+                <section className="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto text-center">
                     <div className="p-12 rounded-3xl bg-gradient-to-br from-[var(--color-accent)] to-blue-600 text-white shadow-2xl">
                         <h3 className="text-3xl font-bold mb-4">Ready to secure your AI?</h3>
                         <p className="text-white/80 mb-8 text-lg">Start your free audit today with Kimova AI.</p>

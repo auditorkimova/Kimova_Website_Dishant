@@ -13,6 +13,7 @@ import {
   Phone,
   Mail,
 } from "lucide-react";
+import { company, contact, social } from "@/config/env";
 
 // Data structure for the footer navigation
 const FOOTER_LINKS = [
@@ -106,37 +107,47 @@ export const Footer: React.FC = () => {
             </h4>
             <div className="flex space-x-4 mb-8">
               <a
-                href="#"
+                href={social.linkedin}
                 aria-label="LinkedIn"
                 className="text-secondary-surface hover:text-accent-main transition"
+                target="_blank"
+                rel="noopener noreferrer"
               >
                 <Linkedin className="w-6 h-6" />
               </a>
               <a
-                href="#"
+                href={social.twitter}
                 aria-label="Twitter"
                 className="text-gray-300 hover:text-blue-300 transition"
+                target="_blank"
+                rel="noopener noreferrer"
               >
                 <Twitter className="w-6 h-6" />
               </a>
               <a
-                href="#"
+                href={social.facebook}
                 aria-label="Facebook"
                 className="text-gray-300 hover:text-blue-500 transition"
+                target="_blank"
+                rel="noopener noreferrer"
               >
                 <Facebook className="w-6 h-6" />
               </a>
               <a
-                href="#"
+                href={social.instagram}
                 aria-label="Instagram"
                 className="text-gray-300 hover:text-pink-400 transition"
+                target="_blank"
+                rel="noopener noreferrer"
               >
                 <Instagram className="w-6 h-6" />
               </a>
               <a
-                href="#"
+                href={social.youtube}
                 aria-label="YouTube"
                 className="text-secondary-surface hover:text-accent-main transition"
+                target="_blank"
+                rel="noopener noreferrer"
               >
                 <Youtube className="w-6 h-6" />
               </a>
@@ -147,16 +158,16 @@ export const Footer: React.FC = () => {
             </h4>
             <div className="space-y-2">
               <a
-                href="tel:+18005550199"
+                href={`tel:${contact.phone.replace(/[^0-9+]/g, '')}`}
                 className="flex items-center text-secondary-surface hover:text-accent-main text-sm"
               >
-                <Phone className="w-4 h-4 mr-2" /> (800) 555-0199
+                <Phone className="w-4 h-4 mr-2" /> {contact.phone}
               </a>
               <a
-                href="mailto:contact@kimova.ai"
+                href={`mailto:${contact.email}`}
                 className="flex items-center text-secondary-surface hover:text-accent-main text-sm"
               >
-                <Mail className="w-4 h-4 mr-2" /> contact@kimova.ai
+                <Mail className="w-4 h-4 mr-2" /> {contact.email}
               </a>
             </div>
           </motion.div>
@@ -165,7 +176,7 @@ export const Footer: React.FC = () => {
         {/* Legal Disclaimer and Copyright */}
         <div className="pt-8 space-y-4 text-gray-400 text-sm">
           <p>
-            Kimova AI is an independent AI Auditing and Compliance firm. We
+            {company.name} is an independent AI Auditing and Compliance firm. We
             provide attestation services for AI Management Systems (AIMS) and
             specialize in ISO 42001, enterprise risk management, and data
             governance. Our services are advisory and do not constitute legal
@@ -177,7 +188,7 @@ export const Footer: React.FC = () => {
             is for general informational purposes only.
           </p>
           <p className="mt-6">
-            &copy; {new Date().getFullYear()} Kimova AI. All Rights Reserved.
+            &copy; {new Date().getFullYear()} {company.name}. All Rights Reserved.
           </p>
         </div>
       </div>

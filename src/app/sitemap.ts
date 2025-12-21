@@ -1,7 +1,8 @@
-import { MetadataRoute } from 'next'
+import type { MetadataRoute } from 'next'
+import { site } from '@/config/env'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-    const baseUrl = 'https://kimova.ai'
+    const baseUrl = site.url
 
     return [
         {

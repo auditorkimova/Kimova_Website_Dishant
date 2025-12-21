@@ -8,6 +8,7 @@ import { Menu, X, ChevronDown } from "lucide-react";
 import { ServicesDropdown, services } from "@/components/Layouts/ServicesDropdown";
 import { SearchInput } from "@/components/ui/SearchInput";
 import { ThemeToggle } from "../ui/ThemeToggle/ThemeToggle";
+import { company } from "@/config/env";
 
 export const Header: React.FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -30,7 +31,7 @@ export const Header: React.FC = () => {
               K
             </div>
             <span className="text-xl font-bold tracking-tight text-[var(--color-text)] hidden sm:block">
-              Kimova<span className="text-[var(--color-accent)]">.ai</span>
+              {company.name.split(' ')[0]}<span className="text-[var(--color-accent)]">.ai</span>
             </span>
           </Link>
 

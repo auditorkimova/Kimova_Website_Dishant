@@ -7,40 +7,40 @@ import { ScrollToTop } from "@/components/ui/ScrollToTop/ScrollToTop";
 import { CookieConsent } from "@/components/ui/CookieConsent/CookieConsent";
 import { GoogleAnalytics } from "@/components/Analytics/GoogleAnalytics";
 import { BingAnalytics } from "@/components/Analytics/BingAnalytics";
+import { site, company, seo } from "@/config/env";
 
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://kimova.ai"),
-  title: "Kimova AI | Leading AI Financial Auditing & Risk Advisory",
-  description:
-    "Expert financial auditing, tax consulting, and risk advisory services powered by intelligent AI infrastructure. Ensure compliance and security in the AI era.",
-  keywords: ["AI Audit", "Financial Auditing", "ISO 42001", "AI Compliance", "Risk Advisory"],
-  authors: [{ name: "Kimova AI Team" }],
-  creator: "Kimova AI",
-  publisher: "Kimova AI",
+  metadataBase: new URL(site.url),
+  title: site.title,
+  description: site.description,
+  keywords: seo.keywords.split(", "),
+  authors: [{ name: `${company.name} Team` }],
+  creator: company.name,
+  publisher: company.name,
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://kimova.ai",
-    title: "Kimova AI | Leading AI Financial Auditing",
-    description: "Expert AI-powered financial auditing and compliance services.",
-    siteName: "Kimova AI",
+    url: site.url,
+    title: site.title,
+    description: company.description,
+    siteName: company.name,
     images: [
       {
-        url: "/images/og-image.png",
+        url: seo.ogImagePath,
         width: 1200,
         height: 630,
-        alt: "Kimova AI Platform",
+        alt: `${company.name} Platform`,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Kimova AI | AI Financial Auditing",
-    description: "Expert AI-powered financial auditing and compliance services.",
-    images: ["/images/og-image.png"],
-    creator: "@kimova_ai",
+    title: site.title,
+    description: company.description,
+    images: [seo.ogImagePath],
+    creator: seo.twitterHandle,
   },
   robots: {
     index: true,

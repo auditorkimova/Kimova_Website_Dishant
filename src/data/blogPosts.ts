@@ -70,4 +70,24 @@ export const POSTS: BlogPost[] = [
         slug: "automating-evidence-gdpr",
         content: "Detailed content about GDPR automation goes here..."
     },
+    {
+        id: 7,
+        title: "Automating Evidence Collection for GDPR",
+        excerpt: "Stop manually screenshotting settings. See how TurboAudit automates the evidence gathering process.",
+        category: "Product",
+        date: "Sept 25, 2025",
+        image: "/images/gallery/image4.jpg",
+        slug: "automating-evidence-gdpr",
+        content: "Detailed content about GDPR automation goes here..."
+    },
+    {
+        id: 8,
+        title: "Automating Evidence Collection for GDPR",
+        excerpt: "Stop manually screenshotting settings. See how TurboAudit automates the evidence gathering process.",
+        category: "Product",
+        date: "Sept 25, 2025",
+        image: "/images/gallery/image4.jpg",
+        slug: "automating-evidence-gdpr",
+        content: "Detailed content about GDPR automation goes here..."
+    },
 ];
