@@ -191,42 +191,29 @@ export default function TeamPage() {
                         </div>
                     </div>
                 </section>
-
-                {/* 3. Join Section (Creative CTA) */}
-                <section className="py-32 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
-                    <div className="max-w-7xl mx-auto">
-                        <div className="bg-foreground/[0.02] dark:bg-white/[0.03] border border-foreground/10 dark:border-white/10 rounded-[64px] p-16 md:p-32 relative text-center overflow-hidden group">
-                            {/* Spinning Orb background */}
-                            <motion.div
-                                animate={{ rotate: 360 }}
-                                transition={{ repeat: Infinity, duration: 20, ease: "linear" }}
-                                className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-to-r from-[var(--color-accent)]/5 via-blue-500/5 to-transparent blur-[120px] rounded-full pointer-events-none"
-                            />
-
-                            <div className="relative z-10">
-                                <h2 className="text-5xl md:text-8xl font-black text-[var(--color-text)] mb-10 tracking-tighter leading-tight">
-                                    Shaping the <br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-emerald-400">Future</span> of Compliance.
-                                </h2>
-                                <p className="text-xl md:text-2xl text-[var(--color-secondary-surface)] max-w-2xl mx-auto mb-16 leading-relaxed">
-                                    We&apos;re always looking for brilliant minds in AI and compliance to join our mission.
-                                </p>
-                                <div className="flex flex-col sm:flex-row gap-6 justify-center">
-                                    <Link href="/contact">
-                                        <Button size="lg" className="h-20 px-16 rounded-[28px] text-xl font-black shadow-2xl shadow-[var(--color-accent)]/20 hover:scale-105 transition-transform" variant="primary-slide">
-                                            View Openings
-                                        </Button>
-                                    </Link>
-                                    <Link href="/contact">
-                                        <Button size="lg" variant="outline" className="h-20 px-16 rounded-[28px] text-xl font-bold border-foreground/10 dark:border-white/10 hover:bg-foreground/5 backdrop-blur-xl group">
-                                            Contact Team <ExternalLink size={20} className="ml-2 group-hover:translate-x-1 transition-transform" />
-                                        </Button>
-                                    </Link>
-                                </div>
-                            </div>
+                <section className="py-16 sm:py-24 md:py-32 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+                    <div className="relative rounded-3xl sm:rounded-[40px] overflow-hidden bg-gradient-to-br from-[var(--color-accent)]/10 to-blue-600/10 border border-foreground/5 p-6 sm:p-12 md:p-16 lg:p-24 text-center">
+                        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] h-[80%] bg-[var(--color-accent)]/5 blur-[120px] rounded-full pointer-events-none" />
+                        <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-[var(--color-text)] mb-6 sm:mb-8 tracking-tighter leading-tight">
+                            Ready to Transform Your <br className="hidden sm:block" /><span className="text-[var(--color-accent)]">ISMS Audits?</span>
+                        </h2>
+                        <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-[var(--color-secondary-surface)] max-w-3xl mx-auto mb-8 sm:mb-12 font-medium px-2">
+                            Experience the power and efficiency of AI-driven ISO 27001 compliance. Schedule a personalized demo of TurboAudit today.
+                        </p>
+                        <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center items-stretch sm:items-center">
+                            <Link href="/schedule-demo" className="w-full sm:w-auto">
+                                <Button size="lg" variant="primary-slide" className="w-full sm:w-auto h-12 sm:h-14 px-6 sm:px-8 rounded-2xl text-base sm:text-lg font-bold shadow-2xl shadow-[var(--color-accent)]/30">
+                                    Book Personalized Demo
+                                </Button>
+                            </Link>
+                            <Link href="/contact" className="w-full sm:w-auto">
+                                <Button size="lg" variant="outline" className="w-full sm:w-auto h-12 sm:h-14 px-6 sm:px-8 rounded-2xl text-base sm:text-lg font-semibold border-foreground/10 backdrop-blur-md">
+                                    Talk to an Expert
+                                </Button>
+                            </Link>
                         </div>
                     </div>
                 </section>
-
             </main>
             <Footer />
         </>
