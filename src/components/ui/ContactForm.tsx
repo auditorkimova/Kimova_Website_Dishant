@@ -2,23 +2,14 @@
 
 import React, { useState } from "react";
 import { motion } from "framer-motion";
+import { useForm, ValidationError } from "@formspree/react";
 import { Button } from "./Button/Button";
 import { Send, User, Mail, MessageSquare, Info } from "lucide-react";
 
 export const ContactForm: React.FC = () => {
-    const [isSubmitted, setIsSubmitted] = useState(false);
-    const [isLoading, setIsLoading] = useState(false);
+    const [state, handleSubmit] = useForm(process.env.NEXT_PUBLIC_FORMSPREE_CONTACT_ID || "YOUR_FORM_ID");
 
-    const handleSubmit = async (e: React.FormEvent) => {
-        e.preventDefault();
-        setIsLoading(true);
-        // Simulate form submission
-        await new Promise((resolve) => setTimeout(resolve, 1500));
-        setIsLoading(false);
-        setIsSubmitted(true);
-    };
-
-    if (isSubmitted) {
+    if (state.succeeded) {
         return (
             <motion.div
                 initial={{ opacity: 0, scale: 0.9 }}
@@ -35,7 +26,7 @@ export const ContactForm: React.FC = () => {
                 <Button
                     variant="outline"
                     className="mt-8 rounded-full"
-                    onClick={() => setIsSubmitted(false)}
+                    onClick={() => window.location.reload()}
                 >
                     Send Another Message
                 </Button>
@@ -61,6 +52,7 @@ export const ContactForm: React.FC = () => {
                         </label>
                         <input
                             required
+                            name="name"
                             type="text"
                             placeholder="John Doe"
                             className="w-full bg-foreground/[0.05] border border-foreground/10 rounded-xl px-4 py-4 text-[var(--color-text)] placeholder:text-foreground/30 focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)]/40 transition duration-300"
@@ -72,9 +64,16 @@ export const ContactForm: React.FC = () => {
                         </label>
                         <input
                             required
+                            name="email"
                             type="email"
                             placeholder="john@example.com"
                             className="w-full bg-foreground/[0.05] border border-foreground/10 rounded-xl px-4 py-4 text-[var(--color-text)] placeholder:text-foreground/30 focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)]/40 transition duration-300"
+                        />
+                        <ValidationError
+                            prefix="Email"
+                            field="email"
+                            errors={state.errors}
+                            className="text-red-500 text-sm mt-1"
                         />
                     </div>
                 </div>
@@ -85,6 +84,7 @@ export const ContactForm: React.FC = () => {
                     </label>
                     <input
                         required
+                        name="subject"
                         type="text"
                         placeholder="How can we help you?"
                         className="w-full bg-foreground/[0.05] border border-foreground/10 rounded-xl px-4 py-4 text-[var(--color-text)] placeholder:text-foreground/30 focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)]/40 transition duration-300"
@@ -97,9 +97,16 @@ export const ContactForm: React.FC = () => {
                     </label>
                     <textarea
                         required
+                        name="message"
                         rows={5}
                         placeholder="Tell us more about your inquiry..."
                         className="w-full bg-foreground/[0.05] border border-foreground/10 rounded-xl px-4 py-4 text-[var(--color-text)] placeholder:text-foreground/30 focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)]/40 transition duration-300 resize-none"
+                    />
+                    <ValidationError
+                        prefix="Message"
+                        field="message"
+                        errors={state.errors}
+                        className="text-red-500 text-sm mt-1"
                     />
                 </div>
 
@@ -108,10 +115,10 @@ export const ContactForm: React.FC = () => {
                     variant="primary-slide"
                     size="lg"
                     fullWidth
-                    disabled={isLoading}
+                    disabled={state.submitting}
                     className="h-16 rounded-xl text-lg mt-4 shadow-xl shadow-[var(--color-accent)]/20 font-bold"
                 >
-                    {isLoading ? "Sending..." : "Send Message"}
+                    {state.submitting ? "Sending..." : "Send Message"}
                 </Button>
 
                 <p className="text-center text-xs text-foreground/40 pt-2 font-medium">

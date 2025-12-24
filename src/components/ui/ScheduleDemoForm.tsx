@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import { motion } from "framer-motion";
+import { useForm, ValidationError } from "@formspree/react";
 import { Button } from "./Button/Button";
 import { ChevronDown, Send } from "lucide-react";
 
@@ -14,15 +15,9 @@ const services = [
 ];
 
 export const ScheduleDemoForm: React.FC = () => {
-    const [isSubmitted, setIsSubmitted] = useState(false);
+    const [state, handleSubmit] = useForm(process.env.NEXT_PUBLIC_FORMSPREE_DEMO_ID || "YOUR_FORM_ID");
 
-    const handleSubmit = (e: React.FormEvent) => {
-        e.preventDefault();
-        // Simulate form submission
-        setIsSubmitted(true);
-    };
-
-    if (isSubmitted) {
+    if (state.succeeded) {
         return (
             <motion.div
                 initial={{ opacity: 0, scale: 0.9 }}
@@ -36,6 +31,13 @@ export const ScheduleDemoForm: React.FC = () => {
                 <p className="text-secondary-surface text-lg">
                     Our team will reach out to you within 24 hours to schedule your personalized demo.
                 </p>
+                <Button
+                    variant="outline"
+                    className="mt-8 rounded-full"
+                    onClick={() => window.location.reload()}
+                >
+                    Book Another Demo
+                </Button>
             </motion.div>
         );
     }
@@ -56,6 +58,7 @@ export const ScheduleDemoForm: React.FC = () => {
                         <label className="text-sm font-medium text-secondary-surface ml-1">Full Name</label>
                         <input
                             required
+                            name="name"
                             type="text"
                             placeholder="John Doe"
                             className="w-full bg-foreground/[0.05] border border-foreground/20 rounded-xl px-4 py-4 text-foreground placeholder:text-foreground/40 focus:outline-none focus:ring-2 focus:ring-accent-main/50 transition duration-300"
@@ -65,9 +68,16 @@ export const ScheduleDemoForm: React.FC = () => {
                         <label className="text-sm font-medium text-secondary-surface ml-1">Work Email</label>
                         <input
                             required
+                            name="email"
                             type="email"
                             placeholder="john@company.com"
                             className="w-full bg-foreground/[0.05] border border-foreground/20 rounded-xl px-4 py-4 text-foreground placeholder:text-foreground/40 focus:outline-none focus:ring-2 focus:ring-accent-main/50 transition duration-300"
+                        />
+                        <ValidationError
+                            prefix="Email"
+                            field="email"
+                            errors={state.errors}
+                            className="text-red-500 text-sm mt-1"
                         />
                     </div>
                 </div>
@@ -77,6 +87,7 @@ export const ScheduleDemoForm: React.FC = () => {
                         <label className="text-sm font-medium text-secondary-surface ml-1">Company</label>
                         <input
                             required
+                            name="company"
                             type="text"
                             placeholder="Company Name"
                             className="w-full bg-foreground/[0.05] border border-foreground/20 rounded-xl px-4 py-4 text-foreground placeholder:text-foreground/40 focus:outline-none focus:ring-2 focus:ring-accent-main/50 transition duration-300"
@@ -87,6 +98,7 @@ export const ScheduleDemoForm: React.FC = () => {
                         <div className="relative">
                             <select
                                 required
+                                name="service"
                                 defaultValue=""
                                 className="w-full appearance-none bg-foreground/[0.05] border border-foreground/20 rounded-xl px-4 py-4 text-foreground pr-10 focus:outline-none focus:ring-2 focus:ring-accent-main/50 transition duration-300 cursor-pointer"
                             >
@@ -105,9 +117,16 @@ export const ScheduleDemoForm: React.FC = () => {
                 <div className="space-y-2">
                     <label className="text-sm font-medium text-secondary-surface ml-1">Message (Optional)</label>
                     <textarea
+                        name="message"
                         rows={4}
                         placeholder="Tell us about your requirements..."
                         className="w-full bg-foreground/[0.05] border border-foreground/20 rounded-xl px-4 py-4 text-foreground placeholder:text-foreground/40 focus:outline-none focus:ring-2 focus:ring-accent-main/50 transition duration-300 resize-none"
+                    />
+                    <ValidationError
+                        prefix="Message"
+                        field="message"
+                        errors={state.errors}
+                        className="text-red-500 text-sm mt-1"
                     />
                 </div>
 
@@ -116,9 +135,10 @@ export const ScheduleDemoForm: React.FC = () => {
                     variant="primary-slide"
                     size="lg"
                     fullWidth
+                    disabled={state.submitting}
                     className="h-16 rounded-xl text-lg mt-4 shadow-xl shadow-accent-main/20 font-bold"
                 >
-                    Book Your Demo
+                    {state.submitting ? "Processing..." : "Book Your Demo"}
                 </Button>
 
                 <p className="text-center text-xs text-foreground/40 pt-2 font-medium">

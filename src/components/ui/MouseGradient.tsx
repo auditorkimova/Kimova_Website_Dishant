@@ -1,12 +1,17 @@
 "use client";
 
-import { useMotionTemplate, useMotionValue, motion, animate } from "framer-motion";
+import { useMotionTemplate, useMotionValue, motion, animate, useSpring } from "framer-motion";
 import { useEffect } from "react";
 
 export const MouseGradient = () => {
-    const mouseX = useMotionValue(0);
-    const mouseY = useMotionValue(0);
-    const radius = useMotionValue(600); // Default radius
+    // Elastic spring physics for smooth, laggy follow
+    const springConfig = { damping: 25, stiffness: 150, mass: 0.5 };
+    const mouseX = useSpring(0, springConfig);
+    const mouseY = useSpring(0, springConfig);
+
+    // Radius for the gradient with its own spring config
+    const radius = useMotionValue(600);
+    const radiusSpring = useSpring(radius, { damping: 20, stiffness: 200 });
 
     useEffect(() => {
         function handleMouseMove({ clientX, clientY }: MouseEvent) {
@@ -15,13 +20,13 @@ export const MouseGradient = () => {
         }
 
         function handleMouseDown() {
-            // Animate to larger size on click/hold
-            animate(radius, 900, { duration: 0.6, type: "spring" });
+            // Expands aggressively on click
+            radius.set(1200);
         }
 
         function handleMouseUp() {
-            // Animate back to default size on release
-            animate(radius, 600, { duration: 0.6, type: "spring" });
+            // Returns to normal
+            radius.set(600);
         }
 
         // Listen to window mouse events
@@ -36,18 +41,18 @@ export const MouseGradient = () => {
         };
     }, [mouseX, mouseY, radius]);
 
+    const background = useMotionTemplate`
+        radial-gradient(
+            ${radiusSpring}px circle at ${mouseX}px ${mouseY}px,
+            rgba(var(--color-accent-rgb), 0.25),
+            transparent 80%
+        )
+    `;
+
     return (
         <motion.div
             className="pointer-events-none fixed inset-0 z-50 transition-opacity duration-300"
-            style={{
-                background: useMotionTemplate`
-          radial-gradient(
-            ${radius}px circle at ${mouseX}px ${mouseY}px,
-            rgba(var(--color-accent-rgb), 0.30),
-            transparent 80%
-          )
-        `,
-            }}
+            style={{ background }}
         />
     );
 };
