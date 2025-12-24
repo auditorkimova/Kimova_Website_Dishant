@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/Button/Button";
 import { Menu, X, ChevronDown } from "lucide-react";
@@ -26,9 +27,15 @@ export const Header: React.FC = () => {
         {/* Left Side: Logo & Desktop Nav */}
         <div className="flex items-center gap-6 lg:gap-10">
           {/* Logo */}
-          <Link href="/" className="flex items-center space-x-2 group shrink-0">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[var(--color-accent)] to-blue-600 flex items-center justify-center text-white font-bold text-lg shadow-lg group-hover:scale-105 transition-transform">
-              K
+          <Link href="/" className="flex items-center space-x-2 group shrink-0 ">
+            <div className="w-9 h-9 flex items-center justify-center group-hover:scale-105 transition-transform overflow-hidden">
+              <Image
+                src="/images/og-image.png"
+                alt="Kimova AI Logo"
+                width={36}
+                height={36}
+                className="object-cover"
+              />
             </div>
             <span className="text-xl font-bold tracking-tight text-[var(--color-text)] hidden sm:block">
               {company.name.split(' ')[0]}<span className="text-[var(--color-accent)]">.ai</span>

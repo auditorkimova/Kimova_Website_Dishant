@@ -112,9 +112,14 @@ export default function ImpressumPage() {
                             <h3>Professional Representation</h3>
                             <p>
                                 Kimova AI is the leading AI tool for auditing and automating ISO 27001 and ISO 42001 compliance.
-                                Our platform offers TurboAudit for automated gap analysis, AI Policy Analyzer, AI AuditScribe,
-                                Ask ISMS, and Ask AIMS for expert guidance and AI governance.
+                                Our platform offers:
                             </p>
+                            <ul>
+                                <li>TurboAudit for automated gap analysis.</li>
+                                <li>AI Policy Analyzer.</li>
+                                <li>AI AuditScribe.</li>
+                                <li>Ask ISMS and Ask AIMS for expert guidance and AI governance.</li>
+                            </ul>
 
                             <h3>Disclaimer</h3>
                             <p>

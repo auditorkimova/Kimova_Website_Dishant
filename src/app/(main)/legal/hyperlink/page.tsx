@@ -94,10 +94,10 @@ export default function HyperlinkAgreementPage() {
                         </div>
 
                         <h3>Our Branding</h3>
-                        <p>
-                            You may use Kimova AI&apos;s name and logos only in accordance with our Brand Guidelines.
-                            Unauthorized use of our trademarks as meta keywords or hidden text is strictly prohibited.
-                        </p>
+                        <ul>
+                            <li>You may use Kimova AI&apos;s name and logos only in accordance with our Brand Guidelines.</li>
+                            <li>Unauthorized use of our trademarks as meta keywords or hidden text is strictly prohibited.</li>
+                        </ul>
 
                         <h3>Termination of Permission</h3>
                         <p>

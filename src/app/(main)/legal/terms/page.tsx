@@ -90,10 +90,12 @@ export default function TermsOfUsePage() {
 
                         <h3>User Conduct</h3>
                         <p>
-                            You agree not to use the platform for any unlawful purpose or any purpose prohibited
-                            under these Terms. You agree not to use the platform in any way that could damage,
-                            disable, overburden, or impair the platform.
+                            You agree not to:
                         </p>
+                        <ul>
+                            <li>Use the platform for any unlawful purpose or any purpose prohibited under these Terms.</li>
+                            <li>Use the platform in any way that could damage, disable, overburden, or impair the platform.</li>
+                        </ul>
 
                         <h3>Limitation of Liability</h3>
                         <p>
@@ -104,7 +106,7 @@ export default function TermsOfUsePage() {
                 </section>
 
                 <Footer />
-            </main>
+            </main >
         </>
     );
 }

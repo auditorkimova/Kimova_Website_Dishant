@@ -76,30 +76,38 @@ export default function PrivacyPolicyPage() {
                         <h3>1. Information We Collect</h3>
                         <p>To provide and improve our services, we collect several types of information from you:</p>
 
-                        <h4>1.1. Account & Contact Information</h4>
-                        <ul>
-                            <li>When you register, we collect your name, email address, phone number, and job title.</li>
-                            <li>We also collect your company&apos;s name, address, size, and industry to tailor our services.</li>
-                        </ul>
+                        <ul className="list-none pl-0 space-y-8">
+                            <li>
+                                <h4>1.1. Account & Contact Information</h4>
+                                <ul>
+                                    <li>When you register, we collect your name, email address, phone number, and job title.</li>
+                                    <li>We also collect your company&apos;s name, address, size, and industry to tailor our services.</li>
+                                </ul>
+                            </li>
 
-                        <h4>1.2. Audit Data (Your Sensitive Information)</h4>
-                        <p>
-                            To perform an audit, you provide us with sensitive information about your organization&apos;s security.
-                            This is your most confidential data, and we treat it with the highest level of care. This data includes:
-                        </p>
-                        <ul>
-                            <li>Security policies, procedures, and network diagrams.</li>
-                            <li>Risk assessments, asset inventories, and incident reports.</li>
-                            <li>Access control records and other compliance-related documentation.</li>
-                        </ul>
-                        <p>This data is used exclusively to perform the audit and is never used for any other purpose.</p>
+                            <li>
+                                <h4>1.2. Audit Data (Your Sensitive Information)</h4>
+                                <p>
+                                    To perform an audit, you provide us with sensitive information about your organization&apos;s security.
+                                    This is your most confidential data, and we treat it with the highest level of care. This data includes:
+                                </p>
+                                <ul>
+                                    <li>Security policies, procedures, and network diagrams.</li>
+                                    <li>Risk assessments, asset inventories, and incident reports.</li>
+                                    <li>Access control records and other compliance-related documentation.</li>
+                                </ul>
+                                <p>This data is used exclusively to perform the audit and is never used for any other purpose.</p>
+                            </li>
 
-                        <h4>1.3. Payment Information</h4>
-                        <p>
-                            When you purchase a service, we collect payment information. This is handled securely by our payment gateway providers.
-                            We do not store your full credit card number. We only store basic details like the cardholder&apos;s name,
-                            expiry date, and the last four digits for billing purposes.
-                        </p>
+                            <li>
+                                <h4>1.3. Payment Information</h4>
+                                <p>
+                                    When you purchase a service, we collect payment information. This is handled securely by our payment gateway providers.
+                                    We do not store your full credit card number. We only store basic details like the cardholder&apos;s name,
+                                    expiry date, and the last four digits for billing purposes.
+                                </p>
+                            </li>
+                        </ul>
 
                         <h3>2. How We Use Your Information</h3>
                         <ul>

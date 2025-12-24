@@ -90,7 +90,13 @@ export default function CookiePolicyPage() {
 
                         <h3>Managing Your Preferences</h3>
                         <p>
-                            You can instruct your browser to refuse all cookies or to indicate when a cookie is being sent.
+                            You can instruct your browser to:
+                        </p>
+                        <ul>
+                            <li>Refuse all cookies.</li>
+                            <li>Indicate when a cookie is being sent.</li>
+                        </ul>
+                        <p>
                             However, if you do not accept cookies, you may not be able to use some portions of our service.
                         </p>
 

@@ -85,10 +85,12 @@ export default function DoNotSellPage() {
 
                         <h3>What This Means</h3>
                         <p>
-                            By opting out, we will no longer share your personal information with analytics and advertising
-                            partners for their own commercial use. Please note that essential service providers
-                            (like our secure cloud storage) will still receive necessary data to perform their functions.
+                            By opting out:
                         </p>
+                        <ul>
+                            <li>We will no longer share your personal information with analytics and advertising partners for their own commercial use.</li>
+                            <li>Please note that essential service providers (like our secure cloud storage) will still receive necessary data to perform their functions.</li>
+                        </ul>
 
                         <h3>Data Verification</h3>
                         <p>
@@ -99,7 +101,7 @@ export default function DoNotSellPage() {
                 </section>
 
                 <Footer />
-            </main>
+            </main >
         </>
     );
 }
