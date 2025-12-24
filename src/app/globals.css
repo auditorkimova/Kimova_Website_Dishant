@@ -10,12 +10,22 @@
   --color-surface: #000000;
   --color-text: #FFFFFF;
   --color-secondary: #A1A1AA;
+  
+  /* Default Theme (Blue) - Prevents FOUC */
+  --color-accent: #439bff;
+  --color-accent1: #0060ce;
+  --color-accent-rgb: 0, 96, 206;
 }
 
 [data-theme="light"] {
   --color-surface: #FFFFFF;
   --color-text: #000000;
   --color-secondary: #52525B;
+
+  /* Default Theme (Blue) - Light Mode */
+  --color-accent: #0077ff;
+  --color-accent1: #3292ff;
+  --color-accent-rgb: 50, 146, 255;
 }
 
 body {
