@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { useForm, ValidationError } from "@formspree/react";
 import { Button } from "./Button/Button";
 import { ChevronDown, Send } from "lucide-react";
+import { formspree } from "@/config/env";
 
 const services = [
     "General AI Audit",
@@ -15,7 +16,7 @@ const services = [
 ];
 
 export const ScheduleDemoForm: React.FC = () => {
-    const [state, handleSubmit] = useForm(process.env.NEXT_PUBLIC_FORMSPREE_DEMO_ID || "YOUR_FORM_ID");
+    const [state, handleSubmit] = useForm(formspree.demo);
 
     if (state.succeeded) {
         return (

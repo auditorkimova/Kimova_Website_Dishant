@@ -11,7 +11,6 @@ import {
     Linkedin,
     Twitter,
     Github,
-    ExternalLink,
     Mail,
     Sparkles,
     Command,

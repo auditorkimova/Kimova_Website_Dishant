@@ -1,6 +1,6 @@
 "use client";
 
-import { useMotionTemplate, useMotionValue, motion, animate, useSpring } from "framer-motion";
+import { useMotionTemplate, useMotionValue, motion, useSpring } from "framer-motion";
 import { useEffect } from "react";
 
 export const MouseGradient = () => {

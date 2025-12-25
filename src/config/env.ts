@@ -108,6 +108,26 @@ export const features = {
     chat: getOptionalEnv('NEXT_PUBLIC_ENABLE_CHAT', 'false') === 'true',
 } as const;
 
+
+// ============================================
+// Formspree Configuration
+// ============================================
+export const formspree = {
+    contact: getOptionalEnv('NEXT_PUBLIC_FORMSPREE_CONTACT_ID', 'XXXXX'),
+    demo: getOptionalEnv('NEXT_PUBLIC_FORMSPREE_DEMO_ID', 'XXXXX'),
+
+} as const;
+
+
+// ============================================
+// Schedule a DEMO
+// ============================================
+export const demo_meeting = {
+    link: getOptionalEnv('NEXT_PUBLIC_DEMO_MEETING_LINK', '#'),
+} as const;
+
+
+
 // ============================================
 // COMBINED CONFIG EXPORT
 // ============================================
@@ -120,6 +140,8 @@ export const config = {
     analytics,
     youtube,
     features,
+    demo_meeting,
+    formspree
 } as const;
 
 export default config;

@@ -1,11 +1,6 @@
-/**
- * Lazy-loaded component exports for better code splitting and performance
- * Import these instead of direct imports for heavy components
- */
 
 import dynamic from 'next/dynamic';
 
-// Lazy load VideoShowcase with loading state
 export const VideoShowcase = dynamic(
     () => import('@/components/Layouts/VideoShowcase').then(mod => ({ default: mod.VideoShowcase })),
     {
@@ -18,7 +13,7 @@ export const VideoShowcase = dynamic(
     }
 );
 
-// Lazy load AuditWorkflow
+
 export const AuditWorkflow = dynamic(
     () => import('@/components/Layouts/AuditWorkflow').then(mod => ({ default: mod.AuditWorkflow })),
     {

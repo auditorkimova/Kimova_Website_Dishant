@@ -7,9 +7,9 @@ import { CookieConsent } from "@/components/ui/CookieConsent/CookieConsent";
 import { GoogleAnalytics } from "@/components/Analytics/GoogleAnalytics";
 import { BingAnalytics } from "@/components/Analytics/BingAnalytics";
 import { cookies } from "next/headers";
-import { ThemeProvider } from "@/components/providers/ThemeContext";
+import { ThemeProvider, type ColorScheme, type ThemeMode } from "@/components/providers/ThemeContext";
 import { site, company, seo } from "@/config/env";
-import { LoadWrapper } from "@/components/Layouts/LoadWrapper";
+import { SmoothScroll } from "@/components/ui/SmoothScroll";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -73,8 +73,8 @@ export default async function RootLayout({
   children: React.ReactNode;
 }) {
   const cookieStore = await cookies();
-  const theme = (cookieStore.get('kimova-theme')?.value as any) || 'blue';
-  const mode = (cookieStore.get('kimova-mode')?.value as any) || 'dark';
+  const theme = (cookieStore.get('kimova-theme')?.value as ColorScheme) || 'blue';
+  const mode = (cookieStore.get('kimova-mode')?.value as ThemeMode) || 'dark';
 
   return (
     <html lang="en" suppressHydrationWarning {...(mode === 'light' ? { 'data-theme': 'light' } : {})}>
@@ -89,7 +89,7 @@ export default async function RootLayout({
       <body className={inter.className}>
         <ThemeProvider initialTheme={theme} initialMode={mode}>
           <MouseGradient />
-          <LoadWrapper>{children}</LoadWrapper>
+          <SmoothScroll>{children}</SmoothScroll>
           <ScrollToTop />
           <CookieConsent />
           <GoogleAnalytics />

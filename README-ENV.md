@@ -82,6 +82,18 @@ This guide explains how to configure environment variables for the Kimova.ai web
 | `NEXT_PUBLIC_ENABLE_NEWSLETTER` | Enable newsletter | No | `true` |
 | `NEXT_PUBLIC_ENABLE_CHAT` | Enable chat feature | No | `false` |
 
+
+### Formspree Configuration
+| Variable | Description | Required | Example |
+|----------|-------------|----------|---------|
+| `NEXT_PUBLIC_FORMSPREE_CONTACT_ID` | Formspree contact form ID | YES | `true` |
+| `NEXT_PUBLIC_FORMSPREE_DEMO_ID` | Formspree demo form ID | NO | `true` |
+
+### Schedule a DEMO
+| Variable | Description | Required | Example |
+|----------|-------------|----------|---------|
+| `NEXT_PUBLIC_DEMO_MEETING_LINK` | Schedule a demo meeting link | YES | `true` |
+
 ## Usage in Code
 
 All environment variables are accessed through the centralized configuration module:

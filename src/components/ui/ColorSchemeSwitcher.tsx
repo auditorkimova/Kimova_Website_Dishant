@@ -1,9 +1,8 @@
-// src/components/ui/ColorSchemeSwitcher.tsx
 "use client";
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { useColorScheme, type ColorScheme } from '@/hooks/useColorScheme';
+import { useColorScheme } from '@/hooks/useColorScheme';
 import { Palette } from 'lucide-react';
 
 export const ColorSchemeSwitcher: React.FC = () => {

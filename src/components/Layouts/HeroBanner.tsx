@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/Button/Button";
 import { CalendarClock } from "lucide-react";
 import { motion, useMotionTemplate, useMotionValue, useTransform, useSpring, Variants } from "framer-motion";
+import { demo_meeting } from "@/config/env";
 
 
 export const HeroBanner: React.FC = () => {
@@ -141,7 +142,7 @@ export const HeroBanner: React.FC = () => {
             </Button>
           </Link>
 
-          <Link href="/schedule-demo" className="flex items-center space-x-3 text-foreground font-medium hover:opacity-80 transition group">
+          <Link href={demo_meeting.link} target="_blank" className="flex items-center space-x-3 text-foreground font-medium hover:opacity-80 transition group">
             <div className="w-12 h-12 rounded-full border border-secondary/20 flex items-center justify-center group-hover:scale-110 transition duration-300">
               <CalendarClock className="w-5 h-5 flex-shrink-0" size={"30px"} strokeWidth={"2px"} />
             </div>

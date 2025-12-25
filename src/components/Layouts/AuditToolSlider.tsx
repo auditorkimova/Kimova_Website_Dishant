@@ -23,7 +23,7 @@ const TOOLKIT_ITEMS = [
     id: 1,
     icon: Zap,
     title: "Intelligent Reporting",
-    headline: "Automated Documentation",
+    headline: "Automated Docs",
     description:
       "Transform raw audit notes into polished reports. Auto-generate summaries and action plans with guaranteed data integrity.",
     gradient: "from-blue-500/20 to-cyan-500/5",
@@ -68,27 +68,20 @@ export const AuditToolSlider: React.FC = () => {
     <section ref={targetRef} className="relative h-[300vh] bg-background">
       <div className="sticky top-0 flex h-screen items-center overflow-hidden">
 
-        {/* Background Elements */}
         <div className="absolute inset-0 z-0 bg-[radial-gradient(circle_at_center,rgba(var(--color-accent-rgb),0.03),transparent_70%)]"></div>
-
-        {/* Intro Text (Absolute positioned to stay visible or slide out? Let's make it part of the flow but static initially) 
-            Actually, for a pure horizontal scroll, usually the title is part of the scroll or fixed.
-            Let's put a fixed header that fades out.
-        */}
-        <div className="absolute top-12 left-0 right-0 z-20 text-center px-4">
+        <div className="absolute top-12 left-0 right-0 z-20 text-center px-4 ">
           <motion.div style={{ opacity: useTransform(scrollYProgress, [0, 0.2], [1, 0]) }}>
             <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4">Core <span className="text-accent-main">Modules</span></h2>
-            <p className="text-secondary-surface text-lg">Scroll to explore the suite</p>
+            <p className="text-secondary-surface text-lg ">Scroll to explore the suite</p>
           </motion.div>
         </div>
 
-        <motion.div style={{ x }} className="flex gap-8 px-12 md:px-24">
+        <motion.div style={{ x }} className="flex gap-8 px-12 md:px-24 pt-15">
           {TOOLKIT_ITEMS.map((item) => (
             <div
               key={item.id}
               className={`group relative h-[60vh] w-[85vw] md:w-[45vw] lg:w-[35vw] flex-shrink-0 rounded-3xl border ${item.border} bg-secondary/5 backdrop-blur-sm overflow-hidden transition-colors hover:border-accent-main/30 flex flex-col justify-between p-8 md:p-12`}
             >
-              {/* Gradient BG */}
               <div className={`absolute inset-0 bg-gradient-to-br ${item.gradient} opacity-20 group-hover:opacity-30 transition-opacity`} />
 
               <div className="relative z-10">

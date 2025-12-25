@@ -1,13 +1,14 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import { motion } from "framer-motion";
 import { useForm, ValidationError } from "@formspree/react";
 import { Button } from "./Button/Button";
 import { Send, User, Mail, MessageSquare, Info } from "lucide-react";
+import { formspree } from "@/config/env";
 
 export const ContactForm: React.FC = () => {
-    const [state, handleSubmit] = useForm(process.env.NEXT_PUBLIC_FORMSPREE_CONTACT_ID || "YOUR_FORM_ID");
+    const [state, handleSubmit] = useForm(formspree.contact);
 
     if (state.succeeded) {
         return (

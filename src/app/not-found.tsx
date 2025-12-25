@@ -10,6 +10,19 @@ import { Button } from "@/components/ui/Button/Button";
 import { Home, ArrowLeft, Search, AlertTriangle } from "lucide-react";
 
 export default function NotFound() {
+    const [particles, setParticles] = React.useState<Array<{ left: string; top: string; duration: number; delay: number }>>([]);
+
+    React.useEffect(() => {
+        setParticles(
+            [...Array(20)].map(() => ({
+                left: `${Math.random() * 100}%`,
+                top: `${Math.random() * 100}%`,
+                duration: 3 + Math.random() * 2,
+                delay: Math.random() * 2,
+            }))
+        );
+    }, []);
+
     return (
         <>
             <Header />
@@ -44,22 +57,22 @@ export default function NotFound() {
                     />
 
                     {/* Floating Particles */}
-                    {[...Array(20)].map((_, i) => (
+                    {particles.map((p, i) => (
                         <motion.div
                             key={i}
                             className="absolute w-2 h-2 bg-[var(--color-accent)]/30 rounded-full"
                             style={{
-                                left: `${Math.random() * 100}%`,
-                                top: `${Math.random() * 100}%`,
+                                left: p.left,
+                                top: p.top,
                             }}
                             animate={{
                                 y: [0, -30, 0],
                                 opacity: [0, 1, 0],
                             }}
                             transition={{
-                                duration: 3 + Math.random() * 2,
+                                duration: p.duration,
                                 repeat: Infinity,
-                                delay: Math.random() * 2,
+                                delay: p.delay,
                             }}
                         />
                     ))}
@@ -125,10 +138,10 @@ export default function NotFound() {
                             Page Not Found
                         </h2>
                         <p className="text-lg sm:text-xl text-[var(--color-secondary-surface)] max-w-2xl mx-auto mb-2">
-                            Oops! The page you're looking for seems to have wandered off into the digital void.
+                            Oops! The page you&apos;re looking for seems to have wandered off into the digital void.
                         </p>
                         <p className="text-base text-[var(--color-secondary-surface)]/80">
-                            Don't worry, even the best AI systems encounter unexpected paths sometimes.
+                            Don&apos;t worry, even the best AI systems encounter unexpected paths sometimes.
                         </p>
                     </motion.div>
 
