@@ -113,8 +113,8 @@ export const features = {
 // Formspree Configuration
 // ============================================
 export const formspree = {
-    contact: getOptionalEnv('NEXT_PUBLIC_FORMSPREE_CONTACT_ID', 'XXXXX'),
-    demo: getOptionalEnv('NEXT_PUBLIC_FORMSPREE_DEMO_ID', 'XXXXX'),
+    contact: process.env.NEXT_PUBLIC_FORMSPREE_CONTACT_ID || 'XXXXX',
+    demo: process.env.NEXT_PUBLIC_FORMSPREE_DEMO_ID || 'XXXXX',
 
 } as const;
 
@@ -123,7 +123,7 @@ export const formspree = {
 // Schedule a DEMO
 // ============================================
 export const demo_meeting = {
-    link: getOptionalEnv('NEXT_PUBLIC_DEMO_MEETING_LINK', '#'),
+    link: process.env.NEXT_PUBLIC_DEMO_MEETING_LINK || '#',
 } as const;
 
 
