@@ -7,7 +7,7 @@ import { motion } from "framer-motion";
 import { Header } from "@/components/Layouts/Header";
 import { Footer } from "@/components/Layouts/Footer";
 import { Button } from "@/components/ui/Button/Button";
-import { Home, ArrowLeft, Search, AlertTriangle } from "lucide-react";
+import { Search, AlertTriangle } from "lucide-react";
 
 export default function NotFound() {
     const [particles, setParticles] = React.useState<Array<{ left: string; top: string; duration: number; delay: number }>>([]);
@@ -26,7 +26,7 @@ export default function NotFound() {
     return (
         <>
             <Header />
-            <main className="min-h-screen bg-[var(--color-surface)] flex items-center justify-center relative overflow-hidden pt-20">
+            <main className="min-h-[100vh] bg-[var(--color-surface)] flex items-center justify-center relative overflow-hidden py-40">
                 {/* Animated Background Elements */}
                 <div className="absolute inset-0 overflow-hidden pointer-events-none">
                     {/* Gradient Orbs */}
@@ -90,7 +90,7 @@ export default function NotFound() {
                         {/* Large 404 Text with Creative Styling */}
                         <div className="relative inline-block">
                             <motion.h1
-                                className="text-[12rem] sm:text-[16rem] md:text-[20rem] font-black leading-none"
+                                className="text-[10rem] sm:text-[12rem] md:text-[16rem] font-black leading-none"
                                 style={{
                                     background: "linear-gradient(135deg, var(--color-accent) 0%, #3b82f6 100%)",
                                     WebkitBackgroundClip: "text",
@@ -134,28 +134,12 @@ export default function NotFound() {
                         transition={{ duration: 0.6, delay: 0.2 }}
                         className="mb-8"
                     >
-                        <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[var(--color-text)] mb-4">
-                            Page Not Found
-                        </h2>
-                        <p className="text-lg sm:text-xl text-[var(--color-secondary-surface)] max-w-2xl mx-auto mb-2">
+                        <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[var(--color-text)] mb-4">
+                            Page Not Found!
+                        </h3>
+                        <p className="text-md sm:text-lg text-[var(--color-secondary-surface)] max-w-2xl mx-auto mb-2">
                             Oops! The page you&apos;re looking for seems to have wandered off into the digital void.
                         </p>
-                        <p className="text-base text-[var(--color-secondary-surface)]/80">
-                            Don&apos;t worry, even the best AI systems encounter unexpected paths sometimes.
-                        </p>
-                    </motion.div>
-
-                    {/* Glitch Effect Box */}
-                    <motion.div
-                        initial={{ opacity: 0, scale: 0.9 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        transition={{ duration: 0.6, delay: 0.3 }}
-                        className="mb-12 p-6 rounded-2xl bg-[var(--color-secondary)]/5 border border-[var(--color-secondary)]/10 backdrop-blur-sm"
-                    >
-                        <div className="flex items-center justify-center space-x-2 text-[var(--color-secondary-surface)] text-sm">
-                            <Search className="w-4 h-4" />
-                            <span>Error Code: 404 | Resource Not Located</span>
-                        </div>
                     </motion.div>
 
                     {/* Action Buttons */}
@@ -171,18 +155,9 @@ export default function NotFound() {
                                 size="lg"
                                 className="h-14 px-8 text-lg rounded-2xl shadow-xl shadow-[var(--color-accent)]/20 flex items-center space-x-2 flex-nowrap"
                             >
-                                <Home className="w-5 h-5" />
                                 <span>Back to Home</span>
                             </Button>
                         </Link>
-
-                        <button
-                            onClick={() => window.history.back()}
-                            className="h-14 px-8 text-lg rounded-2xl border-2 border-[var(--color-secondary)]/20 text-[var(--color-text)] hover:bg-[var(--color-secondary)]/5 transition-all flex items-center space-x-2"
-                        >
-                            <ArrowLeft className="w-5 h-5" />
-                            <span>Go Back</span>
-                        </button>
                     </motion.div>
 
                     {/* Helpful Links */}
