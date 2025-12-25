@@ -85,6 +85,7 @@ export default async function RootLayout({
           href={`/styles/themes/${theme}.css`}
           data-theme-css={theme}
         />
+        <meta name="msvalidate.01" content="EF5F78B7F59FC1D895D8E62BFDABEEE6" />
       </head>
       <body className={inter.className}>
         <ThemeProvider initialTheme={theme} initialMode={mode}>
