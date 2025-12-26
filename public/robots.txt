@@ -1,4 +1,5 @@
+
 User-agent: *
 Allow: /
 
-Sitemap: https://kimova.ai/sitemap.xml
+Sitemap: https://kimova-ai-main-website.vercel.app/sitemap.xml

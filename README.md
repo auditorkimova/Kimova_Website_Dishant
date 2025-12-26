@@ -67,4 +67,6 @@ npm run analyze  # Analyze bundle size (uses webpack)
 
 ---
 
+### Note: Please replace sitemap.xml-url in robots.txt file before final deployment.
+
 For more details, please see the [Architecture Guide](docs/ARCHITECTURE.md).
