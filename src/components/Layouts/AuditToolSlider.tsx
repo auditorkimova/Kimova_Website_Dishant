@@ -71,7 +71,7 @@ export const AuditToolSlider: React.FC = () => {
         <div className="absolute inset-0 z-0 bg-[radial-gradient(circle_at_center,rgba(var(--color-accent-rgb),0.03),transparent_70%)]"></div>
         <div className="absolute top-12 left-0 right-0 z-20 text-center px-4 ">
           <motion.div style={{ opacity: useTransform(scrollYProgress, [0, 0.2], [1, 0]) }}>
-            <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4">Core <span className="text-accent-main">Modules</span></h2>
+            <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4">Explore <span className="text-accent-main">AuditScribe Agents</span></h2>
             <p className="text-secondary-surface text-lg ">Scroll to explore the suite</p>
           </motion.div>
         </div>

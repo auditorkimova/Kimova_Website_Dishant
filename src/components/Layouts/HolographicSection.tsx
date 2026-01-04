@@ -3,17 +3,18 @@
 
 import React from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { ShieldCheck, FileText, Bot, Zap } from "lucide-react";
+import { ShieldCheck, Bot, Zap, ArrowRight } from "lucide-react";
 
 export const HolographicSection = () => {
     return (
-        <section className="py-32 overflow-hidden flex items-center justify-center perspective-1000 bg-[var(--color-surface)] transition-colors duration-300">
-            <div className="relative z-10">
+        <section className="py-24 lg:py-40 overflow-hidden flex items-center justify-center perspective-1000 bg-background transition-colors duration-300 relative">
+            <div className="container relative z-10 px-4 flex justify-center">
                 <TiltCard />
             </div>
 
-            {/* Ambient Background using Accent Color */}
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(var(--color-accent-rgb),0.15),transparent_70%)] pointer-events-none" />
+            {/* Ambient Background Glimmer */}
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_-20%,rgba(var(--color-accent-rgb),0.1),transparent_70%)] pointer-events-none" />
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_120%,rgba(var(--color-accent-rgb),0.05),transparent_70%)] pointer-events-none" />
         </section>
     );
 };
@@ -22,8 +23,8 @@ const TiltCard = () => {
     const x = useMotionValue(0);
     const y = useMotionValue(0);
 
-    const mouseX = useSpring(x, { stiffness: 150, damping: 15 });
-    const mouseY = useSpring(y, { stiffness: 150, damping: 15 });
+    const mouseX = useSpring(x, { stiffness: 150, damping: 20 });
+    const mouseY = useSpring(y, { stiffness: 150, damping: 20 });
 
     function handleMouseMove(event: React.MouseEvent<HTMLDivElement>) {
         const rect = event.currentTarget.getBoundingClientRect();
@@ -44,8 +45,8 @@ const TiltCard = () => {
         y.set(0);
     }
 
-    const rotateX = useTransform(mouseY, [-0.5, 0.5], ["10deg", "-10deg"]);
-    const rotateY = useTransform(mouseX, [-0.5, 0.5], ["-10deg", "10deg"]);
+    const rotateX = useTransform(mouseY, [-0.5, 0.5], ["5deg", "-5deg"]);
+    const rotateY = useTransform(mouseX, [-0.5, 0.5], ["-5deg", "5deg"]);
 
     return (
         <motion.div
@@ -56,101 +57,112 @@ const TiltCard = () => {
                 rotateY,
                 transformStyle: "preserve-3d",
             }}
-            className="relative w-[90vw] max-w-7xl rounded-[2.5rem] border border-[var(--color-secondary)]/20 shadow-2xl bg-[var(--color-surface)] p-8 md:p-12 group transition-colors duration-300"
+            className="relative w-full max-w-7xl rounded-[2.5rem] border border-foreground/[0.05] shadow-2xl bg-foreground/[0.01] backdrop-blur-sm p-6 md:p-12 lg:p-16 group transition-colors duration-300 overflow-hidden"
         >
             {/* 3D Floating Content Layer */}
             <motion.div
                 style={{ transform: "translateZ(50px)", transformStyle: "preserve-3d" }}
                 className="relative z-20 w-full"
             >
-                <div className="text-center mb-12">
-                    <h2 className="text-4xl md:text-6xl font-bold text-[var(--color-text)] mb-4 tracking-tight">
-                        TurboAudit <span className="text-[var(--color-accent)]">Workbench</span>
+                <div className="text-center mb-16 space-y-4">
+                    <h2 className="text-3xl md:text-5xl font-bold text-foreground tracking-tight">
+                        TurboAudit <span className="text-accent-main">for Modern Auditors</span>
                     </h2>
-                    <p className="text-[var(--color-secondary-surface)] max-w-2xl mx-auto text-lg">
-                        The centralized command center for modern AI auditing.
+                    <p className="text-secondary-surface/70 max-w-2xl mx-auto text-lg font-medium leading-relaxed">
+                        A unified agentic AI workbench designed to empower consultancies and auditors to deliver peak performance with security.
                     </p>
                 </div>
 
-                {/* Uneven Bento Grid */}
-                <div className="grid grid-cols-1 md:grid-cols-4 gap-4 md:auto-rows-[180px]">
+                {/* Refined Bento Grid */}
+                <div className="grid grid-cols-1 md:grid-cols-6 gap-6">
 
-                    {/* Tile 1: Large (2x2) */}
+                    {/* Main Feature: Time Savings */}
                     <motion.div
-                        initial={{ opacity: 0, scale: 0.9 }}
+                        initial={{ opacity: 0, scale: 0.95 }}
                         whileInView={{ opacity: 1, scale: 1 }}
                         viewport={{ once: true }}
-                        transition={{ duration: 0.5 }}
-                        className="md:col-span-2 md:row-span-2 rounded-3xl bg-[var(--color-surface)] border border-[var(--color-secondary)]/10 p-8 flex flex-col justify-between hover:border-[var(--color-accent)]/30 transition-colors shadow-lg shadow-[var(--color-accent)]/5"
+                        className="md:col-span-4 rounded-[2rem] bg-foreground/[0.02] border border-foreground/[0.05] p-8 md:p-10 flex flex-col justify-between hover:border-accent-main/20 transition-all duration-500 group/card"
                     >
-                        <div>
-                            <div className="w-12 h-12 rounded-xl bg-[var(--color-accent)]/10 flex items-center justify-center mb-6 text-[var(--color-accent)]">
-                                <ShieldCheck className="w-6 h-6" />
+                        <div className="space-y-6">
+                            <div className="w-14 h-14 rounded-2xl bg-accent-main/10 flex items-center justify-center text-accent-main group-hover/card:scale-110 transition-transform">
+                                <Zap className="w-7 h-7" />
                             </div>
-                            <h3 className="text-2xl font-bold text-[var(--color-text)] mb-2">Secure Storage</h3>
-                            <p className="text-[var(--color-secondary-surface)]">
-                                Enterprise-grade encryption for your sensitive audit evidence and findings.
-                            </p>
+                            <div className="space-y-2">
+                                <h3 className="text-2xl md:text-3xl font-bold text-foreground">Cut Audit Time by 50%</h3>
+                                <p className="text-secondary-surface/70 leading-relaxed font-medium">
+                                    Automate manual data gathering and report generation. Our agentic AI handles the grunt work, liberating you for strategic analysis.
+                                </p>
+                            </div>
                         </div>
-                        <div className="mt-4 h-2 w-full bg-[var(--color-secondary)]/10 rounded-full overflow-hidden">
+                        <div className="mt-10 h-1.5 w-full bg-foreground/[0.05] rounded-full overflow-hidden">
                             <motion.div
                                 initial={{ width: 0 }}
-                                whileInView={{ width: "75%" }}
-                                transition={{ duration: 1, delay: 0.5 }}
-                                className="h-full bg-[var(--color-accent)]"
+                                whileInView={{ width: "50%" }}
+                                transition={{ duration: 1.5, ease: "circOut" }}
+                                className="h-full bg-accent-main shadow-[0_0_15px_rgba(var(--color-accent-rgb),0.5)]"
                             />
                         </div>
                     </motion.div>
 
-                    {/* Tile 2: Wide (2x1) */}
+                    {/* Side Metric: Profitability */}
                     <motion.div
                         initial={{ opacity: 0, x: 20 }}
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
-                        transition={{ duration: 0.5, delay: 0.1 }}
-                        className="md:col-span-2 md:row-span-1 rounded-3xl bg-[var(--color-text)] text-[var(--color-surface)] p-8 flex items-center justify-between"
+                        className="md:col-span-2 rounded-[2rem] bg-accent-main p-8 md:p-10 flex flex-col justify-between text-white shadow-xl shadow-accent-main/20 relative overflow-hidden group/profit"
                     >
-                        <div>
-                            <h3 className="text-xl font-bold mb-1">Intelligent Reports</h3>
-                            <p className="opacity-80 text-sm">Auto-generate compliant docs.</p>
+                        <Zap className="absolute -right-4 -top-4 w-32 h-32 opacity-10 rotate-12 group-hover/profit:rotate-[30deg] transition-transform duration-700" />
+                        <div className="relative z-10">
+                            <h3 className="text-3xl font-black mb-2">+40%</h3>
+                            <p className="text-white/80 font-bold leading-tight uppercase tracking-widest text-xs">Profitability Boost</p>
                         </div>
-                        <FileText className="w-10 h-10 opacity-50" />
+                        <p className="relative z-10 text-white/90 text-sm font-medium leading-snug pt-4">
+                            Optimize operational efficiency and scale your practice without increasing headcount.
+                        </p>
                     </motion.div>
 
-                    {/* Tile 3: Standard (1x1) */}
+                    {/* Small Item: Quality */}
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
-                        transition={{ duration: 0.5, delay: 0.2 }}
-                        className="md:col-span-1 md:row-span-1 rounded-3xl bg-[var(--color-surface)] border border-[var(--color-secondary)]/10 p-6 flex flex-col justify-center items-center text-center hover:scale-105 transition-transform"
+                        className="md:col-span-2 rounded-[2rem] bg-foreground/[0.02] border border-foreground/[0.05] p-8 flex flex-col items-start justify-center gap-4 hover:bg-foreground/[0.04] transition-colors"
                     >
-                        <Bot className="w-8 h-8 text-[var(--color-accent1)] mb-3" />
-                        <h3 className="font-bold text-[var(--color-text)]">ISO AI</h3>
+                        <div className="p-3 rounded-xl bg-accent-main/10">
+                            <ShieldCheck className="w-6 h-6 text-accent-main" />
+                        </div>
+                        <h3 className="font-bold text-foreground">Unwavering Quality</h3>
+                        <p className="text-sm text-secondary-surface/60 font-medium">Standardized AI workflows ensure consistency across every engagement.</p>
                     </motion.div>
 
-                    {/* Tile 4: Standard (1x1) */}
+                    {/* Small Item: Security */}
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
-                        transition={{ duration: 0.5, delay: 0.3 }}
-                        className="md:col-span-1 md:row-span-1 rounded-3xl bg-[var(--color-surface)] border border-[var(--color-secondary)]/10 p-6 flex flex-col justify-center items-center text-center hover:scale-105 transition-transform"
+                        transition={{ delay: 0.1 }}
+                        className="md:col-span-4 rounded-[2rem] bg-foreground/[0.02] border border-foreground/[0.05] p-8 flex items-center justify-between hover:bg-foreground/[0.04] transition-colors group/sec"
                     >
-                        <Zap className="w-8 h-8 text-yellow-500 mb-3" />
-                        <h3 className="font-bold text-[var(--color-text)]">Instant</h3>
+                        <div className="flex items-center gap-6">
+                            <div className="p-4 rounded-2xl bg-foreground/[0.05] group-hover/sec:bg-accent-main/10 transition-colors">
+                                <Bot className="w-8 h-8 text-accent-main" />
+                            </div>
+                            <div>
+                                <h3 className="font-bold text-foreground text-xl">Secure RBAC Lifecycle</h3>
+                                <p className="text-secondary-surface/60 font-medium tracking-tight">Enterprise-grade security at every step.</p>
+                            </div>
+                        </div>
+                        <ArrowRight className="w-6 h-6 text-accent-main opacity-0 -translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
                     </motion.div>
 
                 </div>
-
             </motion.div>
 
-            {/* Grid Overlay for Texture */}
+            {/* Subtle Grid Overlay */}
             <div
-                className="absolute inset-0 rounded-[2.5rem] opacity-30 pointer-events-none bg-[linear-gradient(to_right,var(--color-secondary)_1px,transparent_1px),linear-gradient(to_bottom,var(--color-secondary)_1px,transparent_1px)] bg-[size:32px_32px] [mask-image:radial-gradient(ellipse_60%_60%_at_50%_50%,#000_10%,transparent_100%)]"
+                className="absolute inset-0 rounded-[2.5rem] opacity-[0.03] pointer-events-none bg-[linear-gradient(to_right,currentColor_1px,transparent_1px),linear-gradient(to_bottom,currentColor_1px,transparent_1px)] bg-[size:40px_40px] [mask-image:radial-gradient(ellipse_80%_80%_at_50%_50%,#000_20%,transparent_100%)]"
                 style={{ transform: "translateZ(0px)" }}
-            ></div>
-
+            />
         </motion.div>
     );
 };

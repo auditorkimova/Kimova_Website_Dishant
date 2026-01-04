@@ -4,7 +4,7 @@
 import React from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Search, ShieldAlert, Scale, Database } from "lucide-react";
+import { ArrowUpRight, ShieldAlert, Database, Bot, Zap } from "lucide-react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 
@@ -15,32 +15,32 @@ function cn(...inputs: ClassValue[]) {
 
 const ITEMS = [
     {
-        title: "ISO 42001 Certification",
-        description: "End-to-end audit readiness for the global AI management standard.",
-        icon: ShieldAlert,
+        title: "Agentic AI Suite",
+        description: "Analyzes evidence, manages findings, and drafts professional reports—all with built-in ISO expertise.",
+        icon: Bot,
         className: "md:col-span-2 bg-gradient-to-br from-blue-500/10 to-transparent border-blue-500/20",
+        href: "/services",
+    },
+    {
+        title: "AI-Native Analysis",
+        description: "Slash manual audit prep by 70% with an engine that parses policies and manages evidence.",
+        icon: Zap,
+        className: "md:col-span-1 bg-background border-secondary/10",
+        href: "/services/policy-analyser",
+    },
+    {
+        title: "ISO Expertise",
+        description: "Grounded in deep ISO 27001 and 42001 expertise for high-quality reporting.",
+        icon: ShieldAlert,
+        className: "md:col-span-1 bg-background border-secondary/10",
         href: "/services/iso-42001",
     },
     {
-        title: "Bias Detection",
-        description: "Automated testing for demographic parity and equal opportunity.",
-        icon: Scale,
-        className: "md:col-span-1 bg-background border-secondary/10",
-        href: "/services/bias",
-    },
-    {
-        title: "Data Governance",
-        description: "Lineage tracking and consent management for training datasets.",
+        title: "Unified Evidence",
+        description: "Auto-generates your reports and manages findings within a single, integrated source of truth.",
         icon: Database,
-        className: "md:col-span-1 bg-background border-secondary/10",
-        href: "/services/data",
-    },
-    {
-        title: "Shadow AI Discovery",
-        description: "Identify unauthorized API usage and unmanaged models across your org.",
-        icon: Search,
         className: "md:col-span-2 bg-gradient-to-br from-purple-500/10 to-transparent border-purple-500/20",
-        href: "/services/shadow-ai",
+        href: "/services/ai-audit",
     },
 ];
 
@@ -50,10 +50,10 @@ export const ImageGallery: React.FC = () => {
             <div className="mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
                 <div className="mb-16">
                     <h2 className="text-4xl font-bold text-foreground mb-6">
-                        The Audit <span className="text-secondary-surface decoration-accent-main/30 underline-offset-8 decoration-4">Toolkit</span>
+                        The Auditor&apos;s <span className="text-secondary-surface decoration-accent-main/30 underline-offset-8 decoration-4">Toolkit</span>
                     </h2>
                     <p className="text-xl text-secondary-surface max-w-2xl">
-                        Modular solutions designed for specific compliance vectors.
+                        To help auditing firms &amp; Consultancies
                     </p>
                 </div>
 

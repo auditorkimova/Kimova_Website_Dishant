@@ -1,4 +1,4 @@
-// src/app/not-found.tsx
+
 "use client";
 
 import React from "react";
@@ -7,7 +7,7 @@ import { motion } from "framer-motion";
 import { Header } from "@/components/Layouts/Header";
 import { Footer } from "@/components/Layouts/Footer";
 import { Button } from "@/components/ui/Button/Button";
-import { Search, AlertTriangle } from "lucide-react";
+import { AlertTriangle } from "lucide-react";
 
 export default function NotFound() {
     const [particles, setParticles] = React.useState<Array<{ left: string; top: string; duration: number; delay: number }>>([]);

@@ -3,38 +3,38 @@
 
 import React, { useRef } from "react";
 import { motion, useScroll, useTransform, MotionValue } from "framer-motion";
-import { Search, ShieldCheck, FileText, Zap, BarChart } from "lucide-react";
+import { Search, ShieldCheck, FileText, Zap, Database } from "lucide-react";
 
 const STEPS = [
   {
-    title: "Discovery & Scope",
-    description: "We analyze your AI models, data pipelines, and compliance gaps to define a precise audit scope.",
+    title: "Plan & Prepare Audit",
+    description: "Use Ask ISMS/AIMS agents to explore standards. Analyze your current policies with the Policy Analyzer. Configure your audit structure in the Workbench.",
     icon: Search,
-    color: "bg-blue-500",
+    color: "bg-blue-600",
   },
   {
-    title: "Risk Assessment",
-    description: "Our engines quantify risks across security, bias, and performance metrics using ISO 42001 standards.",
-    icon: ShieldCheck,
-    color: "bg-indigo-500",
+    title: "Evidence Collection",
+    description: "Upload and tag documents centrally. Link evidence to ISO controls with our agents. Collaborate with your team via centralized access.",
+    icon: Database,
+    color: "bg-indigo-600",
   },
   {
-    title: "Automated Testing",
-    description: "Proprietary agents run thousands of adversarial tests to stress-test your system's robustness.",
+    title: "Audit Fieldwork & Analysis",
+    description: "Record findings directly in the Workbench. Use chat assistants for instant guidance. Validate evidence and assess compliance in real-time.",
     icon: Zap,
-    color: "bg-violet-500",
+    color: "bg-violet-600",
   },
   {
-    title: "Compliance Reporting",
-    description: "Generate audit-ready reports tailored for regulatory bodies (EU AI Act, NIST, GDPR).",
+    title: "Automated Audit Reporting",
+    description: "Transform raw notes into boardroom-ready reports with AI agents, featuring real-time updates and secure, view-only stakeholder access.",
     icon: FileText,
-    color: "bg-purple-500",
+    color: "bg-purple-600",
   },
   {
-    title: "Continuous Monitoring",
-    description: "Real-time dashboards track drift and compliance status post-deployment.",
-    icon: BarChart,
-    color: "bg-fuchsia-500",
+    title: "Findings Management & Archival",
+    description: "Assign findings and track progress in a dedicated auditee portal, maintaining a secure digital archive with a permanent, compliant audit trail.",
+    icon: ShieldCheck,
+    color: "bg-fuchsia-600",
   },
 ];
 
@@ -93,12 +93,12 @@ export const AuditWorkflow: React.FC = () => {
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            className="text-4xl md:text-5xl font-bold tracking-tight text-foreground mb-4"
+            className="text-3xl md:text-5xl font-bold tracking-tight text-foreground mb-4"
           >
-            The Seamless <span className="text-accent-main">Audit Workflow</span>
+            Audit <span className="text-accent-main">Workflow Integration</span>
           </motion.h2>
           <p className="text-xl text-secondary-surface max-w-2xl mx-auto">
-            From discovery to continuous monitoring, our process is designed for speed and precision.
+            TurboAudit’s Agents are designed to work in harmony across every phase of the audit process.
           </p>
         </div>
 

@@ -33,7 +33,7 @@ export const VideoShowcase: React.FC = () => {
                         transition={{ duration: 0.6, delay: 0.1 }}
                         className="text-4xl md:text-5xl font-bold tracking-tight text-[var(--color-text)] mb-6"
                     >
-                        See {company.name.split(' ')[0]} <span className="text-[var(--color-accent)]">In Action</span>
+                        See <span className="text-[var(--color-accent)]">Kimova</span> In Action
                     </motion.h2>
 
                     <motion.p
@@ -42,7 +42,7 @@ export const VideoShowcase: React.FC = () => {
                         transition={{ duration: 0.6, delay: 0.2 }}
                         className="text-lg text-[var(--color-secondary-surface)] max-w-2xl mx-auto"
                     >
-                        Watch how our intelligent agents audit, secure, and optimize your AI infrastructure in real-time.
+                        Watch TurboAudit in action.
                     </motion.p>
                 </div>
 
