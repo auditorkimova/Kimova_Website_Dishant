@@ -4,9 +4,10 @@
 import React from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowUpRight, ShieldAlert, Database, Bot, Zap } from "lucide-react";
+import { ArrowUpRight, Bot, Zap, ListCheck, SearchCheck } from "lucide-react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
+import { Button } from "@/components/ui/Button/Button";
 
 // Utility for merging tailwind classes
 function cn(...inputs: ClassValue[]) {
@@ -15,32 +16,32 @@ function cn(...inputs: ClassValue[]) {
 
 const ITEMS = [
     {
-        title: "Agentic AI Suite",
-        description: "Analyzes evidence, manages findings, and drafts professional reports—all with built-in ISO expertise.",
-        icon: Bot,
+        title: "Audit Workbench",
+        description: "Manage your entire audit in one place: securely store documents, assign tasks, track findings, and collaborate with your team. The Workbench connects all phases of the audit lifecycle seamlessly.",
+        icon: ListCheck,
         className: "md:col-span-2 bg-gradient-to-br from-blue-500/10 to-transparent border-blue-500/20",
-        href: "/services",
+        href: "/services/ai-audit",
     },
     {
-        title: "AI-Native Analysis",
-        description: "Slash manual audit prep by 70% with an engine that parses policies and manages evidence.",
+        title: "Intelligent Audit Reporting",
+        description: "Convert structured or rough audit notes into polished reports. Auto-generate executive summaries, assign findings, and export to Word, PDF, or PowerPoint—all with audit integrity preserved.",
         icon: Zap,
+        className: "md:col-span-1 bg-background border-secondary/10",
+        href: "/services/audit-scribe",
+    },
+    {
+        title: "AI Policy Analyzer",
+        description: "Analyze policies clause-by-clause against ISO 27001. Identify gaps, get improvement suggestions, and map evidence—all backed by AI consistency checking.",
+        icon: SearchCheck,
         className: "md:col-span-1 bg-background border-secondary/10",
         href: "/services/policy-analyser",
     },
     {
-        title: "ISO Expertise",
-        description: "Grounded in deep ISO 27001 and 42001 expertise for high-quality reporting.",
-        icon: ShieldAlert,
-        className: "md:col-span-1 bg-background border-secondary/10",
-        href: "/services/iso-42001",
-    },
-    {
-        title: "Unified Evidence",
-        description: "Auto-generates your reports and manages findings within a single, integrated source of truth.",
-        icon: Database,
+        title: "Expert Chat Assistants",
+        description: "Ask ISMS and Ask AIMS provide instant answers on ISO 27001/42001, audit methodology, control guidance, and AI-specific compliance—right when you need it.",
+        icon: Bot,
         className: "md:col-span-2 bg-gradient-to-br from-purple-500/10 to-transparent border-purple-500/20",
-        href: "/services/ai-audit",
+        href: "/services/ask-isms",
     },
 ];
 
@@ -48,16 +49,23 @@ export const ImageGallery: React.FC = () => {
     return (
         <section className="py-24 bg-background">
             <div className="mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
-                <div className="mb-16">
-                    <h2 className="text-4xl font-bold text-foreground mb-6">
-                        The Auditor&apos;s <span className="text-secondary-surface decoration-accent-main/30 underline-offset-8 decoration-4">Toolkit</span>
-                    </h2>
-                    <p className="text-xl text-secondary-surface max-w-2xl">
-                        To help auditing firms &amp; Consultancies
-                    </p>
+                <div className="mb-16 flex flex-col md:flex-row md:items-end justify-between gap-8">
+                    <div>
+                        <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-6">
+                            TurboAudit&apos;s Comprehensive<br /> <span className="text-accent-main">Audit Toolkit</span>
+                        </h2>
+                        <p className="text-md text-secondary-surface max-w-2xl leading-relaxed">
+                            From evidence management to final report, TurboAudit provides a unified suite of AI-powered tools designed to streamline every phase of your audit
+                        </p>
+                    </div>
+                    <Link href="/services">
+                        <Button variant="primary-slide" size="lg" className="rounded-2xl font-bold">
+                            Explore All Agents
+                        </Button>
+                    </Link>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 auto-rows-[250px]">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[280px]">
                     {ITEMS.map((item, i) => (
                         <motion.div
                             key={i}

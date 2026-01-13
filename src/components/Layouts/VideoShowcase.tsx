@@ -31,18 +31,18 @@ export const VideoShowcase: React.FC = () => {
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6, delay: 0.1 }}
-                        className="text-4xl md:text-5xl font-bold tracking-tight text-[var(--color-text)] mb-6"
+                        className="text-4xl md:text-6xl font-bold tracking-tight text-[var(--color-text)] mb-6"
                     >
-                        See <span className="text-[var(--color-accent)]">Kimova</span> In Action
+                        See <span className="text-accent-main">TurboAudit</span> In Action
                     </motion.h2>
 
                     <motion.p
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6, delay: 0.2 }}
-                        className="text-lg text-[var(--color-secondary-surface)] max-w-2xl mx-auto"
+                        className="text-xl text-[var(--color-secondary-surface)] max-w-2xl mx-auto leading-relaxed"
                     >
-                        Watch TurboAudit in action.
+                        Experience the power of the most advanced agentic AI workbench for auditors.
                     </motion.p>
                 </div>
 

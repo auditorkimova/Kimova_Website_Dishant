@@ -107,8 +107,7 @@ export const HeroBanner: React.FC = () => {
           >
             <h1 className="text-5xl sm:text-8xl lg:text-9xl font-black tracking-tight leading-[0.9] flex flex-col items-center">
               <span
-                className="bg-clip-text text-transparent bg-gradient-to-br from-accent-main via-accent-sub to-accent-main bg-[length:200%_auto] animate-gradient-flow mb-3"
-                style={{ WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}
+                className="text-accent-main b-3"
               >
                 TurboAudit
               </span>
@@ -124,7 +123,8 @@ export const HeroBanner: React.FC = () => {
               </span>
             </h1>
             <p className="max-w-2xl mx-auto text-lg sm:text-xl text-secondary-surface/70 leading-relaxed font-medium pt-4">
-              The world&apos;s most advanced <span className="text-foreground font-bold">Agentic AI workbench</span>, designed specifically for auditors. Deliver high-quality audits in half the time.
+              TurboAudit - The <span className="text-accent-main">Agentic AI Workbench</span>  for Auditors and Consultancies
+              one stop solution for all auditors
             </p>
           </motion.div>
 

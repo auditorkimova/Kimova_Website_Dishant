@@ -13,8 +13,8 @@ const STEPS = [
     color: "bg-blue-600",
   },
   {
-    title: "Evidence Collection",
-    description: "Upload and tag documents centrally. Link evidence to ISO controls with our agents. Collaborate with your team via centralized access.",
+    title: "Evidence Collection through out audit",
+    description: "Upload and tag documents centralised. Link evidence to ISO controls our agents. Collaborate with your team via centralized access.",
     icon: Database,
     color: "bg-indigo-600",
   },
@@ -93,11 +93,11 @@ export const AuditWorkflow: React.FC = () => {
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            className="text-3xl md:text-5xl font-bold tracking-tight text-foreground mb-4"
+            className="text-4xl md:text-6xl font-bold tracking-tight text-foreground mb-6"
           >
-            Audit <span className="text-accent-main">Workflow Integration</span>
+            Seamless <span className="text-accent-main">Audit Workflow</span> Integration
           </motion.h2>
-          <p className="text-xl text-secondary-surface max-w-2xl mx-auto">
+          <p className="text-xl text-secondary-surface max-w-3xl mx-auto leading-relaxed">
             TurboAudit’s Agents are designed to work in harmony across every phase of the audit process.
           </p>
         </div>
