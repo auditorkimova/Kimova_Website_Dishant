@@ -1,0 +1,76 @@
+"use client";
+
+import React from "react";
+import Image from "next/image";
+import { m, useScroll, useTransform } from "framer-motion";
+import { Button } from "@/components/ui/Button/Button";
+import { FileText } from "lucide-react";
+
+export const HeroSection = () => {
+    const { scrollYProgress } = useScroll();
+    const opacity = useTransform(scrollYProgress, [0, 0.2], [1, 0]);
+    const scale = useTransform(scrollYProgress, [0, 0.2], [1, 0.95]);
+
+    return (
+        <section className="relative min-h-[100vh] flex items-center justify-center overflow-hidden">
+            <div className="absolute inset-0 z-0">
+                <Image
+                    src="/images/gallery/ai-audit-hero.png"
+                    alt="Policy Analyser Hero"
+                    fill
+                    className="object-cover opacity-60 dark:opacity-40"
+                    priority
+                />
+                <div className="absolute inset-0 bg-gradient-to-b from-[var(--color-surface)]/20 via-[var(--color-surface)]/60 to-[var(--color-surface)]"></div>
+
+                {/* Futuristic Backdrop Elements - Unified Style */}
+                <div className="absolute top-[-20%] left-[-10%] w-[70%] h-[70%] bg-[var(--color-accent)]/10 blur-[150px] rounded-full animate-pulse" />
+                <div className="absolute bottom-[-10%] right-[-10%] w-[60%] h-[60%] bg-blue-600/10 blur-[150px] rounded-full" />
+
+                {/* Grid Pattern */}
+                <div className="absolute inset-0 bg-[linear-gradient(to_right,var(--color-text)_0.03,transparent_1px),linear-gradient(to_bottom,var(--color-text)_0.03,transparent_1px)] bg-[size:40px_40px] opacity-[0.2] dark:opacity-100" />
+            </div>
+
+            <m.div
+                style={{ opacity, scale }}
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.5 }}
+                className="relative z-10 text-center px-4 max-w-5xl mx-auto mt-20"
+            >
+                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[var(--color-accent)]/10 border border-[var(--color-accent)]/20 text-[var(--color-accent)] text-sm font-semibold mb-8">
+                    <FileText size={16} /> AI-Powered Policy Analysis
+                </div>
+                <m.h1
+                    initial={{ opacity: 0, y: 30 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.8, ease: "easeOut" }}
+                    className="text-6xl md:text-8xl font-bold tracking-tighter text-[var(--color-text)] mb-6 leading-[1.1]"
+                >
+                    Master Your <span className="text-[var(--color-accent)]">Compliance Policies</span>.
+                </m.h1>
+                <m.p
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
+                    className="text-xl md:text-2xl text-[var(--color-secondary-surface)] font-medium max-w-3xl mx-auto"
+                >
+                    Instantly analyze policy content to identify gaps, weaknesses, and non-conformities against ISO 27001, ISO 42001, and global standards.
+                </m.p>
+                <m.div
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.8, delay: 0.4, ease: "easeOut" }}
+                    className="mt-10 flex flex-wrap justify-center gap-4"
+                >
+                    <Button variant="primary-slide" size="lg" className="rounded-2xl h-14 px-8 text-lg shadow-xl shadow-[var(--color-accent)]/20">
+                        Analyze My First Policy
+                    </Button>
+                    <Button variant="outline" size="lg" className="rounded-2xl h-14 px-8 text-lg border-foreground/10 hover:bg-foreground/5">
+                        View Sample Report
+                    </Button>
+                </m.div>
+            </m.div>
+        </section>
+    );
+};

@@ -3,7 +3,7 @@ import React, { useRef } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/Button/Button";
 import { CalendarClock } from "lucide-react";
-import { motion, useMotionTemplate, useMotionValue, useTransform, useSpring } from "framer-motion";
+import { m, useMotionTemplate, useMotionValue, useTransform, useSpring } from "framer-motion";
 import { demo_meeting } from "@/config/env";
 import Image from "next/image";
 import { useTheme } from "../providers/ThemeContext";
@@ -43,7 +43,7 @@ export const HeroBanner: React.FC = () => {
       {/* Immersive Background Layers */}
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
         {/* Animated Glows */}
-        <motion.div
+        <m.div
           className="absolute top-[10%] left-[20%] w-[50%] h-[50%] rounded-full bg-accent-main/10"
           style={{ x: bgGlow1X, filter: "blur(100px)" }}
           animate={{
@@ -52,7 +52,7 @@ export const HeroBanner: React.FC = () => {
           }}
           transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
         />
-        <motion.div
+        <m.div
           className="absolute bottom-[10%] right-[20%] w-[40%] h-[40%] rounded-full bg-accent-sub/10"
           style={{ x: bgGlow2X, filter: "blur(100px)" }}
           animate={{
@@ -63,7 +63,7 @@ export const HeroBanner: React.FC = () => {
         />
 
         {/* Interactive Mouse Gradient Overlay */}
-        <motion.div
+        <m.div
           className="absolute inset-0"
           style={{
             background: useMotionTemplate`
@@ -78,12 +78,12 @@ export const HeroBanner: React.FC = () => {
       </div>
 
       <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
+        <m.div
           className="max-w-4xl mx-auto flex flex-col items-center text-center space-y-10"
           style={{ x: contentX, y: contentY }}
         >
           {/* Badge */}
-          <motion.div
+          <m.div
             className="flex items-center gap-2 py-1.5 px-3.5 rounded-full border border-accent-main/20 bg-accent-main/5"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -96,10 +96,10 @@ export const HeroBanner: React.FC = () => {
             <span className="text-[10px] font-bold tracking-[0.2em] text-accent-main uppercase">
               Agentic AI Workbench
             </span>
-          </motion.div>
+          </m.div>
 
           {/* Large Consolidated Heading */}
-          <motion.div
+          <m.div
             className="space-y-4"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
@@ -126,10 +126,10 @@ export const HeroBanner: React.FC = () => {
               TurboAudit - The <span className="text-accent-main">Agentic AI Workbench</span>  for Auditors and Consultancies
               one stop solution for all auditors
             </p>
-          </motion.div>
+          </m.div>
 
           {/* Harmonized CTAs */}
-          <motion.div
+          <m.div
             className="flex flex-col sm:flex-row items-center gap-5 w-full sm:w-auto pt-4"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -153,8 +153,8 @@ export const HeroBanner: React.FC = () => {
               <CalendarClock className="w-5 h-5 text-accent-main group-hover:scale-110 transition-transform duration-300" />
               <span className="font-bold tracking-tight text-foreground/90">Schedule Demo</span>
             </Link>
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
       </div>
     </section>
   );

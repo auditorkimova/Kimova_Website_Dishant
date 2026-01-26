@@ -2,7 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { m, useScroll, useTransform } from "framer-motion";
 import { Header } from "@/components/Layouts/Header";
 import { Footer } from "@/components/Layouts/Footer";
 import { Link2, ShieldCheck, Globe } from "lucide-react";
@@ -36,27 +36,27 @@ export default function HyperlinkAgreementPage() {
                         <div className="absolute inset-0 bg-[linear-gradient(to_right,var(--color-text)_0.03,transparent_1px),linear-gradient(to_bottom,var(--color-text)_0.03,transparent_1px)] bg-[size:40px_40px] opacity-[0.2] dark:opacity-100" />
                     </div>
 
-                    <motion.div
+                    <m.div
                         style={{ opacity, scale }}
                         className="relative z-10 text-center px-4 max-w-7xl mx-auto"
                     >
-                        <motion.h1
+                        <m.h1
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.8 }}
                             className="text-4xl sm:text-6xl md:text-8xl font-bold tracking-tighter text-[var(--color-text)] mb-6"
                         >
                             Hyperlink <span className="text-[var(--color-accent)]">Agreement</span>
-                        </motion.h1>
+                        </m.h1>
                         <p className="text-xl md:text-2xl text-[var(--color-secondary-surface)] font-medium">
                             Guidelines for linking to Kimova AI assets.
                         </p>
-                    </motion.div>
+                    </m.div>
                 </section>
 
                 {/* 2. Content Section */}
                 <section className="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-                    <motion.div
+                    <m.div
                         initial={{ opacity: 0, y: 30 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
@@ -104,7 +104,7 @@ export default function HyperlinkAgreementPage() {
                             Kimova AI reserves the right to terminate permission to link to this website at any time.
                             If we request the removal of a link, you agree to do so immediately.
                         </p>
-                    </motion.div>
+                    </m.div>
                 </section>
 
                 <Footer />

@@ -8,7 +8,7 @@ import { useParams, notFound } from "next/navigation";
 import { Header } from "@/components/Layouts/Header";
 import { Footer } from "@/components/Layouts/Footer";
 import { ArrowLeft, Calendar } from "lucide-react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { POSTS } from "@/data/blogPosts";
 
 
@@ -56,15 +56,15 @@ export default function BlogDetailPage() {
 
                     <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-8 lg:p-12">
                         <div className="pt-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto ">
-                            <motion.h1
+                            <m.h1
                                 initial={{ opacity: 0, y: 20 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ delay: 0.1 }}
                                 className="text-4xl md:text-5xl lg:text-7xl font-bold text-[var(--color-text)] leading-tight mb-8"
                             >
                                 {post.title}
-                            </motion.h1>
-                            <motion.div
+                            </m.h1>
+                            <m.div
                                 initial={{ opacity: 0, y: 20 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 className="flex flex-wrap items-center gap-4 mb-6"
@@ -76,7 +76,7 @@ export default function BlogDetailPage() {
                                     <Calendar className="w-4 h-4 mr-2" />
                                     {post.date}
                                 </div>
-                            </motion.div>
+                            </m.div>
                         </div>
                     </div>
                 </div>
@@ -84,7 +84,7 @@ export default function BlogDetailPage() {
                 {/* Content Body */}
                 <article className="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto -mt-12 relative z-10">
                     <div className="bg-[var(--color-surface)] rounded-t-3xl p-1 md:p-0">
-                        <motion.div
+                        <m.div
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
                             transition={{ delay: 0.3 }}
@@ -130,7 +130,7 @@ export default function BlogDetailPage() {
                                 This is a simulated blog post content for demonstration purposes. In a real application, this content would be fetched from a CMS or Markdown file.
                             </p>
 
-                        </motion.div>
+                        </m.div>
                     </div>
                 </article>
 

@@ -2,7 +2,7 @@
 "use client";
 
 import React from "react";
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { m, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { ShieldCheck, Bot, Zap, ArrowRight } from "lucide-react";
 
 export const HolographicSection = () => {
@@ -49,7 +49,7 @@ const TiltCard = () => {
     const rotateY = useTransform(mouseX, [-0.5, 0.5], ["-5deg", "5deg"]);
 
     return (
-        <motion.div
+        <m.div
             onMouseMove={handleMouseMove}
             onMouseLeave={handleMouseLeave}
             style={{
@@ -60,7 +60,7 @@ const TiltCard = () => {
             className="relative w-full max-w-7xl rounded-[2.5rem] border border-foreground/[0.05] shadow-2xl bg-foreground/[0.01] backdrop-blur-sm p-6 md:p-12 lg:p-16 group transition-colors duration-300 overflow-hidden"
         >
             {/* 3D Floating Content Layer */}
-            <motion.div
+            <m.div
                 style={{ transform: "translateZ(50px)", transformStyle: "preserve-3d" }}
                 className="relative z-20 w-full"
             >
@@ -77,7 +77,7 @@ const TiltCard = () => {
                 <div className="grid grid-cols-1 md:grid-cols-6 gap-6">
 
                     {/* Benefit 1: Time Savings */}
-                    <motion.div
+                    <m.div
                         initial={{ opacity: 0, scale: 0.95 }}
                         whileInView={{ opacity: 1, scale: 1 }}
                         viewport={{ once: true }}
@@ -95,17 +95,17 @@ const TiltCard = () => {
                             </div>
                         </div>
                         <div className="mt-10 h-1.5 w-full bg-foreground/[0.05] rounded-full overflow-hidden">
-                            <motion.div
+                            <m.div
                                 initial={{ width: 0 }}
                                 whileInView={{ width: "50%" }}
                                 transition={{ duration: 1.5, delay: 0.2, ease: "circOut" }}
                                 className="h-full bg-accent-main shadow-[0_0_15px_rgba(var(--color-accent-rgb),0.5)]"
                             />
                         </div>
-                    </motion.div>
+                    </m.div>
 
                     {/* Benefit 2: Profitability */}
-                    <motion.div
+                    <m.div
                         initial={{ opacity: 0, x: 20 }}
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
@@ -127,10 +127,10 @@ const TiltCard = () => {
                                 <span className="text-2xl font-black">+40%</span>
                             </div>
                         </div>
-                    </motion.div>
+                    </m.div>
 
                     {/* Benefit 3: Quality */}
-                    <motion.div
+                    <m.div
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
@@ -141,10 +141,10 @@ const TiltCard = () => {
                         </div>
                         <h3 className="font-bold text-foreground text-xl">Ensure Unwavering Audit Quality</h3>
                         <p className="text-sm text-secondary-surface/60 font-medium leading-relaxed">Eliminate human bias with objective AI analysis that maps raw evidence against ISO standards for consistent results.</p>
-                    </motion.div>
+                    </m.div>
 
                     {/* Benefit 4: Lifecycle */}
-                    <motion.div
+                    <m.div
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
@@ -156,10 +156,10 @@ const TiltCard = () => {
                         </div>
                         <h3 className="font-bold text-foreground text-xl">Your Entire Audit Lifecycle, Unified</h3>
                         <p className="text-sm text-secondary-surface/60 font-medium leading-relaxed">Ditch the disconnected tools—manage everything from policy analysis to findings and reporting within a single AI workbench.</p>
-                    </motion.div>
+                    </m.div>
 
                     {/* Benefit 5: Security */}
-                    <motion.div
+                    <m.div
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
@@ -174,16 +174,16 @@ const TiltCard = () => {
                             <ArrowRight className="w-5 h-5 text-accent-main opacity-0 -translate-x-2 group-hover/sec:opacity-100 group-hover/sec:translate-x-0 transition-all" />
                         </div>
                         <p className="text-sm text-secondary-surface/60 font-medium leading-relaxed">Maintain total confidentiality with granular access that ensure sensitive audit data is only accessible to authorized stakeholders.</p>
-                    </motion.div>
+                    </m.div>
 
                 </div>
-            </motion.div>
+            </m.div>
 
             {/* Subtle Grid Overlay */}
             <div
                 className="absolute inset-0 rounded-[2.5rem] opacity-[0.03] pointer-events-none bg-[linear-gradient(to_right,currentColor_1px,transparent_1px),linear-gradient(to_bottom,currentColor_1px,transparent_1px)] bg-[size:40px_40px] [mask-image:radial-gradient(ellipse_80%_80%_at_50%_50%,#000_20%,transparent_100%)]"
                 style={{ transform: "translateZ(0px)" }}
             />
-        </motion.div>
+        </m.div>
     );
 };

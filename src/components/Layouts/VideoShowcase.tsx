@@ -3,7 +3,7 @@
 
 import React from "react";
 import { YouTubeFrame } from "../ui/YouTubeFrame";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { PlayCircle } from "lucide-react";
 import { company, youtube } from "@/config/env";
 
@@ -17,7 +17,7 @@ export const VideoShowcase: React.FC = () => {
 
                 {/* Header Text */}
                 <div className="text-center mb-16">
-                    <motion.div
+                    <m.div
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6 }}
@@ -25,29 +25,29 @@ export const VideoShowcase: React.FC = () => {
                     >
                         <PlayCircle className="w-4 h-4" />
                         <span>Platform Demo</span>
-                    </motion.div>
+                    </m.div>
 
-                    <motion.h2
+                    <m.h2
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6, delay: 0.1 }}
                         className="text-4xl md:text-6xl font-bold tracking-tight text-[var(--color-text)] mb-6"
                     >
                         See <span className="text-accent-main">TurboAudit</span> In Action
-                    </motion.h2>
+                    </m.h2>
 
-                    <motion.p
+                    <m.p
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6, delay: 0.2 }}
                         className="text-xl text-[var(--color-secondary-surface)] max-w-2xl mx-auto leading-relaxed"
                     >
                         Experience the power of the most advanced agentic AI workbench for auditors.
-                    </motion.p>
+                    </m.p>
                 </div>
 
                 {/* Video Frame */}
-                <motion.div
+                <m.div
                     initial={{ opacity: 0, scale: 0.95, y: 40 }}
                     whileInView={{ opacity: 1, scale: 1, y: 0 }}
                     transition={{ duration: 0.8, ease: "easeOut" }}
@@ -55,7 +55,7 @@ export const VideoShowcase: React.FC = () => {
                 >
                     {/* Using video ID from environment configuration */}
                     <YouTubeFrame videoId={youtube.introVideoId} title={`${company.name} Platform Demo`} />
-                </motion.div>
+                </m.div>
             </div>
         </section>
     );

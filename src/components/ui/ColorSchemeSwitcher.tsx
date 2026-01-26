@@ -1,7 +1,7 @@
 "use client";
 
 import React from 'react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { useColorScheme } from '@/hooks/useColorScheme';
 import { Palette } from 'lucide-react';
 
@@ -21,7 +21,7 @@ export const ColorSchemeSwitcher: React.FC = () => {
 
             <div className="flex items-center space-x-3">
                 {availableSchemes.map((colorScheme) => (
-                    <motion.button
+                    <m.button
                         key={colorScheme.value}
                         onClick={() => changeScheme(colorScheme.value)}
                         className="group relative"
@@ -46,7 +46,7 @@ export const ColorSchemeSwitcher: React.FC = () => {
 
                         {/* Active indicator */}
                         {scheme === colorScheme.value && (
-                            <motion.div
+                            <m.div
                                 layoutId="activeScheme"
                                 className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full"
                                 style={{ backgroundColor: colorScheme.color }}
@@ -60,7 +60,7 @@ export const ColorSchemeSwitcher: React.FC = () => {
                         <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-1 bg-[var(--color-surface)] border border-[var(--color-secondary)]/20 rounded text-xs text-[var(--color-text)] whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
                             {colorScheme.name}
                         </div>
-                    </motion.button>
+                    </m.button>
                 ))}
             </div>
 

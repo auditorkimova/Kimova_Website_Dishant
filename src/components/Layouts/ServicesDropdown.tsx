@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import { ArrowRight, Cpu, FileCode, FileText, MessageSquare } from "lucide-react";
 
 // Define the services data structure
@@ -44,7 +44,7 @@ export const ServicesDropdown: React.FC = () => {
   const [hoveredService, setHoveredService] = useState<ServiceItem>(services[0]);
 
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, y: 10, scale: 0.95 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, y: 10, scale: 0.95 }}
@@ -89,7 +89,7 @@ export const ServicesDropdown: React.FC = () => {
         <div className="absolute bottom-0 left-0 w-24 h-24 bg-blue-600/10 blur-2xl rounded-full" />
 
         <AnimatePresence mode="wait">
-          <motion.div
+          <m.div
             key={hoveredService.title}
             initial={{ opacity: 0, x: 10 }}
             animate={{ opacity: 1, x: 0 }}
@@ -109,9 +109,9 @@ export const ServicesDropdown: React.FC = () => {
             <div className="mt-6 flex items-center text-xs font-semibold text-accent-main uppercase tracking-wider">
               Learn more <ArrowRight className="w-3 h-3 ml-1" />
             </div>
-          </motion.div>
+          </m.div>
         </AnimatePresence>
       </div>
-    </motion.div>
+    </m.div>
   );
 };

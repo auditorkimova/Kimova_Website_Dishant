@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 
 interface YouTubeFrameProps {
     videoId: string;
@@ -26,7 +26,7 @@ export const YouTubeFrame: React.FC<YouTubeFrameProps> = ({
             <div className="absolute -inset-1 bg-gradient-to-r from-[var(--color-accent)] via-purple-500 to-[var(--color-accent)] rounded-3xl opacity-20 group-hover:opacity-40 blur-xl transition-opacity duration-500" />
 
             {/* 2. Glass Container */}
-            <motion.div
+            <m.div
                 className="relative bg-[var(--color-surface)]/10 backdrop-blur-xl border border-[var(--color-secondary)]/10 rounded-3xl p-2 sm:p-4 overflow-hidden shadow-2xl"
                 whileHover={{ scale: 1.01 }}
                 transition={{ duration: 0.4 }}
@@ -56,7 +56,7 @@ export const YouTubeFrame: React.FC<YouTubeFrameProps> = ({
                         />
                     )}
                 </div>
-            </motion.div>
+            </m.div>
         </div>
     );
 };

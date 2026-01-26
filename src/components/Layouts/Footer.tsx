@@ -3,7 +3,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import {
   Facebook,
   Linkedin,
@@ -69,7 +69,7 @@ export const Footer: React.FC = () => {
         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-12 border-b border-gray-700 pb-12">
           {/* Columns 1-3: Navigation Links */}
           {FOOTER_LINKS.map((section, index) => (
-            <motion.div
+            <m.div
               key={index}
               className="col-span-1"
               initial={{ opacity: 0, y: 20 }}
@@ -92,11 +92,11 @@ export const Footer: React.FC = () => {
                   </li>
                 ))}
               </ul>
-            </motion.div>
+            </m.div>
           ))}
 
           {/* Column 4/5: Follow Us & Contact Info */}
-          <motion.div
+          <m.div
             className="col-span-2 md:col-span-1 lg:col-span-2"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -176,7 +176,7 @@ export const Footer: React.FC = () => {
                 <Mail className="w-4 h-4 mr-2" /> {contact.email}
               </a>
             </div>
-          </motion.div>
+          </m.div>
         </div>
 
         {/* Legal Disclaimer and Copyright */}

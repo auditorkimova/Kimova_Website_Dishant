@@ -3,7 +3,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Header } from "@/components/Layouts/Header";
 import { Footer } from "@/components/Layouts/Footer";
 import { Button } from "@/components/ui/Button/Button";
@@ -30,7 +30,7 @@ export default function NotFound() {
                 {/* Animated Background Elements */}
                 <div className="absolute inset-0 overflow-hidden pointer-events-none">
                     {/* Gradient Orbs */}
-                    <motion.div
+                    <m.div
                         className="absolute top-1/4 left-1/4 w-96 h-96 bg-[var(--color-accent)]/20 rounded-full blur-3xl"
                         animate={{
                             scale: [1, 1.2, 1],
@@ -42,7 +42,7 @@ export default function NotFound() {
                             ease: "easeInOut",
                         }}
                     />
-                    <motion.div
+                    <m.div
                         className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl"
                         animate={{
                             scale: [1.2, 1, 1.2],
@@ -58,7 +58,7 @@ export default function NotFound() {
 
                     {/* Floating Particles */}
                     {particles.map((p, i) => (
-                        <motion.div
+                        <m.div
                             key={i}
                             className="absolute w-2 h-2 bg-[var(--color-accent)]/30 rounded-full"
                             style={{
@@ -81,7 +81,7 @@ export default function NotFound() {
                 {/* Main Content */}
                 <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
                     {/* 404 Illustration */}
-                    <motion.div
+                    <m.div
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6 }}
@@ -89,7 +89,7 @@ export default function NotFound() {
                     >
                         {/* Large 404 Text with Creative Styling */}
                         <div className="relative inline-block">
-                            <motion.h1
+                            <m.h1
                                 className="text-[10rem] sm:text-[12rem] md:text-[16rem] font-black leading-none"
                                 style={{
                                     background: "linear-gradient(135deg, var(--color-accent) 0%, #3b82f6 100%)",
@@ -107,10 +107,10 @@ export default function NotFound() {
                                 }}
                             >
                                 404
-                            </motion.h1>
+                            </m.h1>
 
                             {/* Floating Alert Icon */}
-                            <motion.div
+                            <m.div
                                 className="absolute -top-8 -right-8 sm:-top-12 sm:-right-12"
                                 animate={{
                                     y: [0, -10, 0],
@@ -123,12 +123,12 @@ export default function NotFound() {
                                 }}
                             >
                                 <AlertTriangle className="w-16 h-16 sm:w-24 sm:h-24 text-[var(--color-accent)]" />
-                            </motion.div>
+                            </m.div>
                         </div>
-                    </motion.div>
+                    </m.div>
 
                     {/* Error Message */}
-                    <motion.div
+                    <m.div
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6, delay: 0.2 }}
@@ -140,10 +140,10 @@ export default function NotFound() {
                         <p className="text-md sm:text-lg text-[var(--color-secondary-surface)] max-w-2xl mx-auto mb-2">
                             Oops! The page you&apos;re looking for seems to have wandered off into the digital void.
                         </p>
-                    </motion.div>
+                    </m.div>
 
                     {/* Action Buttons */}
-                    <motion.div
+                    <m.div
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6, delay: 0.4 }}
@@ -158,10 +158,10 @@ export default function NotFound() {
                                 <span>Back to Home</span>
                             </Button>
                         </Link>
-                    </motion.div>
+                    </m.div>
 
                     {/* Helpful Links */}
-                    <motion.div
+                    <m.div
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         transition={{ duration: 0.6, delay: 0.6 }}
@@ -186,7 +186,7 @@ export default function NotFound() {
                                 </Link>
                             ))}
                         </div>
-                    </motion.div>
+                    </m.div>
                 </div>
 
                 {/* Decorative Grid Pattern */}

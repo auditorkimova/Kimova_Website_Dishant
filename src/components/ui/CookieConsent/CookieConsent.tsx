@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 
 export const CookieConsent = () => {
     const [isVisible, setIsVisible] = useState(false);
@@ -24,7 +24,7 @@ export const CookieConsent = () => {
     return (
         <AnimatePresence>
             {isVisible && (
-                <motion.div
+                <m.div
                     initial={{ y: 100, opacity: 0 }}
                     animate={{ y: 0, opacity: 1 }}
                     exit={{ y: 100, opacity: 0 }}
@@ -49,7 +49,7 @@ export const CookieConsent = () => {
                             Accept
                         </button>
                     </div>
-                </motion.div>
+                </m.div>
             )}
         </AnimatePresence>
     );

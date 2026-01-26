@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { useForm, ValidationError } from "@formspree/react";
 import { Button } from "./Button/Button";
 import { Send, User, Mail, MessageSquare, Info } from "lucide-react";
@@ -12,7 +12,7 @@ export const ContactForm: React.FC = () => {
 
     if (state.succeeded) {
         return (
-            <motion.div
+            <m.div
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
                 className="backdrop-blur-xl bg-white/5 border border-white/10 rounded-3xl p-12 text-center"
@@ -31,12 +31,12 @@ export const ContactForm: React.FC = () => {
                 >
                     Send Another Message
                 </Button>
-            </motion.div>
+            </m.div>
         );
     }
 
     return (
-        <motion.div
+        <m.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
@@ -126,6 +126,6 @@ export const ContactForm: React.FC = () => {
                     Typically responds within 4 business hours.
                 </p>
             </form>
-        </motion.div>
+        </m.div>
     );
 };

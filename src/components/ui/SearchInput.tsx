@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { Search, FileText, Layout, X, Loader2 } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import Fuse from "fuse.js";
 
 // Define searchable items structure
@@ -114,7 +114,7 @@ export const SearchInput = () => {
             {/* Results Dropdown */}
             <AnimatePresence>
                 {isOpen && query && (
-                    <motion.div
+                    <m.div
                         initial={{ opacity: 0, y: 10, scale: 0.95 }}
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: 10, scale: 0.95 }}
@@ -152,7 +152,7 @@ export const SearchInput = () => {
                                 <p className="text-sm">No results found for &quot;{query}&quot;</p>
                             </div>
                         )}
-                    </motion.div>
+                    </m.div>
                 )}
             </AnimatePresence>
         </div>

@@ -3,7 +3,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { ArrowUpRight, Bot, Zap, ListCheck, SearchCheck } from "lucide-react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
@@ -67,7 +67,7 @@ export const ImageGallery: React.FC = () => {
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[280px]">
                     {ITEMS.map((item, i) => (
-                        <motion.div
+                        <m.div
                             key={i}
                             initial={{ opacity: 0, scale: 0.9 }}
                             whileInView={{ opacity: 1, scale: 1 }}
@@ -104,7 +104,7 @@ export const ImageGallery: React.FC = () => {
                                         "radial-gradient(400px circle at var(--mouse-x) var(--mouse-y), rgba(255,255,255,0.06), transparent 40%)",
                                 }}
                             />
-                        </motion.div>
+                        </m.div>
                     ))}
                 </div>
             </div>

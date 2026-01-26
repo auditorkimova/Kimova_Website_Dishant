@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { m, useScroll, useTransform } from "framer-motion";
 import Link from "next/link";
 import { ListChecks, Zap, Search, Bot, ArrowRight } from "lucide-react";
 import { Button } from "../ui/Button/Button";
@@ -70,13 +70,13 @@ export const AuditToolSlider: React.FC = () => {
 
         <div className="absolute inset-0 z-0 bg-[radial-gradient(circle_at_center,rgba(var(--color-accent-rgb),0.03),transparent_70%)]"></div>
         <div className="absolute top-12 left-0 right-0 z-20 text-center px-4 ">
-          <motion.div style={{ opacity: useTransform(scrollYProgress, [0, 0.2], [1, 0]) }}>
+          <m.div style={{ opacity: useTransform(scrollYProgress, [0, 0.2], [1, 0]) }}>
             <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4">Explore <span className="text-accent-main">AuditScribe Agents</span></h2>
             <p className="text-secondary-surface text-lg ">Scroll to explore the suite</p>
-          </motion.div>
+          </m.div>
         </div>
 
-        <motion.div style={{ x }} className="flex gap-8 px-12 md:px-24 pt-15">
+        <m.div style={{ x }} className="flex gap-8 px-12 md:px-24 pt-15">
           {TOOLKIT_ITEMS.map((item) => (
             <div
               key={item.id}
@@ -102,7 +102,7 @@ export const AuditToolSlider: React.FC = () => {
               </div>
             </div>
           ))}
-        </motion.div>
+        </m.div>
 
       </div>
     </section>

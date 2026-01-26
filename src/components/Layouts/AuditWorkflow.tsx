@@ -2,7 +2,7 @@
 "use client";
 
 import React, { useRef } from "react";
-import { motion, useScroll, useTransform, MotionValue } from "framer-motion";
+import { m, useScroll, useTransform, MotionValue } from "framer-motion";
 import { Search, ShieldCheck, FileText, Zap, Database } from "lucide-react";
 
 const STEPS = [
@@ -58,7 +58,7 @@ const WorkflowStepCard: React.FC<WorkflowStepCardProps> = ({ step, index, scroll
   );
 
   return (
-    <motion.div
+    <m.div
       className="absolute inset-0 flex items-center justify-center p-12 text-center h-full w-full bg-gradient-to-br from-background via-background to-secondary/5"
       style={{
         opacity,
@@ -73,7 +73,7 @@ const WorkflowStepCard: React.FC<WorkflowStepCardProps> = ({ step, index, scroll
         <h3 className="text-2xl sm:text-3xl font-bold text-foreground mb-4">{step.title}</h3>
         <p className="text-base sm:text-lg text-secondary-surface">{step.description}</p>
       </div>
-    </motion.div>
+    </m.div>
   );
 };
 
@@ -90,13 +90,13 @@ export const AuditWorkflow: React.FC = () => {
 
         {/* Section Header */}
         <div className="mb-24 text-center">
-          <motion.h2
+          <m.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             className="text-4xl md:text-6xl font-bold tracking-tight text-foreground mb-6"
           >
             Seamless <span className="text-accent-main">Audit Workflow</span> Integration
-          </motion.h2>
+          </m.h2>
           <p className="text-xl text-secondary-surface max-w-3xl mx-auto leading-relaxed">
             TurboAudit’s Agents are designed to work in harmony across every phase of the audit process.
           </p>
@@ -124,7 +124,7 @@ export const AuditWorkflow: React.FC = () => {
           {/* Right: Scrolling Text Steps (For Mobile/Desktop reference) */}
           <div className="lg:w-1/2 flex flex-col space-y-[40vh] pb-[20vh] pt-[10vh]">
             {STEPS.map((step, index) => (
-              <motion.div
+              <m.div
                 key={index}
                 initial={{ opacity: 0, y: 40 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -143,7 +143,7 @@ export const AuditWorkflow: React.FC = () => {
                 <p className="text-xl text-secondary-surface leading-loose">
                   {step.description}
                 </p>
-              </motion.div>
+              </m.div>
             ))}
           </div>
 

@@ -3,7 +3,7 @@
 
 import React, { useRef } from "react";
 import {
-    motion,
+    m,
     useScroll,
     useSpring,
     useTransform,
@@ -50,12 +50,12 @@ function ParallaxText({ children, baseVelocity = 100 }: ParallaxProps) {
 
     return (
         <div className="parallax overflow-hidden m-0 whitespace-nowrap flex flex-nowrap">
-            <motion.div className="scroller font-semibold uppercase text-6xl md:text-8xl flex whitespace-nowrap flex-nowrap" style={{ x }}>
+            <m.div className="scroller font-semibold uppercase text-6xl md:text-8xl flex whitespace-nowrap flex-nowrap" style={{ x }}>
                 <span className="block mr-12 text-secondary-surface/20">{children} </span>
                 <span className="block mr-12 text-secondary-surface/20">{children} </span>
                 <span className="block mr-12 text-secondary-surface/20">{children} </span>
                 <span className="block mr-12 text-secondary-surface/20">{children} </span>
-            </motion.div>
+            </m.div>
         </div>
     );
 }

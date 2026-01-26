@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/Button/Button";
 import { Menu, X, ChevronDown } from "lucide-react";
 import { ServicesDropdown, services } from "@/components/Layouts/ServicesDropdown";
@@ -18,7 +18,7 @@ export const Header: React.FC = () => {
 
   return (
     <>
-      <motion.header
+      <m.header
         initial={{ y: -100, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.8, ease: "easeOut", delay: 0 }}
@@ -104,12 +104,12 @@ export const Header: React.FC = () => {
             {isMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
-      </motion.header>
+      </m.header>
 
       {/* Mobile Menu Overlay */}
       <AnimatePresence>
         {isMenuOpen && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.95 }}
@@ -138,7 +138,7 @@ export const Header: React.FC = () => {
 
                     <AnimatePresence>
                       {isMobileServicesOpen && (
-                        <motion.div
+                        <m.div
                           initial={{ height: 0, opacity: 0 }}
                           animate={{ height: "auto", opacity: 1 }}
                           exit={{ height: 0, opacity: 0 }}
@@ -160,7 +160,7 @@ export const Header: React.FC = () => {
                               </Link>
                             ))}
                           </div>
-                        </motion.div>
+                        </m.div>
                       )}
                     </AnimatePresence>
                   </div>
@@ -178,7 +178,7 @@ export const Header: React.FC = () => {
               );
             })}
             <Button variant="primary-slide" size="sm" className="rounded-full shadow-lg shadow-[var(--color-accent)]/20">Get Started</Button>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </>

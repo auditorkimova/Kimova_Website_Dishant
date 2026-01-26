@@ -1,6 +1,6 @@
 "use client";
 
-import { useMotionTemplate, useMotionValue, motion, useSpring } from "framer-motion";
+import { useMotionTemplate, useMotionValue, m, useSpring } from "framer-motion";
 import { useEffect } from "react";
 
 export const MouseGradient = () => {
@@ -50,7 +50,7 @@ export const MouseGradient = () => {
     `;
 
     return (
-        <motion.div
+        <m.div
             className="pointer-events-none fixed inset-0 z-50 transition-opacity duration-300"
             style={{ background }}
         />

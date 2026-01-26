@@ -3,7 +3,6 @@ import { Header } from "@/components/Layouts/Header";
 import { Footer } from "@/components/Layouts/Footer";
 import { ScheduleDemoForm } from "@/components/ui/ScheduleDemoForm";
 
-
 export const metadata = {
     title: "Schedule a Demo | Kimova AI",
     description: "Experience the future of intelligent auditing. Book a personalized demo with our experts.",

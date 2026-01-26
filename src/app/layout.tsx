@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
-import { MouseGradient } from "@/components/ui/MouseGradient";
 import { ScrollToTop } from "@/components/ui/ScrollToTop/ScrollToTop";
 import { CookieConsent } from "@/components/ui/CookieConsent/CookieConsent";
 import { GoogleAnalytics } from "@/components/Analytics/GoogleAnalytics";
@@ -9,7 +8,9 @@ import { BingAnalytics } from "@/components/Analytics/BingAnalytics";
 import { cookies } from "next/headers";
 import { ThemeProvider, type ColorScheme, type ThemeMode } from "@/components/providers/ThemeContext";
 import { site, company, seo } from "@/config/env";
+import { MouseGradient } from "@/components/ui/MouseGradient";
 import { SmoothScroll } from "@/components/ui/SmoothScroll";
+import { FramerProvider } from "@/components/providers/FramerProvider";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -88,12 +89,14 @@ export default async function RootLayout({
       </head>
       <body className={inter.className}>
         <ThemeProvider initialTheme={theme} initialMode={mode}>
-          <MouseGradient />
-          <SmoothScroll>{children}</SmoothScroll>
-          <ScrollToTop />
-          <CookieConsent />
-          <GoogleAnalytics />
-          <BingAnalytics />
+          <FramerProvider>
+            <MouseGradient />
+            <SmoothScroll>{children}</SmoothScroll>
+            <ScrollToTop />
+            <CookieConsent />
+            <GoogleAnalytics />
+            <BingAnalytics />
+          </FramerProvider>
         </ThemeProvider>
       </body>
     </html>
