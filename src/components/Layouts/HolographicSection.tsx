@@ -66,7 +66,7 @@ const TiltCard = () => {
             >
                 <div className="text-center mb-16 space-y-4">
                     <h2 className="text-4xl md:text-6xl font-bold text-foreground tracking-tight">
-                        TurboAudit helps <span className="text-accent-main">auditors and consultancies</span>
+                        TurboAudit helps <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--color-accent)] to-violet-500">auditors and consultancies</span>
                     </h2>
                     <p className="text-secondary-surface/70 max-w-3xl mx-auto text-xl font-medium leading-relaxed">
                         The agentic AI suite that analyzes evidence, manages findings, and drafts professional reports—all with built-in ISO expertise.

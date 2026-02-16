@@ -103,7 +103,7 @@ export const Footer: React.FC = () => {
             viewport={{ once: true }}
             transition={{ delay: 0.3, duration: 0.5 }}
           >
-            <h4 className="text-lg font-bold uppercase mb-4 tracking-wider border-b border-blue-500/50 pb-2">
+            <h4 className="text-lg font-bold uppercase mb-4 tracking-wider border-b border-blue-500/50 pb-2 text-transparent bg-clip-text bg-gradient-to-r from-[var(--color-accent)] to-violet-500">
               Follow Us
             </h4>
             <div className="flex space-x-4 mb-8">

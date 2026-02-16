@@ -17,10 +17,10 @@ export default function Home() {
         <>
             <Header />
             <HeroBanner />
+            <VideoShowcase />
             <ImageGallery />
             <HolographicSection />
             <AuditWorkflow />
-            <VideoShowcase />
             <AuditToolSlider />
             <StreamParallax />
             <Footer />

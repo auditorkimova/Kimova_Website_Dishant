@@ -12,7 +12,9 @@
   "dependencies": {
     "@formspree/react": "^3.0.0",
     "@motionone/utils": "^10.18.0",
+    "@radix-ui/react-slot": "^1.2.4",
     "@types/js-cookie": "^3.0.6",
+    "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "framer-motion": "^12.23.26",
     "fuse.js": "^7.1.0",

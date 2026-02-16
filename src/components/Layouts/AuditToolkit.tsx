@@ -52,7 +52,7 @@ export const ImageGallery: React.FC = () => {
                 <div className="mb-16 flex flex-col md:flex-row md:items-end justify-between gap-8">
                     <div>
                         <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-6">
-                            TurboAudit&apos;s Comprehensive<br /> <span className="text-accent-main">Audit Toolkit</span>
+                            TurboAudit&apos;s Comprehensive<br /> <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--color-accent)] to-violet-500">Audit Toolkit</span>
                         </h2>
                         <p className="text-md text-secondary-surface max-w-2xl leading-relaxed">
                             From evidence management to final report, TurboAudit provides a unified suite of AI-powered tools designed to streamline every phase of your audit
@@ -77,33 +77,34 @@ export const ImageGallery: React.FC = () => {
                                 "group relative rounded-3xl border p-8 flex flex-col justify-between overflow-hidden transition-all hover:shadow-2xl hover:border-accent-main/30 hover:-translate-y-1",
                                 item.className
                             )}
-                        >
-                            <div className="flex justify-between items-start z-10">
-                                <div className="p-3 rounded-2xl bg-foreground/5 backdrop-blur-sm text-foreground">
-                                    <item.icon className="w-6 h-6" />
-                                </div>
-                                <Link href={item.href} className="text-secondary-surface group-hover:text-accent-main transition-colors">
+                        ><Link href={item.href} target="_blank" className="text-secondary-surface group-hover:text-accent-main transition-colors">
+                                <div className="flex justify-between items-start z-10">
+                                    <div className="p-3 rounded-2xl bg-foreground/5 backdrop-blur-sm text-foreground">
+                                        <item.icon className="w-6 h-6" />
+                                    </div>
+
                                     <ArrowUpRight className="w-6 h-6" />
-                                </Link>
-                            </div>
 
-                            <div className="z-10">
-                                <h3 className="text-2xl font-bold text-foreground mb-2 group-hover:text-accent-main transition-colors">
-                                    {item.title}
-                                </h3>
-                                <p className="text-secondary-surface group-hover:text-foreground/80 transition-colors">
-                                    {item.description}
-                                </p>
-                            </div>
+                                </div>
 
-                            {/* Hover Glow Effect */}
-                            <div
-                                className="absolute inset-0 opacity-0 group-hover:opacity-100 transition duration-500 pointer-events-none"
-                                style={{
-                                    background:
-                                        "radial-gradient(400px circle at var(--mouse-x) var(--mouse-y), rgba(255,255,255,0.06), transparent 40%)",
-                                }}
-                            />
+                                <div className="z-10">
+                                    <h3 className="text-2xl font-bold text-foreground mb-2 group-hover:text-accent-main transition-colors">
+                                        {item.title}
+                                    </h3>
+                                    <p className="text-secondary-surface group-hover:text-foreground/80 transition-colors">
+                                        {item.description}
+                                    </p>
+                                </div>
+
+                                {/* Hover Glow Effect */}
+                                <div
+                                    className="absolute inset-0 opacity-0 group-hover:opacity-100 transition duration-500 pointer-events-none"
+                                    style={{
+                                        background:
+                                            "radial-gradient(400px circle at var(--mouse-x) var(--mouse-y), rgba(255,255,255,0.06), transparent 40%)",
+                                    }}
+                                />
+                            </Link>
                         </m.div>
                     ))}
                 </div>

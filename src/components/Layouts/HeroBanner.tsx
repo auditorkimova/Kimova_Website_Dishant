@@ -8,6 +8,54 @@ import { demo_meeting } from "@/config/env";
 import Image from "next/image";
 import { useTheme } from "../providers/ThemeContext";
 
+// GSAP-style Staggered Text Component
+const StaggeredText = ({ text, className }: { text: string; className?: string }) => {
+  const letters = Array.from(text);
+
+  const container = {
+    hidden: { opacity: 0 },
+    visible: (i = 1) => ({
+      opacity: 1,
+      transition: { staggerChildren: 0.1, delayChildren: 0.2 * i },
+    }),
+  };
+
+  const child = {
+    visible: {
+      opacity: 1,
+      y: 0,
+      x: 0,
+      transition: {
+        type: "spring" as const,
+        damping: 12,
+        stiffness: 100,
+      },
+    },
+    hidden: {
+      opacity: 0,
+      y: 50,
+      x: -20, // subtle slide in
+    },
+  };
+
+  return (
+    <m.div
+      style={{ display: "flex", overflow: "hidden" }}
+      variants={container}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true }}
+      className={className}
+    >
+      {letters.map((letter, index) => (
+        <m.span variants={child} key={index}>
+          {letter === " " ? "\u00A0" : letter}
+        </m.span>
+      ))}
+    </m.div>
+  );
+};
+
 export const HeroBanner: React.FC = () => {
   const { mode } = useTheme();
   const ref = useRef<HTMLElement>(null);
@@ -106,11 +154,7 @@ export const HeroBanner: React.FC = () => {
             transition={{ duration: 0.8, ease: "easeOut", delay: 0.1 }}
           >
             <h1 className="text-5xl sm:text-8xl lg:text-9xl font-black tracking-tight leading-[0.9] flex flex-col items-center">
-              <span
-                className="text-accent-main b-3"
-              >
-                TurboAudit
-              </span>
+              <StaggeredText text="TurboAudit" className="text-accent-main" />
               <span className="flex flex-row items-center justify-center gap-4 text-foreground text-4xl sm:text-5xl lg:text-6xl tracking-tighter mt-4 font-bold opacity-90">
                 <span className="opacity-50 font-normal">by</span>
                 <Image
@@ -123,7 +167,7 @@ export const HeroBanner: React.FC = () => {
               </span>
             </h1>
             <p className="max-w-2xl mx-auto text-lg sm:text-xl text-secondary-surface/70 leading-relaxed font-medium pt-4">
-              TurboAudit - The <span className="text-accent-main">Agentic AI Workbench</span>  for Auditors and Consultancies
+              TurboAudit - The <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--color-accent)] to-violet-500">Agentic AI Workbench</span>  for Auditors and Consultancies
               one stop solution for all auditors
             </p>
           </m.div>
