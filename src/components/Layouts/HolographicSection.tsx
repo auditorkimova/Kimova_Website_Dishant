@@ -66,7 +66,7 @@ const TiltCard = () => {
             >
                 <div className="text-center mb-16 space-y-4">
                     <h2 className="text-4xl md:text-6xl font-bold text-foreground tracking-tight">
-                        TurboAudit helps <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--color-accent)] to-violet-500">auditors and consultancies</span>
+                        TurboAudit helps <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--color-accent)] to-violet-500">Auditors & Consultancies</span>
                     </h2>
                     <p className="text-secondary-surface/70 max-w-3xl mx-auto text-xl font-medium leading-relaxed">
                         The agentic AI suite that analyzes evidence, manages findings, and drafts professional reports—all with built-in ISO expertise.
@@ -88,43 +88,43 @@ const TiltCard = () => {
                                 <Zap className="w-7 h-7" />
                             </div>
                             <div className="space-y-3">
-                                <h3 className="text-2xl md:text-3xl font-bold text-foreground">Cut Manual Audit Time by 50%</h3>
+                                <h3 className="text-2xl md:text-3xl font-bold text-foreground">50% Faster Regulatory Readiness</h3>
                                 <p className="text-secondary-surface/70 leading-relaxed font-medium">
-                                    From raw notes to final reports, our agentic AI automates the manual grind so you can focus on high-level strategic advisory.
+                                    Accelerate your alignment with global standards. Our agentic AI automates the complexity of compliance so you can reach audit readiness in record time.
                                 </p>
                             </div>
                         </div>
                         <div className="mt-10 h-1.5 w-full bg-foreground/[0.05] rounded-full overflow-hidden">
                             <m.div
                                 initial={{ width: 0 }}
-                                whileInView={{ width: "50%" }}
+                                whileInView={{ width: "85%" }}
                                 transition={{ duration: 1.5, delay: 0.2, ease: "circOut" }}
                                 className="h-full bg-accent-main shadow-[0_0_15px_rgba(var(--color-accent-rgb),0.5)]"
                             />
                         </div>
                     </m.div>
 
-                    {/* Benefit 2: Profitability */}
+                    {/* Benefit 2: Trust */}
                     <m.div
                         initial={{ opacity: 0, x: 20 }}
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
                         className="md:col-span-3 rounded-[2rem] bg-accent-main p-8 md:p-10 flex flex-col justify-between text-white shadow-xl shadow-accent-main/20 relative overflow-hidden group/profit h-full"
                     >
-                        <Zap className="absolute -right-4 -top-4 w-32 h-32 opacity-10 rotate-12 group-hover/profit:rotate-[30deg] transition-transform duration-700" />
+                        <ShieldCheck className="absolute -right-4 -top-4 w-32 h-32 opacity-10 rotate-12 group-hover/profit:rotate-[30deg] transition-transform duration-700" />
                         <div className="relative z-10 space-y-4">
                             <div>
-                                <h3 className="text-3xl font-black mb-1">Boost Profitability</h3>
-                                <p className="text-white/80 font-bold leading-tight uppercase tracking-widest text-xs">Reducing Costs 40%</p>
+                                <h3 className="text-3xl font-black mb-1">Build Regulatory Trust</h3>
+                                <p className="text-white/80 font-bold leading-tight uppercase tracking-widest text-xs">Verify Integrity</p>
                             </div>
                             <p className="text-white/90 text-lg font-medium leading-snug">
-                                Complete more engagements in less time with an AI-driven engine that slashes operational overhead for you and your clients.
+                                Demonstrate absolute compliance integrity to regulators and stakeholders with verifiable audit trails and automated risk oversight.
                             </p>
                         </div>
                         <div className="relative z-10 bg-white/20 backdrop-blur-md rounded-2xl p-4 mt-6">
                             <div className="flex justify-between items-end">
-                                <span className="text-xs font-bold uppercase tracking-tighter">Efficiency gain</span>
-                                <span className="text-2xl font-black">+40%</span>
+                                <span className="text-xs font-bold uppercase tracking-tighter">Trust factor gain</span>
+                                <span className="text-2xl font-black">+100%</span>
                             </div>
                         </div>
                     </m.div>
@@ -139,8 +139,8 @@ const TiltCard = () => {
                         <div className="p-3 rounded-xl bg-accent-main/10 text-accent-main">
                             <ShieldCheck className="w-6 h-6" />
                         </div>
-                        <h3 className="font-bold text-foreground text-xl">Ensure Unwavering Audit Quality</h3>
-                        <p className="text-sm text-secondary-surface/60 font-medium leading-relaxed">Eliminate human bias with objective AI analysis that maps raw evidence against ISO standards for consistent results.</p>
+                        <h3 className="font-bold text-foreground text-xl">Unwavering Governance Quality</h3>
+                        <p className="text-sm text-secondary-surface/60 font-medium leading-relaxed">Eliminate oversight gaps with objective AI analysis that maps evidence against rigorous standards for consistent, high-quality outcomes.</p>
                     </m.div>
 
                     {/* Benefit 4: Lifecycle */}
@@ -154,8 +154,8 @@ const TiltCard = () => {
                         <div className="p-3 rounded-xl bg-accent-main/10 text-accent-main">
                             <Bot className="w-6 h-6" />
                         </div>
-                        <h3 className="font-bold text-foreground text-xl">Your Entire Audit Lifecycle, Unified</h3>
-                        <p className="text-sm text-secondary-surface/60 font-medium leading-relaxed">Ditch the disconnected tools—manage everything from policy analysis to findings and reporting within a single AI workbench.</p>
+                        <h3 className="font-bold text-foreground text-xl">Verifiable AI Governance Lifecycle</h3>
+                        <p className="text-sm text-secondary-surface/60 font-medium leading-relaxed">Ditch fragmented processes—manage everything from policy integrity to risk monitoring within a single verifiable AI workbench.</p>
                     </m.div>
 
                     {/* Benefit 5: Security */}
@@ -170,10 +170,10 @@ const TiltCard = () => {
                             <ShieldCheck className="w-6 h-6" />
                         </div>
                         <div className="flex items-center justify-between w-full">
-                            <h3 className="font-bold text-foreground text-xl">Secure RBAC Lifecycle</h3>
+                            <h3 className="font-bold text-foreground text-xl">Compliant RBAC & Security</h3>
                             <ArrowRight className="w-5 h-5 text-accent-main opacity-0 -translate-x-2 group-hover/sec:opacity-100 group-hover/sec:translate-x-0 transition-all" />
                         </div>
-                        <p className="text-sm text-secondary-surface/60 font-medium leading-relaxed">Maintain total confidentiality with granular access that ensure sensitive audit data is only accessible to authorized stakeholders.</p>
+                        <p className="text-sm text-secondary-surface/60 font-medium leading-relaxed">Ensure total data sovereignty with granular access controls that keep sensitive governance data accessible only to authorized stakeholders.</p>
                     </m.div>
 
                 </div>

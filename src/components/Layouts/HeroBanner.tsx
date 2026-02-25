@@ -70,9 +70,6 @@ export const HeroBanner: React.FC = () => {
   const contentX = useTransform(springX, [-0.5, 0.5], [-20, 20]);
   const contentY = useTransform(springY, [-0.5, 0.5], [-10, 10]);
 
-  const bgGlow1X = useTransform(springX, [-0.5, 0.5], [-80, 80]);
-  const bgGlow2X = useTransform(springX, [-0.5, 0.5], [80, -80]);
-
   function handleMouseMove({ clientX, clientY }: React.MouseEvent) {
     if (!ref.current) return;
     const { left, top, width, height } = ref.current.getBoundingClientRect();
@@ -85,30 +82,78 @@ export const HeroBanner: React.FC = () => {
   return (
     <section
       ref={ref}
-      className="relative min-h-screen flex items-center justify-center overflow-hidden bg-background bg-grid-dots py-20 lg:py-32"
+      className="relative min-h-screen flex items-center justify-center overflow-hidden bg-background bg-grid-dots pt-24 pb-16 lg:pt-28 lg:pb-20"
       onMouseMove={handleMouseMove}
     >
-      {/* Immersive Background Layers */}
+
+      {/* Background Layers */}
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-        {/* Animated Glows */}
-        <m.div
-          className="absolute top-[10%] left-[20%] w-[50%] h-[50%] rounded-full bg-accent-main/10"
-          style={{ x: bgGlow1X, filter: "blur(100px)" }}
-          animate={{
-            scale: [1, 1.2, 1],
-            opacity: [0.3, 0.5, 0.3],
-          }}
-          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-        />
-        <m.div
-          className="absolute bottom-[10%] right-[20%] w-[40%] h-[40%] rounded-full bg-accent-sub/10"
-          style={{ x: bgGlow2X, filter: "blur(100px)" }}
-          animate={{
-            scale: [1.2, 1, 1.2],
-            opacity: [0.2, 0.4, 0.2],
-          }}
-          transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", delay: 2 }}
-        />
+
+        {/* ── High-Visibility Smoky Gradient ─────────────────────────────── */}
+        <style>{`
+          @keyframes orb-drift-a {
+            0%   { transform: translate(0px, 0px) scale(1); }
+            33%  { transform: translate(220px, -180px) scale(1.15); }
+            66%  { transform: translate(-150px, 150px) scale(0.92); }
+            100% { transform: translate(0px, 0px) scale(1); }
+          }
+          @keyframes orb-drift-b {
+            0%   { transform: translate(0px, 0px) scale(1); }
+            33%  { transform: translate(-280px, 200px) scale(1.1); }
+            66%  { transform: translate(180px, -220px) scale(0.9); }
+            100% { transform: translate(0px, 0px) scale(1); }
+          }
+          @keyframes orb-drift-c {
+            0%   { transform: translate(0px, 0px) scale(1); }
+            50%  { transform: translate(160px, -160px) scale(1.2); }
+            100% { transform: translate(0px, 0px) scale(1); }
+          }
+        `}</style>
+        <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+          {/* Orb 1 – Blue/Cyan — centered behind the headline */}
+          <div
+            className="absolute rounded-full"
+            style={{
+              width: 700,
+              height: 700,
+              top: "15%",
+              left: "50%",
+              transform: "translateX(-50%)",
+              background: "radial-gradient(circle, rgba(56,189,248,0.45) 0%, transparent 70%)",
+              filter: "blur(90px)",
+              willChange: "transform",
+              animation: "orb-drift-a 16s ease-in-out infinite",
+            }}
+          />
+          {/* Orb 2 – Violet/Purple — bottom-right ambient */}
+          <div
+            className="absolute rounded-full"
+            style={{
+              width: 750,
+              height: 750,
+              bottom: "0%",
+              right: "0%",
+              background: "radial-gradient(circle, rgba(139,92,246,0.45) 0%, transparent 70%)",
+              filter: "blur(100px)",
+              willChange: "transform",
+              animation: "orb-drift-b 20s ease-in-out infinite",
+            }}
+          />
+          {/* Orb 3 – Pink — subtle mid accent */}
+          <div
+            className="absolute rounded-full"
+            style={{
+              width: 450,
+              height: 450,
+              top: "40%",
+              left: "15%",
+              background: "radial-gradient(circle, rgba(244,114,182,0.3) 0%, transparent 70%)",
+              filter: "blur(80px)",
+              willChange: "transform",
+              animation: "orb-drift-c 13s ease-in-out infinite",
+            }}
+          />
+        </div>
 
         {/* Interactive Mouse Gradient Overlay */}
         <m.div
@@ -127,54 +172,61 @@ export const HeroBanner: React.FC = () => {
 
       <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8">
         <m.div
-          className="max-w-4xl mx-auto flex flex-col items-center text-center space-y-10"
+          className="max-w-4xl mx-auto flex flex-col items-center text-center space-y-8"
           style={{ x: contentX, y: contentY }}
         >
-          {/* Badge */}
+          {/* Badge — more authoritative */}
           <m.div
-            className="flex items-center gap-2 py-1.5 px-3.5 rounded-full border border-accent-main/20 bg-accent-main/5"
+            className="flex items-center gap-2.5 py-2 px-4 rounded-full border border-accent-main/30 bg-accent-main/10 backdrop-blur-sm"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >
-            <div className="relative">
+            <div className="relative flex-shrink-0">
               <div className="w-2 h-2 rounded-full bg-accent-main" />
               <div className="absolute inset-0 w-2 h-2 rounded-full bg-accent-main animate-ping" />
             </div>
-            <span className="text-[10px] font-bold tracking-[0.2em] text-accent-main uppercase">
-              Agentic AI Workbench
+            <span className="text-xs font-bold tracking-[0.18em] text-accent-main uppercase">
+              Agentic AI — Built for Audit Teams
             </span>
           </m.div>
 
-          {/* Large Consolidated Heading */}
+          {/* Heading + secondary brand */}
           <m.div
-            className="space-y-4"
+            className="space-y-3"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: "easeOut", delay: 0.1 }}
           >
-            <h1 className="text-5xl sm:text-8xl lg:text-9xl font-black tracking-tight leading-[0.9] flex flex-col items-center">
-              <StaggeredText text="TurboAudit" className="text-accent-main" />
-              <span className="flex flex-row items-center justify-center gap-4 text-foreground text-4xl sm:text-5xl lg:text-6xl tracking-tighter mt-4 font-bold opacity-90">
-                <span className="opacity-50 font-normal">by</span>
-                <Image
-                  src={mode === "dark" ? "/images/logo_main_dark_.png" : "/images/logo_main_.png"}
-                  alt="Kimova AI Logo"
-                  width={240}
-                  height={60}
-                  className="h-10 sm:h-12 lg:h-14 w-auto object-contain"
-                />
-              </span>
+            <h1 className="text-6xl sm:text-8xl lg:text-9xl font-black tracking-tight leading-[0.9]">
+              <StaggeredText text="TurboAudit" className="text-accent-main justify-center" />
             </h1>
-            <p className="max-w-2xl mx-auto text-lg sm:text-xl text-secondary-surface/70 leading-relaxed font-medium pt-4">
-              TurboAudit - The <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--color-accent)] to-violet-500">Agentic AI Workbench</span>  for Auditors and Consultancies
-              one stop solution for all auditors
+
+            {/* Brand attribution — clearly secondary, smaller, dimmer */}
+            <div className="flex items-center justify-center gap-2 mt-3 opacity-50">
+              <span className="text-sm font-normal text-foreground tracking-wide">by</span>
+              <Image
+                src={mode === "dark" ? "/images/logo_main_dark_.png" : "/images/logo_main_.png"}
+                alt="Kimova AI Logo"
+                width={120}
+                height={30}
+                className="h-6 w-auto object-contain"
+              />
+            </div>
+
+            {/* Subheading — high contrast, benefit-led */}
+            <p className="max-w-2xl mx-auto text-xl sm:text-2xl text-foreground/80 leading-relaxed font-medium pt-3">
+              Eliminate audit risk. Ensure compliance.{" "}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--color-accent)] to-violet-400 font-semibold">
+                Powered by Agentic AI
+              </span>{" "}
+              — trusted by leading audit firms.
             </p>
           </m.div>
 
-          {/* Harmonized CTAs */}
+          {/* CTAs */}
           <m.div
-            className="flex flex-col sm:flex-row items-center gap-5 w-full sm:w-auto pt-4"
+            className="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto pt-2"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.3 }}
@@ -183,7 +235,7 @@ export const HeroBanner: React.FC = () => {
               <Button
                 variant="primary-slide"
                 size="lg"
-                className="h-14 px-10 text-lg rounded-2xl shadow-xl shadow-accent-main/10 hover:shadow-accent-main/20 transition-all duration-500 w-full sm:w-auto font-bold"
+                className="h-13 px-10 text-base rounded-2xl shadow-xl shadow-accent-main/15 hover:shadow-accent-main/30 transition-all duration-500 w-full sm:w-auto font-bold"
               >
                 Start Free Audit
               </Button>
@@ -192,10 +244,10 @@ export const HeroBanner: React.FC = () => {
             <Link
               href={demo_meeting.link}
               target="_blank"
-              className="group flex items-center justify-center gap-3 px-10 h-14 rounded-2xl border border-foreground/[0.08] bg-foreground/[0.02] hover:bg-foreground/[0.05] hover:border-foreground/[0.15] transition-all duration-300 w-full sm:w-auto overflow-hidden relative"
+              className="group flex items-center justify-center gap-3 px-8 h-13 rounded-2xl border border-foreground/10 bg-foreground/[0.03] hover:bg-foreground/[0.06] hover:border-foreground/20 transition-all duration-300 w-full sm:w-auto"
             >
-              <CalendarClock className="w-5 h-5 text-accent-main group-hover:scale-110 transition-transform duration-300" />
-              <span className="font-bold tracking-tight text-foreground/90">Schedule Demo</span>
+              <CalendarClock className="w-4 h-4 text-accent-main group-hover:scale-110 transition-transform duration-300" />
+              <span className="font-semibold tracking-tight text-foreground/80 text-sm">Schedule a Demo</span>
             </Link>
           </m.div>
         </m.div>

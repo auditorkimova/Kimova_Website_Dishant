@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useRef } from "react";
-import { m, useScroll, useTransform, MotionValue } from "framer-motion";
+import { m, useScroll, useTransform, MotionValue, useSpring } from "framer-motion";
 import { Search, ShieldCheck, FileText, Zap, Database } from "lucide-react";
 
 // --- Data ---
@@ -59,27 +59,25 @@ const StepVisual = ({
   // to control opacity/scale.
   const stepStart = index / STEPS.length;
   const stepEnd = (index + 1) / STEPS.length;
+  const stepMid = index / (STEPS.length - 1);
 
-  // Fade in slightly before, hold, then fade out
-  // For the last step, we want it to stay visible until the very end (1.0)
-  const isLast = index === STEPS.length - 1;
-
+  // opacity: Peak at Mid -> Fade out
   const opacity = useTransform(
     scrollYProgress,
-    [stepStart - 0.1, stepStart, stepEnd - 0.1, stepEnd],
-    [0, 1, 1, isLast ? 1 : 0]
+    [stepMid - 0.15, stepMid, stepMid + 0.15],
+    [0, 1, 0]
   );
 
   const scale = useTransform(
     scrollYProgress,
-    [stepStart - 0.1, stepStart, stepEnd],
-    [0.8, 1, 0.9]
+    [stepMid - 0.15, stepMid, stepMid + 0.15],
+    [0.85, 1, 0.85]
   );
 
   const y = useTransform(
     scrollYProgress,
-    [stepStart, stepEnd],
-    [50, -50] // Slight parallax movement up
+    [stepMid - 0.2, stepMid, stepMid + 0.2],
+    [20, 0, -20]
   );
 
   return (
@@ -111,31 +109,50 @@ const StepVisual = ({
 
 // --- Narrative Component (Scrolling Text) ---
 // Handles the entry/exit motion of the text content.
-const StepDetail = ({ step, index }: { step: (typeof STEPS)[0]; index: number }) => {
+const StepDetail = ({
+  step,
+  index,
+  scrollYProgress,
+}: {
+  step: (typeof STEPS)[0];
+  index: number;
+  scrollYProgress: MotionValue<number>;
+}) => {
   const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start end", "end start"],
-  });
+  // Calculate steps based on shared scroll progress
+  const stepStart = index / STEPS.length;
+  const stepEnd = (index + 1) / STEPS.length;
+  const stepMid = index / (STEPS.length - 1);
 
   // Parallax & Curve Logic
-  // y: Parallax effect (moves slightly differently than scroll) to feel "floating"
-  const y = useTransform(scrollYProgress, [0, 1], [100, -100]);
+  const y = useTransform(scrollYProgress, [stepMid - 0.5, stepMid + 0.5], [50, -50]);
 
-  // opacity: Fade in -> Hold -> Fade out
-  const opacity = useTransform(scrollYProgress, [0.1, 0.3, 0.8, 1], [0, 1, 1, 0]);
+  // opacity: Fade in -> Peak at Mid -> Fade out
+  const opacity = useTransform(
+    scrollYProgress,
+    [stepMid - 0.2, stepMid, stepMid + 0.2],
+    [0, 1, 0]
+  );
 
-  // x: Gentle "curve" - enters from slight right, exits to slight left
-  const x = useTransform(scrollYProgress, [0.1, 0.4], [50, 0]);
+  // x: Gentle "curve"
+  const x = useTransform(
+    scrollYProgress,
+    [stepMid - 0.2, stepMid, stepMid + 0.2],
+    [20, 0, -20]
+  );
 
   // scale: Subtle zoom in
-  const scale = useTransform(scrollYProgress, [0.1, 0.4], [0.9, 1]);
+  const scale = useTransform(
+    scrollYProgress,
+    [stepMid - 0.2, stepMid, stepMid + 0.2],
+    [0.95, 1, 0.95]
+  );
 
   return (
     <m.div
       ref={ref}
       style={{ opacity, y, x, scale }}
-      className="flex flex-col justify-center min-h-[50vh] lg:min-h-[60vh] py-12 lg:py-24 border-l border-white/10 lg:border-none pl-8 lg:pl-0 origin-left"
+      className="flex flex-col justify-center h-screen py-12 lg:py-24 border-l border-white/10 lg:border-none pl-8 lg:pl-0 origin-left snap-start"
     >
       {/* Mobile Icon (Visible only on small screens) */}
       <div className="lg:hidden mb-6 flex items-center gap-4">
@@ -167,7 +184,13 @@ export const AuditWorkflow: React.FC = () => {
   const containerRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: containerRef,
-    offset: ["start start", "end end"],
+    offset: ["start center", "end center"],
+  });
+
+  const springyProgress = useSpring(scrollYProgress, {
+    stiffness: 100,
+    damping: 30,
+    restDelta: 0.001
   });
 
   return (
@@ -196,7 +219,7 @@ export const AuditWorkflow: React.FC = () => {
           {/* Left Panel: Sticky Visuals (Desktop) */}
           {/* Hidden on mobile, visible on lg screens */}
           <div className="hidden lg:block lg:w-1/2 relative">
-            <div className="sticky top-1/4 h-[500px] w-full flex items-center justify-center">
+            <div className="sticky top-0 h-screen w-full flex items-center justify-center">
               <div className="relative w-full h-full rounded-[2.5rem] bg-secondary/5 border border-white/5 overflow-hidden backdrop-blur-sm">
 
                 {/* Background Grid Pattern */}
@@ -208,17 +231,22 @@ export const AuditWorkflow: React.FC = () => {
                     key={index}
                     step={step}
                     index={index}
-                    scrollYProgress={scrollYProgress}
+                    scrollYProgress={springyProgress}
                   />
                 ))}
               </div>
             </div>
           </div>
 
-          {/* Right Panel: Scrolling Narrative */}
-          <div className="lg:w-1/2 flex flex-col pt-12 lg:pt-0">
+          {/* Right Panel: Scrolling Narrative with Snapping */}
+          <div className="lg:w-1/2 flex flex-col pt-12 lg:pt-0 snap-y snap-mandatory">
             {STEPS.map((step, index) => (
-              <StepDetail key={index} step={step} index={index} />
+              <StepDetail
+                key={index}
+                step={step}
+                index={index}
+                scrollYProgress={springyProgress}
+              />
             ))}
           </div>
         </div>

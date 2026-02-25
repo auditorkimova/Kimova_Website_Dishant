@@ -41,7 +41,7 @@ export const VideoShowcase: React.FC = () => {
                         transition={{ duration: 0.5 }}
                         className="inline-flex items-center justify-center space-x-2 px-3 py-1 rounded-full bg-[var(--color-accent)]/5 text-[var(--color-accent)] text-xs font-medium tracking-wide mb-3 border border-[var(--color-accent)]/10"
                     >
-                        <span>Platform Demo</span>
+                        <span>Governance Visibility</span>
                     </m.div>
 
                     <m.h2
@@ -50,7 +50,7 @@ export const VideoShowcase: React.FC = () => {
                         transition={{ duration: 0.6, delay: 0.1 }}
                         className="text-3xl md:text-5xl font-bold tracking-tight text-[var(--color-text)] mb-4"
                     >
-                        See <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--color-accent)] to-violet-500">TurboAudit</span> In Action
+                        See <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--color-accent)] to-violet-500">TurboAudit </span>In Action
                     </m.h2>
 
                     <m.p
@@ -70,32 +70,12 @@ export const VideoShowcase: React.FC = () => {
                     onMouseMove={handleMouseMove}
                     onClick={() => setIsPlaying(true)}
                     initial={{ opacity: 0, scale: 0.98, y: 20 }}
-                    whileInView={{ opacity: 1, scale: 1, y: 0 }}
+                    whileInView={{ opacity: 0.8, scale: 1, y: 0, }}
                     transition={{ duration: 0.8, ease: "easeOut" }}
-                    className="relative max-w-6xl mx-auto rounded-xl overflow-hidden shadow-2xl shadow-accent-main/10 border border-white/5 bg-black/50 cursor-none"
+                    className=" relative max-w-7xl mx-auto rounded-xl overflow-hidden shadow-2xl shadow-accent-main/10 border border-white/5 bg-black/50 cursor-none"
                     // Add a slight hover scale effect for the container itself optionally
                     whileHover={{ scale: 1.01 }}
                 >
-                    {/* Custom Cursor Tooltip - absolute inside the container */}
-                    <m.div
-                        style={{
-                            x: springX,
-                            y: springY,
-                            translateX: "-50%",
-                            translateY: "-150%", // Offset to be above cursor
-                        }}
-                        className="absolute top-0 left-0 z-50 pointer-events-none hidden md:flex items-center gap-2 bg-accent-main/90 text-background px-4 py-2 rounded-full backdrop-blur-md shadow-lg border border-accent-main/20"
-                        initial={{ opacity: 0, scale: 0.8 }}
-                        animate={{
-                            opacity: isHovering && !isPlaying ? 1 : 0,
-                            scale: isHovering && !isPlaying ? 1 : 0.8
-                        }}
-                        transition={{ duration: 0.2 }}
-                    >
-                        <PlayCircle className="w-4 h-4 fill-current" />
-                        <span className="text-sm font-bold whitespace-nowrap">Play Intro</span>
-                    </m.div>
-
                     {/* Using video ID from environment configuration */}
                     <YouTubeFrame videoId={youtube.introVideoId} title={`${company.name} Platform Demo`} />
                 </m.div>

@@ -16,28 +16,27 @@ function cn(...inputs: ClassValue[]) {
 
 const ITEMS = [
     {
-        title: "Audit Workbench",
+        title: "AI Audit Workbench",
         description: "Manage your entire audit in one place: securely store documents, assign tasks, track findings, and collaborate with your team. The Workbench connects all phases of the audit lifecycle seamlessly.",
         icon: ListCheck,
         className: "md:col-span-2 bg-gradient-to-br from-blue-500/10 to-transparent border-blue-500/20",
         href: "/services/ai-audit",
     },
     {
-        title: "Intelligent Audit Reporting",
-        description: "Convert structured or rough audit notes into polished reports. Auto-generate executive summaries, assign findings, and export to Word, PDF, or PowerPoint—all with audit integrity preserved.",
-        icon: Zap,
-        className: "md:col-span-1 bg-background border-secondary/10",
+        title: "AuditScribe AI Audit",
+        description: "Convert structured or rough audit notes into polished reports. Auto-generate executive summaries, assign findings, and export to Word, PDF, or PowerPoint—all with audit integrity preserved.", icon: Zap,
+        className: "md:col-span-1 bg-gradient-to-br from-blue-500/10 to-transparent border-blue-500/20",
         href: "/services/audit-scribe",
     },
     {
-        title: "AI Policy Analyzer",
+        title: "AI Policy Agent",
         description: "Analyze policies clause-by-clause against ISO 27001. Identify gaps, get improvement suggestions, and map evidence—all backed by AI consistency checking.",
         icon: SearchCheck,
-        className: "md:col-span-1 bg-background border-secondary/10",
+        className: "md:col-span-1 bg-gradient-to-br from-blue-500/10 to-transparent border-blue-500/20",
         href: "/services/policy-analyser",
     },
     {
-        title: "Expert Chat Assistants",
+        title: "AI Chat Agent",
         description: "Ask ISMS and Ask AIMS provide instant answers on ISO 27001/42001, audit methodology, control guidance, and AI-specific compliance—right when you need it.",
         icon: Bot,
         className: "md:col-span-2 bg-gradient-to-br from-purple-500/10 to-transparent border-purple-500/20",
@@ -52,15 +51,16 @@ export const ImageGallery: React.FC = () => {
                 <div className="mb-16 flex flex-col md:flex-row md:items-end justify-between gap-8">
                     <div>
                         <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-6">
-                            TurboAudit&apos;s Comprehensive<br /> <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--color-accent)] to-violet-500">Audit Toolkit</span>
+                            TurboAudit's Comprehensive
+                            <br /> <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--color-accent)] to-violet-500">Audit Toolkit</span>
                         </h2>
                         <p className="text-md text-secondary-surface max-w-2xl leading-relaxed">
-                            From evidence management to final report, TurboAudit provides a unified suite of AI-powered tools designed to streamline every phase of your audit
+                            From evidence management to final report, TurboAudit provides a unified suite of AI-powered tools designed to streamline every phase of your audit.
                         </p>
                     </div>
                     <Link href="/services">
                         <Button variant="primary-slide" size="lg" className="rounded-2xl font-bold">
-                            Explore All Agents
+                            Explore More
                         </Button>
                     </Link>
                 </div>

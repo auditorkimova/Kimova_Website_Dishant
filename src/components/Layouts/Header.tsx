@@ -22,7 +22,7 @@ export const Header: React.FC = () => {
         initial={{ y: -100, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.8, ease: "easeOut", delay: 0 }}
-        className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-7xl h-14 rounded-full border-none bg-background/60 backdrop-blur-xl shadow-lg flex items-center justify-between px-4 sm:px-6 transition-all duration-300"
+        className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-7xl h-14 rounded-full border border-white/[0.08] bg-background/70 backdrop-blur-2xl shadow-lg shadow-black/20 flex items-center justify-between px-4 sm:px-6 transition-all duration-300"
       >
         {/* Left Side: Logo & Desktop Nav */}
         <div className="flex items-center gap-6 lg:gap-10">
@@ -92,7 +92,7 @@ export const Header: React.FC = () => {
             <SearchInput />
           </div>
 
-          <Button variant="primary-slide" size="sm" className="rounded-full shadow-lg shadow-[var(--color-accent)]/20 hidden sm:flex">
+          <Button variant="primary-slide" size="sm" className="rounded-full shadow-xl shadow-[var(--color-accent)]/30 hidden sm:flex font-bold px-5">
             Get Audit
           </Button>
           <ThemeToggle />
