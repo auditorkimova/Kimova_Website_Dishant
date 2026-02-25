@@ -5,25 +5,25 @@ import dynamic from "next/dynamic";
 import { Header } from "@/components/Layouts/Header";
 import { Footer } from "@/components/Layouts/Footer";
 
-const HeroSection = dynamic(() => import("@/components/services/ask-isms/HeroSection").then(mod => ({ default: mod.HeroSection })), {
+const HeroSection = dynamic(() => import("@/components/services/ask-agents/HeroSection").then(mod => ({ default: mod.HeroSection })), {
     ssr: true,
 });
 
-const CapabilitiesSection = dynamic(() => import("@/components/services/ask-isms/CapabilitiesSection").then(mod => ({ default: mod.CapabilitiesSection })), {
+const CapabilitiesSection = dynamic(() => import("@/components/services/ask-agents/CapabilitiesSection").then(mod => ({ default: mod.CapabilitiesSection })), {
     loading: () => <div className="h-[400px] flex items-center justify-center">Loading...</div>,
     ssr: true,
 });
 
-const DeepFeaturesSection = dynamic(() => import("@/components/services/ask-isms/DeepFeaturesSection").then(mod => ({ default: mod.DeepFeaturesSection })), {
+const DeepFeaturesSection = dynamic(() => import("@/components/services/ask-agents/DeepFeaturesSection").then(mod => ({ default: mod.DeepFeaturesSection })), {
     loading: () => <div className="h-[600px] flex items-center justify-center">Loading...</div>,
     ssr: true,
 });
 
-const CTASection = dynamic(() => import("@/components/services/ask-isms/CTASection").then(mod => ({ default: mod.CTASection })), {
+const CTASection = dynamic(() => import("@/components/services/ask-agents/CTASection").then(mod => ({ default: mod.CTASection })), {
     ssr: true,
 });
 
-export default function AskISMSPage() {
+export default function AskAgentsPage() {
     return (
         <>
             <Header />

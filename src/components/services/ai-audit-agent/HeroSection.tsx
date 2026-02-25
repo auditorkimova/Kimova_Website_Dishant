@@ -17,7 +17,7 @@ export const HeroSection = () => {
             <div className="absolute inset-0 z-0">
                 <Image
                     src="/images/gallery/ai-audit-hero.png"
-                    alt="AI Audit Hero"
+                    alt="AI Audit Agent Hero"
                     fill
                     className="object-cover opacity-60 dark:opacity-40"
                     priority

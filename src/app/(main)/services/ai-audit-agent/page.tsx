@@ -6,30 +6,30 @@ import { Header } from "@/components/Layouts/Header";
 import { Footer } from "@/components/Layouts/Footer";
 
 // Lazy loading the sections to reduce initial bundle size
-const HeroSection = dynamic(() => import("@/components/services/ai-audit/HeroSection").then(mod => ({ default: mod.HeroSection })), {
-    ssr: true, // Keep SSR for SEO on the hero section
+const HeroSection = dynamic(() => import("@/components/services/ai-audit-agent/HeroSection").then(mod => ({ default: mod.HeroSection })), {
+    ssr: true,
 });
 
-const WorkbenchSection = dynamic(() => import("@/components/services/ai-audit/WorkbenchSection").then(mod => ({ default: mod.WorkbenchSection })), {
+const WorkbenchSection = dynamic(() => import("@/components/services/ai-audit-agent/WorkbenchSection").then(mod => ({ default: mod.WorkbenchSection })), {
     loading: () => <div className="h-[600px] flex items-center justify-center">Loading...</div>,
     ssr: true,
 });
 
-const DeepDiveSection = dynamic(() => import("@/components/services/ai-audit/DeepDiveSection").then(mod => ({ default: mod.DeepDiveSection })), {
+const DeepDiveSection = dynamic(() => import("@/components/services/ai-audit-agent/DeepDiveSection").then(mod => ({ default: mod.DeepDiveSection })), {
     loading: () => <div className="h-[600px] flex items-center justify-center">Loading...</div>,
     ssr: true,
 });
 
-const BeneficiariesSection = dynamic(() => import("@/components/services/ai-audit/BeneficiariesSection").then(mod => ({ default: mod.BeneficiariesSection })), {
+const BeneficiariesSection = dynamic(() => import("@/components/services/ai-audit-agent/BeneficiariesSection").then(mod => ({ default: mod.BeneficiariesSection })), {
     loading: () => <div className="h-[400px] flex items-center justify-center">Loading...</div>,
     ssr: true,
 });
 
-const CTASection = dynamic(() => import("@/components/services/ai-audit/CTASection").then(mod => ({ default: mod.CTASection })), {
+const CTASection = dynamic(() => import("@/components/services/ai-audit-agent/CTASection").then(mod => ({ default: mod.CTASection })), {
     ssr: true,
 });
 
-export default function AIAuditPage() {
+export default function AIAuditAgentPage() {
     return (
         <>
             <Header />

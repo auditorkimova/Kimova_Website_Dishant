@@ -78,7 +78,7 @@ export const social = {
 // SEO CONFIGURATION
 // ============================================
 export const seo = {
-    keywords: getOptionalEnv('NEXT_PUBLIC_SEO_KEYWORDS', 'AI Audit, Financial Auditing, ISO 42001, AI Compliance, Risk Advisory'),
+    keywords: getOptionalEnv('NEXT_PUBLIC_SEO_KEYWORDS', 'AI Audit Agent, Financial Auditing, ISO 42001, AI Compliance, Risk Advisory'),
     ogImagePath: getOptionalEnv('NEXT_PUBLIC_OG_IMAGE_PATH', '/images/og-image.png'),
     twitterHandle: getOptionalEnv('NEXT_PUBLIC_TWITTER_HANDLE', '@kimova_ai'),
 } as const;

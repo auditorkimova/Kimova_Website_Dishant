@@ -5,30 +5,30 @@ import dynamic from "next/dynamic";
 import { Header } from "@/components/Layouts/Header";
 import { Footer } from "@/components/Layouts/Footer";
 
-const HeroSection = dynamic(() => import("@/components/services/audit-scribe/HeroSection").then(mod => ({ default: mod.HeroSection })), {
+const HeroSection = dynamic(() => import("@/components/services/audit-scribe-agent/HeroSection").then(mod => ({ default: mod.HeroSection })), {
     ssr: true,
 });
 
-const ProcessSection = dynamic(() => import("@/components/services/audit-scribe/ProcessSection").then(mod => ({ default: mod.ProcessSection })), {
+const ProcessSection = dynamic(() => import("@/components/services/audit-scribe-agent/ProcessSection").then(mod => ({ default: mod.ProcessSection })), {
     loading: () => <div className="h-[500px] flex items-center justify-center">Loading...</div>,
     ssr: true,
 });
 
-const CapabilitiesSection = dynamic(() => import("@/components/services/audit-scribe/CapabilitiesSection").then(mod => ({ default: mod.CapabilitiesSection })), {
+const CapabilitiesSection = dynamic(() => import("@/components/services/audit-scribe-agent/CapabilitiesSection").then(mod => ({ default: mod.CapabilitiesSection })), {
     loading: () => <div className="h-[600px] flex items-center justify-center">Loading...</div>,
     ssr: true,
 });
 
-const BenefitsSection = dynamic(() => import("@/components/services/audit-scribe/BenefitsSection").then(mod => ({ default: mod.BenefitsSection })), {
+const BenefitsSection = dynamic(() => import("@/components/services/audit-scribe-agent/BenefitsSection").then(mod => ({ default: mod.BenefitsSection })), {
     loading: () => <div className="h-[400px] flex items-center justify-center">Loading...</div>,
     ssr: true,
 });
 
-const CTASection = dynamic(() => import("@/components/services/audit-scribe/CTASection").then(mod => ({ default: mod.CTASection })), {
+const CTASection = dynamic(() => import("@/components/services/audit-scribe-agent/CTASection").then(mod => ({ default: mod.CTASection })), {
     ssr: true,
 });
 
-export default function AuditScribePage() {
+export default function AuditScribeAgentPage() {
     return (
         <>
             <Header />

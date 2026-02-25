@@ -5,30 +5,30 @@ import dynamic from "next/dynamic";
 import { Header } from "@/components/Layouts/Header";
 import { Footer } from "@/components/Layouts/Footer";
 
-const HeroSection = dynamic(() => import("@/components/services/policy-analyser/HeroSection").then(mod => ({ default: mod.HeroSection })), {
+const HeroSection = dynamic(() => import("@/components/services/policy-analyser-agent/HeroSection").then(mod => ({ default: mod.HeroSection })), {
     ssr: true,
 });
 
-const CapabilitiesSection = dynamic(() => import("@/components/services/policy-analyser/CapabilitiesSection").then(mod => ({ default: mod.CapabilitiesSection })), {
+const CapabilitiesSection = dynamic(() => import("@/components/services/policy-analyser-agent/CapabilitiesSection").then(mod => ({ default: mod.CapabilitiesSection })), {
     loading: () => <div className="h-[400px] flex items-center justify-center">Loading...</div>,
     ssr: true,
 });
 
-const ProcessSection = dynamic(() => import("@/components/services/policy-analyser/ProcessSection").then(mod => ({ default: mod.ProcessSection })), {
+const ProcessSection = dynamic(() => import("@/components/services/policy-analyser-agent/ProcessSection").then(mod => ({ default: mod.ProcessSection })), {
     loading: () => <div className="h-[600px] flex items-center justify-center">Loading...</div>,
     ssr: true,
 });
 
-const BenefitsSection = dynamic(() => import("@/components/services/policy-analyser/BenefitsSection").then(mod => ({ default: mod.BenefitsSection })), {
+const BenefitsSection = dynamic(() => import("@/components/services/policy-analyser-agent/BenefitsSection").then(mod => ({ default: mod.BenefitsSection })), {
     loading: () => <div className="h-[400px] flex items-center justify-center">Loading...</div>,
     ssr: true,
 });
 
-const CTASection = dynamic(() => import("@/components/services/policy-analyser/CTASection").then(mod => ({ default: mod.CTASection })), {
+const CTASection = dynamic(() => import("@/components/services/policy-analyser-agent/CTASection").then(mod => ({ default: mod.CTASection })), {
     ssr: true,
 });
 
-export default function PolicyAnalyserPage() {
+export default function PolicyAnalyserAgentPage() {
     return (
         <>
             <Header />

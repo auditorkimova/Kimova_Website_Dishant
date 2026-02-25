@@ -15,26 +15,26 @@ interface ServiceItem {
 
 export const services: ServiceItem[] = [
   {
-    title: "AI Audit",
-    href: "/services/ai-audit",
+    title: "AI Audit Agent",
+    href: "/services/ai-audit-agent",
     description: "Comprehensive evaluation of your AI models for bias, robustness, and performance consistency.",
     icon: Cpu,
   },
   {
-    title: "Policy Analyser",
-    href: "/services/policy-analyser",
+    title: "Policy Analyser Agent",
+    href: "/services/policy-analyser-agent",
     description: "Instantly analyze policy content to identify gaps against controls like ISO 27001.",
     icon: FileText,
   },
   {
-    title: "Ask ISMS",
-    href: "/services/ask-isms",
+    title: "Ask Agents",
+    href: "/services/ask-agents",
     description: "Get instant, expert-like guidance on ISO 27001 controls and implementation steps.",
     icon: MessageSquare,
   },
   {
-    title: "Audit Scribe",
-    href: "/services/audit-scribe",
+    title: "AuditScribe Agent",
+    href: "/services/audit-scribe-agent",
     description: "Transform raw audit notes into professional, auditor-ready reports instantly using advanced AI.",
     icon: FileCode,
   },

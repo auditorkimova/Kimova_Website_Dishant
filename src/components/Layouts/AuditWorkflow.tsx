@@ -8,7 +8,7 @@ import { Search, ShieldCheck, FileText, Zap, Database } from "lucide-react";
 const STEPS = [
   {
     title: "Plan & Prepare Audit",
-    description: "Use Ask ISMS/AIMS agents to explore standards. Analyze your current policies with the Policy Analyzer. Configure your audit structure in the Workbench.",
+    description: "Use Ask Agents to explore standards. Analyze your current policies with the Policy Analyser Agent. Configure your audit structure in the Workbench.",
     icon: Search,
     color: "from-blue-500 to-cyan-400",
     bg: "bg-blue-500/10",

@@ -17,7 +17,7 @@ export const HeroSection = () => {
             <div className="absolute inset-0 z-0">
                 <Image
                     src="/images/gallery/audit-scribe-hero.png"
-                    alt="Audit Scribe Hero"
+                    alt="AuditScribe Agent Hero"
                     fill
                     className="object-cover opacity-60 dark:opacity-40"
                     priority
@@ -58,7 +58,7 @@ export const HeroSection = () => {
                     transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
                     className="text-xl md:text-2xl text-[var(--color-secondary-surface)] font-medium max-w-3xl mx-auto"
                 >
-                    Audit Scribe automates the conversion of raw audit notes into professional, auditor-ready reports for ISO 27001 and ISO 42001 governance in minutes.
+                    AuditScribe Agent automates the conversion of raw audit notes into professional, auditor-ready reports for ISO 27001 and ISO 42001 governance in minutes.
                 </m.p>
                 <m.div
                     initial={{ opacity: 0, y: 20 }}
@@ -68,7 +68,7 @@ export const HeroSection = () => {
                 >
                     <Link href="/contact">
                         <Button variant="primary-slide" size="lg" className="rounded-2xl h-14 px-8 text-lg shadow-xl shadow-[var(--color-accent)]/20">
-                            Try Audit Scribe
+                            Try AuditScribe Agent
                         </Button>
                     </Link>
                     <Button variant="outline" size="lg" className="rounded-2xl h-14 px-8 text-lg border-foreground/10 hover:bg-foreground/5">

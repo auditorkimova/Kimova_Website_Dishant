@@ -17,7 +17,7 @@ export const HeroSection = () => {
             <div className="absolute inset-0 z-0">
                 <Image
                     src="/images/gallery/image4.jpg"
-                    alt="Ask ISMS AI"
+                    alt="Ask Agents AI"
                     fill
                     className="object-cover opacity-60 dark:opacity-40"
                     priority
@@ -80,7 +80,7 @@ export const HeroSection = () => {
                                     <MessageSquare size={20} />
                                 </div>
                                 <div>
-                                    <p className="font-bold text-[var(--color-text)]">Ask ISMS</p>
+                                    <p className="font-bold text-[var(--color-text)]">Ask Agents</p>
                                     <div className="flex items-center gap-1.5">
                                         <div className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
                                         <span className="text-[10px] text-foreground/40 uppercase tracking-widest font-bold">Expert Online</span>

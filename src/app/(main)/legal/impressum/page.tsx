@@ -115,10 +115,10 @@ export default function ImpressumPage() {
                                 Our platform offers:
                             </p>
                             <ul>
-                                <li>TurboAudit for automated gap analysis.</li>
-                                <li>AI Policy Analyzer.</li>
-                                <li>AI AuditScribe.</li>
-                                <li>Ask ISMS and Ask AIMS for expert guidance and AI governance.</li>
+                                <li>AI Audit Agent for automated gap analysis.</li>
+                                <li>Policy Analyser Agent.</li>
+                                <li>AuditScribe Agent.</li>
+                                <li>Ask Agents and Ask AIMS for expert guidance and AI governance.</li>
                             </ul>
 
                             <h3>Disclaimer</h3>

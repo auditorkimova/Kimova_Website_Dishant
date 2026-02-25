@@ -70,7 +70,7 @@ export default function PrivacyPolicyPage() {
                         <p>
                             Your privacy and the security of your data are critically important to us at Kimova AI (&quot;we,&quot; &quot;our,&quot; or &quot;us&quot;).
                             This Privacy Policy explains what information we collect, how we use and protect it, and your rights
-                            regarding your data when you use our website and services, including TurboAudit, Ask ISMS, and Ask AIMS.
+                            including your data when you use our website and services, including AI Audit Agent, Ask Agents, and Ask AIMS.
                         </p>
 
                         <h3>1. Information We Collect</h3>
