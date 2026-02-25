@@ -99,3 +99,54 @@ body {
 .animate-pulse-glow {
   animation: pulse-glow 4s ease-in-out infinite;
 }
+
+
+@keyframes orb-drift-a {
+  0% {
+    transform: translate(0px, 0px) scale(1);
+  }
+
+  33% {
+    transform: translate(220px, -180px) scale(1.15);
+  }
+
+  66% {
+    transform: translate(-150px, 150px) scale(0.92);
+  }
+
+  100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+}
+
+@keyframes orb-drift-b {
+  0% {
+    transform: translate(0px, 0px) scale(1);
+  }
+
+  33% {
+    transform: translate(-280px, 200px) scale(1.1);
+  }
+
+  66% {
+    transform: translate(180px, -220px) scale(0.9);
+  }
+
+  100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+}
+
+@keyframes orb-drift-c {
+  0% {
+    transform: translate(0px, 0px) scale(1);
+  }
+
+  50% {
+    transform: translate(160px, -160px) scale(1.2);
+  }
+
+  100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+}

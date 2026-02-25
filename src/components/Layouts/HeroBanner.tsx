@@ -88,27 +88,6 @@ export const HeroBanner: React.FC = () => {
 
       {/* Background Layers */}
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-
-        {/* ── High-Visibility Smoky Gradient ─────────────────────────────── */}
-        <style>{`
-          @keyframes orb-drift-a {
-            0%   { transform: translate(0px, 0px) scale(1); }
-            33%  { transform: translate(220px, -180px) scale(1.15); }
-            66%  { transform: translate(-150px, 150px) scale(0.92); }
-            100% { transform: translate(0px, 0px) scale(1); }
-          }
-          @keyframes orb-drift-b {
-            0%   { transform: translate(0px, 0px) scale(1); }
-            33%  { transform: translate(-280px, 200px) scale(1.1); }
-            66%  { transform: translate(180px, -220px) scale(0.9); }
-            100% { transform: translate(0px, 0px) scale(1); }
-          }
-          @keyframes orb-drift-c {
-            0%   { transform: translate(0px, 0px) scale(1); }
-            50%  { transform: translate(160px, -160px) scale(1.2); }
-            100% { transform: translate(0px, 0px) scale(1); }
-          }
-        `}</style>
         <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
           {/* Orb 1 – Blue/Cyan — centered behind the headline */}
           <div
@@ -198,19 +177,19 @@ export const HeroBanner: React.FC = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: "easeOut", delay: 0.1 }}
           >
-            <h1 className="text-6xl sm:text-8xl lg:text-9xl font-black tracking-tight leading-[0.9]">
+            <h1 className="text-7xl sm:text-9xl lg:text-9xl font-black tracking-tight leading-[0.9]">
               <StaggeredText text="TurboAudit" className="text-accent-main justify-center" />
             </h1>
 
             {/* Brand attribution — clearly secondary, smaller, dimmer */}
-            <div className="flex items-center justify-center gap-2 mt-3 opacity-50">
-              <span className="text-sm font-normal text-foreground tracking-wide">by</span>
+            <div className="flex items-center justify-center gap-2 mt-3 opacity-70">
+              <span className="text-[3rem] font-normal text-foreground tracking-wide" >by</span>
               <Image
                 src={mode === "dark" ? "/images/logo_main_dark_.png" : "/images/logo_main_.png"}
                 alt="Kimova AI Logo"
-                width={120}
-                height={30}
-                className="h-6 w-auto object-contain"
+                width={200}
+                height={100}
+                className="object-contain"
               />
             </div>
 
