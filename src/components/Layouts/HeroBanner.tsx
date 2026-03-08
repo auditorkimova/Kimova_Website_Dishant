@@ -178,7 +178,7 @@ export const HeroBanner: React.FC = () => {
             transition={{ duration: 0.8, ease: "easeOut", delay: 0.1 }}
           >
             <h1 className="text-7xl sm:text-9xl lg:text-9xl font-black tracking-tight leading-[0.9]">
-              <StaggeredText text="TurboAudit" className="text-accent-main justify-center" />
+              <StaggeredText text="TurboAudit" className="text-accent-main justify-center " />
             </h1>
 
             {/* Brand attribution — clearly secondary, smaller, dimmer */}

@@ -5,6 +5,7 @@ import Image from "next/image";
 import { m, useScroll, useTransform } from "framer-motion";
 import { Button } from "@/components/ui/Button/Button";
 import { FileText } from "lucide-react";
+import Link from "next/link";
 
 export const HeroSection = () => {
     const { scrollYProgress } = useScroll();
@@ -38,7 +39,7 @@ export const HeroSection = () => {
                 transition={{ duration: 0.5 }}
                 className="relative z-10 text-center px-4 max-w-5xl mx-auto mt-20"
             >
-                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[var(--color-accent)]/10 border border-[var(--color-accent)]/20 text-[var(--color-accent)] text-sm font-semibold mb-8">
+                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[var(--color-accent)]/10 border border-[var(--color-accent)]/20 text-[var(--color-accent)] text-sm font-semibold mb-2">
                     <FileText size={16} /> AI-Powered Policy Analysis
                 </div>
                 <m.h1
@@ -53,9 +54,9 @@ export const HeroSection = () => {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-                    className="text-xl md:text-2xl text-[var(--color-secondary-surface)] font-medium max-w-3xl mx-auto"
+                    className="text-lg md:text-xl text-[var(--color-secondary-surface)] font-medium max-w-3xl mx-auto"
                 >
-                    Instantly analyze policy content to identify gaps, weaknesses, and non-conformities against ISO 27001, ISO 42001, and global standards.
+                    Stop manual cross-referencing. With one click, TurboAudit scans your policy content to pinpoint exactly where you fall short of ISO 27001 or any other industry controls.
                 </m.p>
                 <m.div
                     initial={{ opacity: 0, y: 20 }}
@@ -66,9 +67,10 @@ export const HeroSection = () => {
                     <Button variant="primary-slide" size="lg" className="rounded-2xl h-14 px-8 text-lg shadow-xl shadow-[var(--color-accent)]/20">
                         Analyze My First Policy
                     </Button>
-                    <Button variant="outline" size="lg" className="rounded-2xl h-14 px-8 text-lg border-foreground/10 hover:bg-foreground/5">
-                        View Sample Report
-                    </Button>
+                    <Link href="/contact"  >
+                        <Button variant="outline" className="rounded-2xl h-14 px-8 text-lg border-foreground/10 hover:bg-foreground/5">Get in touch</Button>
+
+                    </Link>
                 </m.div>
             </m.div>
         </section>

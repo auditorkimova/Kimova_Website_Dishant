@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { m, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence, hover } from "framer-motion";
 import { ArrowRight, Cpu, FileCode, FileText, MessageSquare } from "lucide-react";
 
 // Define the services data structure
@@ -11,6 +11,7 @@ interface ServiceItem {
   href: string;
   description: string;
   icon: React.ElementType;
+  learnMore?: string;
 }
 
 export const services: ServiceItem[] = [
@@ -19,24 +20,28 @@ export const services: ServiceItem[] = [
     href: "/services/ai-audit-agent",
     description: "Comprehensive evaluation of your AI models for bias, robustness, and performance consistency.",
     icon: Cpu,
+    learnMore: "https://www.iso.org/standard/27001",
   },
   {
     title: "Policy Analyser Agent",
     href: "/services/policy-analyser-agent",
-    description: "Instantly analyze policy content to identify gaps against controls like ISO 27001.",
+    description: "Instantly identify policy gaps against ISO 27001 and other industry frameworks with AI-driven precision.",
     icon: FileText,
+    learnMore: "https://www.iso.org/standard/27001",
   },
   {
     title: "Ask Agents",
     href: "/services/ask-agents",
     description: "Get instant, expert-like guidance on ISO 27001 controls and implementation steps.",
     icon: MessageSquare,
+    learnMore: "https://www.iso.org/standard/27001",
   },
   {
     title: "AuditScribe Agent",
     href: "/services/audit-scribe-agent",
     description: "Transform raw audit notes into professional, auditor-ready reports instantly using advanced AI.",
     icon: FileCode,
+    learnMore: "https://www.iso.org/standard/27001",
   },
 ];
 
@@ -106,9 +111,9 @@ export const ServicesDropdown: React.FC = () => {
             <p className="text-sm text-secondary-surface leading-relaxed">
               {hoveredService.description}
             </p>
-            <div className="mt-6 flex items-center text-xs font-semibold text-accent-main uppercase tracking-wider">
+            <Link target="_blank" href={hoveredService?.learnMore ?? "#"} className="mt-6 flex items-center text-xs font-semibold text-accent-main uppercase tracking-wider">
               Learn more <ArrowRight className="w-3 h-3 ml-1" />
-            </div>
+            </Link>
           </m.div>
         </AnimatePresence>
       </div>
