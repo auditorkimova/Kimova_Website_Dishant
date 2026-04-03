@@ -3,8 +3,14 @@
 import { ReactNode, useEffect } from "react";
 import Lenis from "lenis";
 
-export const SmoothScroll = ({ children }: { children: ReactNode }) => {
+export default function SmoothScroll({ children }: { children: ReactNode }) {
     useEffect(() => {
+        // Disable on mobile
+        const isDesktop = typeof window !== 'undefined' && 
+          window.matchMedia('(min-width: 1024px)').matches;
+        
+        if (!isDesktop) return;
+
         const lenis = new Lenis({
             duration: 1.2,
             easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -26,4 +32,4 @@ export const SmoothScroll = ({ children }: { children: ReactNode }) => {
     }, []);
 
     return <>{children}</>;
-};
+}

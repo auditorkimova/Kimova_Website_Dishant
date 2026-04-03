@@ -1,35 +1,45 @@
 "use client";
 
 import { useMotionTemplate, useMotionValue, m, useSpring } from "framer-motion";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
-export const MouseGradient = () => {
-    // Elastic spring physics for smooth, laggy follow
+export default function MouseGradient() {
+    const [isHoverable, setIsHoverable] = useState(true);
+
     const springConfig = { damping: 25, stiffness: 150, mass: 0.5 };
     const mouseX = useSpring(0, springConfig);
     const mouseY = useSpring(0, springConfig);
 
-    // Radius for the gradient with its own spring config
     const radius = useMotionValue(600);
     const radiusSpring = useSpring(radius, { damping: 20, stiffness: 200 });
 
     useEffect(() => {
+        // Disable on touch devices
+        if (!window.matchMedia('(hover: hover)').matches) {
+            setIsHoverable(false);
+            return;
+        }
+
+        let ticking = false;
         function handleMouseMove({ clientX, clientY }: MouseEvent) {
-            mouseX.set(clientX);
-            mouseY.set(clientY);
+            if (!ticking) {
+                window.requestAnimationFrame(() => {
+                    mouseX.set(clientX);
+                    mouseY.set(clientY);
+                    ticking = false;
+                });
+                ticking = true;
+            }
         }
 
         function handleMouseDown() {
-            // Expands aggressively on click
             radius.set(1200);
         }
 
         function handleMouseUp() {
-            // Returns to normal
             radius.set(600);
         }
 
-        // Listen to window mouse events
         window.addEventListener("mousemove", handleMouseMove);
         window.addEventListener("mousedown", handleMouseDown);
         window.addEventListener("mouseup", handleMouseUp);
@@ -49,10 +59,12 @@ export const MouseGradient = () => {
         )
     `;
 
+    if (!isHoverable) return null;
+
     return (
         <m.div
             className="pointer-events-none fixed inset-0 z-50 transition-opacity duration-300"
             style={{ background }}
         />
     );
-};
+}

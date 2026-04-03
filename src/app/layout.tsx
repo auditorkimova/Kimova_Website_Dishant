@@ -8,8 +8,7 @@ import { BingAnalytics } from "@/components/Analytics/BingAnalytics";
 import { cookies } from "next/headers";
 import { ThemeProvider, type ColorScheme, type ThemeMode } from "@/components/providers/ThemeContext";
 import { site, company, seo } from "@/config/env";
-import { MouseGradient } from "@/components/ui/MouseGradient";
-import { SmoothScroll } from "@/components/ui/SmoothScroll";
+import { ClientEffects } from "@/components/providers/ClientEffects";
 import { FramerProvider } from "@/components/providers/FramerProvider";
 
 const inter = Inter({
@@ -66,6 +65,17 @@ export const metadata: Metadata = {
       { url: "/images/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
     ],
   },
+  alternates: {
+    canonical: site.url,
+    languages: {
+      'en': `${site.url}/en`,
+      'de': `${site.url}/de`,
+    },
+  },
+  verification: {
+    google: 'YOUR_GOOGLE_SEARCH_CONSOLE_ID',
+    yandex: 'YOUR_YANDEX_ID',
+  },
 };
 
 export default async function RootLayout({
@@ -86,12 +96,29 @@ export default async function RootLayout({
           href={`/styles/themes/${theme}.css`}
           data-theme-css={theme}
         />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'Organization',
+              name: company.name,
+              url: site.url,
+              logo: `${site.url}/images/favicon-512x512.png`,
+              sameAs: [
+                seo.twitterHandle ? `https://twitter.com/${seo.twitterHandle.replace('@', '')}` : '',
+                'https://linkedin.com/company/kimova-ai'
+              ].filter(Boolean),
+            }),
+          }}
+        />
       </head>
       <body className={inter.className}>
         <ThemeProvider initialTheme={theme} initialMode={mode}>
           <FramerProvider>
-            <MouseGradient />
-            <SmoothScroll>{children}</SmoothScroll>
+            <ClientEffects>
+              {children}
+            </ClientEffects>
             <ScrollToTop />
             <CookieConsent />
             <GoogleAnalytics />
