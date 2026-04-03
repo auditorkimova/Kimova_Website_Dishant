@@ -26,7 +26,7 @@ export const CTASection = () => {
                         Stop Searching.<br />Start <span className="text-[var(--color-accent)]">Asking.</span>
                     </h2>
                     <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-[var(--color-secondary-surface)] max-w-2xl mx-auto mb-8 sm:mb-12 font-medium px-2">
-                        Experience the power of a world-class ISO 27001 auditor at your fingertips, 24/7.
+                        Experience the power of a world-class compliance expert across every framework and standard, at your fingertips, 24/7.
                     </p>
                     <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center items-stretch sm:items-center">
                         <Link href="/contact" className="w-full sm:w-auto">

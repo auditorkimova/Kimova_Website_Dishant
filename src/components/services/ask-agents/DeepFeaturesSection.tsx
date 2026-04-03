@@ -6,9 +6,9 @@ export const DeepFeaturesSection = () => {
     return (
         <section className="py-24 bg-foreground/[0.02]">
             <div className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto text-center mb-20">
-                <h2 className="text-4xl md:text-5xl font-bold text-[var(--color-text)] mb-6 tracking-tight">Intelligence at Every Stage</h2>
+                <h2 className="text-4xl md:text-5xl font-bold text-[var(--color-text)] mb-6 tracking-tight">Your Ultimate Compliance Guru</h2>
                 <p className="text-xl text-[var(--color-secondary-surface)] max-w-3xl mx-auto">
-                    Ask ISMS covers the entire ISO 27001 lifecycle, from initial gap assessment to final certification audit.
+                    Ask Agents master every framework and cross-reference standards so auditors don&apos;t have to. Designed to provide professional support at every stage of your compliance journey.
                 </p>
             </div>
 
@@ -16,23 +16,23 @@ export const DeepFeaturesSection = () => {
                 {[
                     {
                         title: "Control Insights",
-                        desc: "Understand what 'Annex A' controls actually mean for your business. Ask ISMS translates complex regulatory language into actionable tasks.",
-                        details: ["Clause 4-10 Analysis", "Annex A Control Mapping", "Risk Assessment Guidance"]
+                        desc: "Get in-depth knowledge of every control across any framework. Ask Agents translate complex regulatory language into clear, actionable tasks tailored to your business context.",
+                        details: ["Framework Control Analysis", "Cross-Standard Mapping", "Risk Assessment Guidance"]
                     },
                     {
                         title: "Implementation Strategy",
-                        desc: "Get step-by-step roadmaps for deploying new security measures. Know exactly where to start and what documentation is mandatory.",
-                        details: ["Step-by-step Roadmaps", "Mandatory Document Lists", "SoA Development"]
+                        desc: "Get step-by-step roadmaps for deploying security and compliance measures. Know exactly where to start and what documentation is required at every stage.",
+                        details: ["Step-by-step Roadmaps", "Mandatory Document Lists", "Gap Remediation Planning"]
                     },
                     {
                         title: "Audit Preparation",
-                        desc: "Prepare your team for Stage 1 and Stage 2 audits. Understand common pitfalls and how to demonstrate compliance effectively.",
-                        details: ["Internal Audit Prep", "NC Resolution Help", "Mock Interview Q&A"]
+                        desc: "Prepare your team for any certification or surveillance audit. Understand common pitfalls across frameworks and learn how to demonstrate compliance effectively.",
+                        details: ["Internal Audit Prep", "Non-Conformance Resolution", "Mock Interview Q&A"]
                     },
                     {
                         title: "Continuous Governance",
-                        desc: "Keep your ISMS alive. Get advice on management reviews, continuous improvement, and evolving security landscape updates.",
-                        details: ["Management Review Advice", "KPI & Metric Design", "Version Migration (2013 to 2022)"]
+                        desc: "Keep your compliance program active and evolving. Get expert advice on management reviews, continuous improvement cycles, and the latest regulatory landscape updates.",
+                        details: ["Management Review Advice", "KPI & Metric Design", "Regulatory Update Tracking"]
                     }
                 ].map((feature, idx) => (
                     <div key={idx} className="flex gap-8 group">

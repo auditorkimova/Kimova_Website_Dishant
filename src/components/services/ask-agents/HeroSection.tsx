@@ -42,13 +42,13 @@ export const HeroSection = () => {
                     transition={{ duration: 0.8 }}
                 >
                     <h1 className="text-5xl md:text-7xl font-bold tracking-tighter text-[var(--color-text)] mb-4 leading-[1.1]">
-                        Your AI Companion for <span className="text-[var(--color-accent)]">ISO 27001</span>.
+                        Your AI Companion for <span className="text-[var(--color-accent)]">Compliance</span>.
                     </h1>
                     <p className="text-lg md:text-xl text-[var(--color-secondary-surface)] font-medium max-w-xl mb-8 leading-relaxed">
-                        Get instant, context-aware answers to complex compliance questions, control requirements, and implementation strategies.
+                        Get instant, context-aware answers to complex compliance questions, control requirements, and implementation strategies — across any framework or standard.
                     </p>
                     <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[var(--color-accent)]/10 border border-[var(--color-accent)]/20 text-[var(--color-accent)] text-sm font-semibold mb-6">
-                        <Bot size={16} /> 24/7 ISO 27001 Expert
+                        <Bot size={16} /> 24/7 Compliance Expert
                     </div>
                     <div className="flex flex-wrap gap-4">
                         <Link href="/contact">
@@ -97,12 +97,12 @@ export const HeroSection = () => {
                         <div className="flex-1 p-8 space-y-6 overflow-y-auto">
                             <div className="flex justify-start">
                                 <div className="max-w-[80%] p-4 rounded-2xl bg-foreground/5 border border-foreground/5 text-[var(--color-secondary-surface)] text-sm leading-relaxed">
-                                    Hello! I&apos;m your ISO 27001 expert. How can I assist with your compliance journey today?
+                                    Hello! I&apos;m your compliance expert. How can I assist with your compliance journey today?
                                 </div>
                             </div>
                             <div className="flex justify-end">
                                 <div className="max-w-[80%] p-4 rounded-2xl bg-[var(--color-accent)] text-white text-sm shadow-lg shadow-[var(--color-accent)]/10 font-medium">
-                                    What are the primary requirements for A.9.1.1 Access Control?
+                                    What are the key requirements for a data retention policy?
                                 </div>
                             </div>
                             <m.div
@@ -115,12 +115,12 @@ export const HeroSection = () => {
                                     <p className="font-bold text-[var(--color-accent)] mb-2 flex items-center gap-2">
                                         <Zap size={14} /> Expert Analysis:
                                     </p>
-                                    Control A.9.1.1 (Access Control Policy) requires a documented policy based on business and security needs. Key elements include:
+                                    A robust data retention policy should be aligned with applicable regulations and business needs. Key elements include:
                                     <ul className="mt-3 space-y-1.5 list-disc pl-4 opacity-80">
-                                        <li>User access management</li>
-                                        <li>Privileged access controls</li>
-                                        <li>Authentication requirements (e.g., MFA)</li>
-                                        <li>Regular access reviews</li>
+                                        <li>Defined retention periods per data category</li>
+                                        <li>Secure disposal & destruction procedures</li>
+                                        <li>Legal & regulatory compliance mapping</li>
+                                        <li>Regular policy review cycle</li>
                                     </ul>
                                 </div>
                             </m.div>
